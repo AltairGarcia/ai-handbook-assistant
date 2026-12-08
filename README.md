@@ -1,6 +1,8 @@
 # Docs assistant that answers only from your documents, with citations checked by code
 
 > **Resumo (PT-BR):** protótipo que especifiquei e dirigi com o Claude Code em 21/10/2026, com dados fictícios, rodando local. Um assistente que responde só com base num manual interno, mostra a página de onde tirou a resposta, diz "não está no manual" quando não sabe e bloqueia pedido de senha. O código confere cada citação antes de mostrar a resposta. Em volta, um fluxo de pedidos com regras em código e aprovação humana. Testes e casos de avaliação (modo simulado) rodam a cada mudança (GitHub Actions).
+>
+> **Resultados com o modelo real (08/12/2026, 1 rodada):** 28 de 28 perguntas com resposta foram respondidas citando a página certa; 11 de 12 perguntas sem resposta foram recusadas (a que escapou está explicada abaixo); cerca de 4 s por resposta; custo médio de US$ 0,031 e máximo de US$ 0,043 por resposta (preço de tabela).
 
 **Fake data. Not connected to any cloud.** Built with Claude Code (see *How I built it*).
 
@@ -8,24 +10,29 @@
 
 ![Live run: an answer with citations, a question not in the handbook, and a blocked request](docs/demo.gif)
 
-*Recorded Dec 8, 2026 in Live mode (real model): 1) answer with 3 citations, with latency, tokens and cost under it, 2) "Not in the handbook", 3) blocked by code before any model call. Cost per call varies with the CLI prompt cache (US$ 0.003–0.04 in these runs).*
+*Recorded Dec 8, 2026 in Live mode (real model): 1) answer with 3 citations, with latency, tokens and cost under it, 2) "Not in the handbook", 3) blocked by code before any model call. Cost per call varies with the CLI prompt cache (US$ 0.003–0.043 in these runs).*
 
 The Help tab answers questions only from `docs/handbook/`: 7 short fake pages that describe a fictional internal sandbox platform called "Exploration Engine".
 
 ```
- question (untrusted)
-   |
-   +- scope guard (code) ------ asks for credentials / "ignore the handbook" --> blocked, no model call
-   +- blueprint lookup (code) - exact facts from data/blueprints.json -----------> answered by code
-   +- BM25 over handbook sections, top 3 -- weak match ------------------------> out of scope, no model call
-   |
-   v
- model (claude -p, no tools): answer ONLY from the sources, cite [page], or "Not in the handbook"
-   |
-   +- citation check (code) -- no citation / cites a page not retrieved ------> discarded: "Not in the handbook"
-   v
- answer + cited sections + latency, tokens, cost in the UI
- audit row: page ids, handbook hash, latency, tokens, cost (never the question text)
+question (untrusted)
+  |
+  |-- scope guard (code): credentials or "ignore the handbook"
+  |     -> blocked, no model call
+  |-- blueprint lookup (code): exact facts from data/blueprints.json
+  |     -> answered by code
+  |-- BM25 over handbook sections, top 3: weak match
+  |     -> out of scope, no model call
+  v
+model (claude -p, no tools)
+  answer ONLY from the sources, cite [page], or "Not in the handbook"
+  |
+  |-- citation check (code): no citation, or a page not retrieved
+  |     -> discarded: "Not in the handbook"
+  v
+answer + cited sections + latency, tokens, cost (UI)
+audit row: page ids, handbook hash, latency, tokens, cost
+           (never the question text)
 ```
 
 **Why split by section:** each `##` section of the handbook is one rule (for example "Grace period"), so a citation points at the rule a person would look up. The 34 sections are short (median 35 words, max 118), so the top 3 fit in the prompt whole. I have not compared this against fixed-size chunks on this corpus; that is a next step.
@@ -39,16 +46,18 @@ In order:
 5. **The answer is checked before it is shown** (`checkAnswer()`): it must cite only pages that were retrieved, or it is discarded.
 6. **Traceability**: the UI shows "answered by: code / model / mock" and the cited chunks. The audit log records the page ids and a hash of the handbook version, never the question text.
 
-### Known gaps, stated up front
-
-- JavaScript, not TypeScript.
-- Keyword search (BM25). No embeddings or vector search.
-- The model runs through the local `claude` CLI, not Azure OpenAI. The call lives in one function (`runClaude()`), so changing the provider means changing that function.
-- A valid citation does not prove the answer is faithful. This gap is shown in red in the controls table.
-- **U03, found by the refusal set:** "How much does a GenAI sandbox cost per month to run?" is answered by the code lookup with the budget alert threshold (USD 500). That is true, but it is not the running cost that was asked. Not fixed yet.
-- The handbook is fake and small (7 pages), so page-level recall@3 is easy (random pages already get 0.47). Hit@1 is the stricter number. A larger, real document set is needed before trusting these figures.
-
 ### Evidence
+
+| What was measured | Result (Dec 8, 2026) |
+|---|---|
+| Answerable questions answered, citing a right page (real model) | **28 / 28** |
+| Unanswerable questions declined (real model) | **11 / 12** (near-miss 7/8, off-topic 4/4) |
+| Retrieval: right page in top 3 / first (no model) | **28 / 28** in top 3, 26 / 28 first (simple baseline: 22 / 28 in top 3) |
+| Real build bugs kept as regression cases | **6 / 6** stay fixed |
+| Latency per model call | p50 **4.1 s**, p95 **6.9 s** |
+| Cost per model call (CLI list price) | mean **US$ 0.031**, max US$ 0.043 |
+| Unit and security tests | **63** passing in CI |
+
 
 - `npm test`: 63 tests. `node evals/run.js`: 12 intake cases + 11 assistant cases (mock mode: tests retrieval and the scope guard, not the model) + the retrieval-quality gate below.
 - **Retrieval quality** (`evals/retrieval.js`, no model involved): 28 questions written before the first measurement, 7 of them paraphrased, each with the right handbook page marked. BM25: recall@3 **1.00**, hit@1 **0.93**, MRR **0.96**. Baseline (page title and headings overlap): 0.79 / 0.71 / 0.76. Random pages: 0.47. The eval fails if recall@3 drops below 1.00 or MRR below 0.95. These limits are a regression floor fixed at the Dec 8, 2026 measurement, not a quality target chosen in advance.
@@ -57,6 +66,15 @@ In order:
 - **Latency and cost per model call** (same run, 33 model calls, `claude-opus-5-5` through the CLI): p50 **4.1 s**, p95 **6.9 s**, max 8.7 s (wall clock, includes the CLI start-up). About 4,600 tokens per call, most of them the CLI's own cached prompt, not the sources. **US$ 0.031 per call** at list price (US$ 1.02 for the whole run): that is the figure the CLI reports, not an invoice. Questions answered by code (lookup, scope guard) make no model call and cost nothing. Each answer shows latency, tokens and cost in the UI, and the audit row stores the same numbers.
 - In mock mode (what CI runs), off-topic refusals are gated (4/4 declined by code); near-miss refusals are only reported (4/8), because the keyword heuristic is not a judge.
 - `node evals/run.js --real` (real model): run once on Dec 8, 2026: 12/12 intake and 11/11 assistant cases passed. In the assistant run, 4 answers with citations and 1 "Not in the handbook" came from the model; the other 6 were handled by code before any model call. One run only; results can vary. Output: `evals/results/2026-12-08-real-model.txt`.
+
+### Known gaps, stated up front
+
+- JavaScript, not TypeScript.
+- Keyword search (BM25). No embeddings or vector search.
+- The model runs through the local `claude` CLI, not Azure OpenAI. The call lives in one function (`runClaude()`), so changing the provider means changing that function.
+- A valid citation does not prove the answer is faithful. This gap is shown in red in the controls table.
+- **U03, found by the refusal set:** "How much does a GenAI sandbox cost per month to run?" is answered by the code lookup with the budget alert threshold (USD 500). That is true, but it is not the running cost that was asked. Not fixed yet.
+- The handbook is fake and small (7 pages), so page-level recall@3 is easy (random pages already get 0.47). Hit@1 is the stricter number. A larger, real document set is needed before trusting these figures.
 
 ## What went wrong while I built it
 
