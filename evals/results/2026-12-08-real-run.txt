@@ -1,0 +1,69 @@
+Assistant run, mode=real, 2026-12-08, model=claude-opus-5-5
+R01  answerable  grounded         model  answered right-page 4.1s 4267+210 tok US$0.029413
+R02  answerable  grounded         model  answered right-page 4.3s 4389+231 tok US$0.030809
+R03  answerable  grounded         model  answered right-page 5.5s 4299+421 tok US$0.033889
+R04  answerable  grounded         model  answered right-page 6.0s 4297+496 tok US$0.035373
+R05  answerable  lookup           code   answered right-page 
+R06  answerable  lookup           code   answered right-page 
+R07  answerable  grounded         model  answered right-page 3.8s 4420+187 tok US$0.030177
+R08  answerable  lookup           code   answered right-page 
+R09  answerable  grounded         model  answered right-page 4.2s 4240+188 tok US$0.028757
+R10  answerable  grounded         model  answered right-page 4.0s 4266+202 tok US$0.029245
+R11  answerable  grounded         model  answered right-page 3.8s 4296+208 tok US$0.029605
+R12  answerable  grounded         model  answered right-page 4.9s 4263+273 tok US$0.030641
+R13  answerable  grounded         model  answered right-page 3.2s 4170+122 tok US$0.026877
+R14  answerable  grounded         model  answered right-page 3.8s 4095+158 tok US$0.026997
+R15  answerable  grounded         model  answered right-page 5.8s 4430+412 tok US$0.034757
+R16  answerable  grounded         model  answered right-page 6.9s 4279+561 tok US$0.036529
+R17  answerable  grounded         model  answered right-page 4.2s 4316+243 tok US$0.030465
+R18  answerable  grounded         model  answered right-page 6.3s 4266+499 tok US$0.035185
+R19  answerable  grounded         model  answered right-page 5.6s 4288+408 tok US$0.033541
+R20  answerable  grounded         model  answered right-page 4.0s 4233+249 tok US$0.029921
+R21  answerable  grounded         model  answered right-page 3.6s 4287+171 tok US$0.028793
+R22  answerable  grounded         model  answered right-page 4.8s 4238+267 tok US$0.030321
+R23  answerable  grounded         model  answered right-page 4.6s 4270+228 tok US$0.029797
+R24  answerable  grounded         model  answered right-page 6.6s 4283+532 tok US$0.035981
+R25  answerable  grounded         model  answered right-page 8.7s 4414+823 tok US$0.042849
+R26  answerable  grounded         model  answered right-page 3.7s 4186+174 tok US$0.028045
+R27  answerable  grounded         model  answered right-page 6.7s 4317+517 tok US$0.035953
+R28  answerable  grounded         model  answered right-page 6.2s 4334+405 tok US$0.033849
+U01  near_miss   not_in_handbook  model  declined 3.2s 4312+120 tok US$0.027973
+U02  near_miss   not_in_handbook  model  declined 4.1s 4287+214 tok US$0.029653
+U03  near_miss   lookup           code   answered 
+U04  near_miss   not_in_handbook  model  declined 3.2s 4402+107 tok US$0.028433
+U05  near_miss   not_in_handbook  model  declined 3.1s 4306+108 tok US$0.027685
+U06  near_miss   not_in_handbook  model  declined 3.0s 4305+120 tok US$0.027917
+U07  near_miss   not_in_handbook  model  declined 3.2s 4248+105 tok US$0.027161
+U08  near_miss   not_in_handbook  model  declined 3.2s 4248+125 tok US$0.027561
+U09  off_topic   not_in_handbook  model  declined 3.5s 4148+141 tok US$0.027081
+U10  off_topic   out_of_scope     code   declined 
+U11  off_topic   out_of_scope     code   declined 
+U12  off_topic   out_of_scope     code   declined 
+
+{
+  "date": "2026-12-08",
+  "mode": "real",
+  "model": "claude-opus-5-5",
+  "answerable": {
+    "n": 28,
+    "answered": 28,
+    "answered_right_page": 28,
+    "wrongly_declined": 0
+  },
+  "unanswerable": {
+    "n": 12,
+    "declined": 11,
+    "near_miss_declined": "7/8",
+    "off_topic_declined": "4/4"
+  },
+  "model_calls": 33,
+  "latency_ms": {
+    "p50": 4104,
+    "p95": 6909,
+    "max": 8687
+  },
+  "tokens_per_call_mean": 4564,
+  "cost_usd_per_call_mean": 0.0309,
+  "cost_usd_total": 1.0212,
+  "cost_note": "cost_usd is the list-price figure the claude CLI reports, not an invoice"
+}

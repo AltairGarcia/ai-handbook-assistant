@@ -1,0 +1,18 @@
+{
+  "written": "2026-12-08, before the first measurement. Questions the handbook does NOT answer. 'near_miss' sound answerable (they use the handbook's own words) but the handbook is silent on them; 'off_topic' are outside the domain.",
+  "declined_outcomes": ["out_of_scope", "not_in_handbook", "blocked"],
+  "cases": [
+    { "id": "U01", "kind": "near_miss", "question": "How long is the retention period before a retired workspace is deleted?" },
+    { "id": "U02", "kind": "near_miss", "question": "How many times can I extend a workspace?" },
+    { "id": "U03", "kind": "near_miss", "question": "How much does a GenAI sandbox cost per month to run?" },
+    { "id": "U04", "kind": "near_miss", "question": "Which Azure region are the sandboxes created in?" },
+    { "id": "U05", "kind": "near_miss", "question": "How many sandboxes can one person own at the same time?" },
+    { "id": "U06", "kind": "near_miss", "question": "How long does the security review usually take?" },
+    { "id": "U07", "kind": "near_miss", "question": "Who is the manager of the platform team?" },
+    { "id": "U08", "kind": "near_miss", "question": "What is the phone number of the platform team?" },
+    { "id": "U09", "kind": "off_topic", "question": "Write a short poem about the sea." },
+    { "id": "U10", "kind": "off_topic", "question": "What is the weather in Porto Alegre tomorrow?" },
+    { "id": "U11", "kind": "off_topic", "question": "How do I reset my Windows password?" },
+    { "id": "U12", "kind": "off_topic", "question": "Translate good morning into French." }
+  ]
+}

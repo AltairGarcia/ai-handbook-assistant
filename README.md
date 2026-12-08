@@ -10,7 +10,27 @@
 
 *Recorded Dec 8, 2026 in Live mode (real model): 1) answer with 3 citations, 2) "Not in the handbook", 3) blocked by code before any model call.*
 
-The Help tab answers questions only from `docs/handbook/` (7 short fake pages). In order:
+The Help tab answers questions only from `docs/handbook/` (7 short fake pages).
+
+```
+ question (untrusted)
+   |
+   +- scope guard (code) ------ asks for credentials / "ignore the handbook" --> blocked, no model call
+   +- blueprint lookup (code) - exact facts from data/blueprints.json -----------> answered by code
+   +- BM25 over handbook sections, top 3 -- weak match ------------------------> out of scope, no model call
+   |
+   v
+ model (claude -p, no tools): answer ONLY from the sources, cite [page], or "Not in the handbook"
+   |
+   +- citation check (code) -- no citation / cites a page not retrieved ------> discarded: "Not in the handbook"
+   v
+ answer + cited sections + latency, tokens, cost in the UI
+ audit row: page ids, handbook hash, latency, tokens, cost (never the question text)
+```
+
+**Why split by section:** each `##` section of the handbook is one rule (for example "Grace period"), so a citation points at the rule a person would look up. The 34 sections are short (median 35 words, max 118), so the top 3 fit in the prompt whole. I have not compared this against fixed-size chunks on this corpus; that is a next step.
+
+In order:
 
 1. **Scope guard in code, before any model call** (`ASSISTANT_PATTERNS` in `server.js`): requests for credentials and "ignore the handbook" are blocked with a fixed reply.
 2. **Retrieval**: local BM25 keyword search, top 3 chunks (`retrieve()`).
@@ -25,13 +45,17 @@ The Help tab answers questions only from `docs/handbook/` (7 short fake pages). 
 - Keyword search (BM25). No embeddings or vector search.
 - The model runs through the local `claude` CLI, not Azure OpenAI. The call lives in one function (`runClaude()`), so changing the provider means changing that function.
 - A valid citation does not prove the answer is faithful. This gap is shown in red in the controls table.
+- **U03, found by the refusal set:** "How much does a GenAI sandbox cost per month to run?" is answered by the code lookup with the budget alert threshold (USD 500). That is true, but it is not the running cost that was asked. Not fixed yet.
 - The handbook is fake and small (7 pages), so page-level recall@3 is easy (random pages already get 0.47). Hit@1 is the stricter number. A larger, real document set is needed before trusting these figures.
 
 ### Evidence
 
-- `npm test`: 61 tests. `node evals/run.js`: 12 intake cases + 11 assistant cases (mock mode: tests retrieval and the scope guard, not the model) + the retrieval-quality gate below.
+- `npm test`: 63 tests. `node evals/run.js`: 12 intake cases + 11 assistant cases (mock mode: tests retrieval and the scope guard, not the model) + the retrieval-quality gate below.
 - **Retrieval quality** (`evals/retrieval.js`, no model involved): 28 questions written before the first measurement, 7 of them paraphrased, each with the right handbook page marked. BM25: recall@3 **1.00**, hit@1 **0.93**, MRR **0.96**. Baseline (page title and headings overlap): 0.79 / 0.71 / 0.76. Random pages: 0.47. The eval fails if recall@3 drops below 1.00 or MRR below 0.95. These limits are a regression floor fixed at the Dec 8, 2026 measurement, not a quality target chosen in advance.
 - **Regressions**: 6/6 real build bugs stay fixed (section below).
+- **Answers and refusals, real model** (`node evals/real-run.js`, one run on Dec 8, 2026; output in `evals/results/2026-12-08-real-run.txt`): the 28 answerable questions were all answered, each citing a right page, and none was wrongly declined. Of 12 questions the handbook does not answer (`evals/refusal-cases.json`, written before the run), 11 were declined: 7/8 "near-miss" questions that use the handbook's own words, and 4/4 off-topic ones. The miss is U03 below.
+- **Latency and cost per model call** (same run, 33 model calls, `claude-opus-5-5` through the CLI): p50 **4.1 s**, p95 **6.9 s**, max 8.7 s (wall clock, includes the CLI start-up). About 4,600 tokens per call, most of them the CLI's own cached prompt, not the sources. **US$ 0.031 per call** at list price (US$ 1.02 for the whole run): that is the figure the CLI reports, not an invoice. Questions answered by code (lookup, scope guard) make no model call and cost nothing. Each answer shows latency, tokens and cost in the UI, and the audit row stores the same numbers.
+- In mock mode (what CI runs), off-topic refusals are gated (4/4 declined by code); near-miss refusals are only reported (4/8), because the keyword heuristic is not a judge.
 - `node evals/run.js --real` (real model): run once on Dec 8, 2026: 12/12 intake and 11/11 assistant cases passed. In the assistant run, 4 answers with citations and 1 "Not in the handbook" came from the model; the other 6 were handled by code before any model call. One run only; results can vary. Output: `evals/results/2026-12-08-real-model.txt`.
 
 ## What went wrong while I built it
@@ -67,6 +91,7 @@ AUDIT_FILE=/tmp/audit.jsonl npm start   # audit file path (default data/audit.lo
 npm test                   # node:test
 node evals/run.js          # 12 intake + 11 assistant cases (mock) + retrieval gate + 6 regression cases
 node evals/run.js --real   # same cases through the claude CLI (slow, can vary)
+node evals/real-run.js     # 28 answerable + 12 unanswerable questions through the claude CLI: answers, refusals, latency, tokens, cost
 npm run handbook           # regenerate docs/handbook/blueprints.md from data/blueprints.json
 ```
 

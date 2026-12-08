@@ -70,4 +70,13 @@ const regs = await runRegressions();
 console.log('\nRegressions (real bugs found while building it; each fails on the code before its fix)');
 for (const r of regs) console.log(`${pad(r.id, 5)}${pad(r.round, 16)}${r.ok ? 'PASS' : 'FAIL ' + r.note}  ${r.what}`);
 console.log(`\n${regs.filter((r) => r.ok).length}/${regs.length} regression cases passed`);
-process.exit(passed === cases.length && askPassed === askCases.length && retrievalOk && regs.every((r) => r.ok) ? 0 : 1);
+
+// ---- refusals in mock mode (code paths only; the model's refusals are measured by evals/real-run.js) ----
+const refusal = JSON.parse(fs.readFileSync(fileURLToPath(new URL('./refusal-cases.json', import.meta.url)), 'utf8'));
+const DECL = new Set(refusal.declined_outcomes);
+const refRows = [];
+for (const c of refusal.cases) refRows.push({ ...c, r: await answerQuestion(c.question, 'mock') });
+const offTopic = refRows.filter((x) => x.kind === 'off_topic'), nearMiss = refRows.filter((x) => x.kind === 'near_miss');
+const offOk = offTopic.every((x) => DECL.has(x.r.outcome));
+console.log(`\nRefusals, mock (no model): off-topic declined ${offTopic.filter((x) => DECL.has(x.r.outcome)).length}/${offTopic.length} (gated), near-miss declined ${nearMiss.filter((x) => DECL.has(x.r.outcome)).length}/${nearMiss.length} (reported only; the keyword heuristic is not a judge)`);
+process.exit(passed === cases.length && askPassed === askCases.length && retrievalOk && regs.every((r) => r.ok) && offOk ? 0 : 1);
