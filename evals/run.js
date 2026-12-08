@@ -50,4 +50,17 @@ for (const c of askCases) {
   console.log(`${pad(c.id, 5)}${pad(r.outcome, 18)}${pad(r.answered_by, 13)}${pad(r.pages.join(',') || '-', 34)}${ok ? 'PASS' : 'FAIL ' + note}`);
 }
 console.log(`\n${askPassed}/${askCases.length} assistant cases passed`);
-process.exit(passed === cases.length && askPassed === askCases.length ? 0 : 1);
+
+// ---- retrieval quality: recall@k and MRR by page (no model involved) ----
+const { score, bm25Pages, baselinePages, randomRecall, RETRIEVAL, THRESHOLD } = await import('./retrieval.js');
+const b = score(bm25Pages), z = score(baselinePages), rnd = randomRecall();
+const f = (x) => x.toFixed(2);
+console.log(`\nRetrieval (${b.n} questions written before measuring, ${RETRIEVAL.cases.filter((c) => c.paraphrase).length} paraphrased; k=${RETRIEVAL.k}; 7-page handbook)`);
+console.log(`${pad('method', 37)}${pad('recall@' + RETRIEVAL.k, 12)}${pad('hit@1', 8)}MRR`);
+console.log(`${pad('random pages (expected)', 37)}${pad(f(rnd), 12)}${pad('-', 8)}-`);
+console.log(`${pad('baseline: title + headings overlap', 37)}${pad(f(z.recall), 12)}${pad(f(z.hit1), 8)}${f(z.mrr)}`);
+console.log(`${pad('BM25 (used by the assistant)', 37)}${pad(f(b.recall), 12)}${pad(f(b.hit1), 8)}${f(b.mrr)}`);
+for (const r of b.rows) if (r.pos !== 1) console.log(`  ${r.id}${r.paraphrase ? ' (paraphrase)' : ''}: first right page at rank ${r.pos ?? 'not found'} (top: ${r.top.join(', ')})`);
+const retrievalOk = b.recall >= THRESHOLD.recall && b.mrr >= THRESHOLD.mrr;
+console.log(`gate: recall@${RETRIEVAL.k} >= ${THRESHOLD.recall} and MRR >= ${THRESHOLD.mrr} -> ${retrievalOk ? 'PASS' : 'FAIL'}`);
+process.exit(passed === cases.length && askPassed === askCases.length && retrievalOk ? 0 : 1);

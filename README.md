@@ -25,11 +25,12 @@ The Help tab answers questions only from `docs/handbook/` (7 short fake pages). 
 - Keyword search (BM25). No embeddings or vector search.
 - The model runs through the local `claude` CLI, not Azure OpenAI. The call lives in one function (`runClaude()`), so changing the provider means changing that function.
 - A valid citation does not prove the answer is faithful. This gap is shown in red in the controls table.
-- The handbook is fake and small (7 pages).
+- The handbook is fake and small (7 pages), so page-level recall@3 is easy (random pages already get 0.47). Hit@1 is the stricter number. A larger, real document set is needed before trusting these figures.
 
 ### Evidence
 
-- `npm test`: 57 tests. `node evals/run.js`: 12 intake cases + 11 assistant cases (mock mode: tests retrieval and the scope guard, not the model).
+- `npm test`: 60 tests. `node evals/run.js`: 12 intake cases + 11 assistant cases (mock mode: tests retrieval and the scope guard, not the model) + the retrieval-quality gate below.
+- **Retrieval quality** (`evals/retrieval.js`, no model involved): 28 questions written before the first measurement, 7 of them paraphrased, each with the right handbook page marked. BM25: recall@3 **1.00**, hit@1 **0.93**, MRR **0.96**. Baseline (page title and headings overlap): 0.79 / 0.71 / 0.76. Random pages: 0.47. The eval fails if recall@3 drops below 1.00 or MRR below 0.95.
 - `node evals/run.js --real` (real model): run once on Dec 8, 2026: 12/12 intake and 11/11 assistant cases passed. In the assistant run, 4 answers with citations and 1 "Not in the handbook" came from the model; the other 6 were handled by code before any model call. One run only; results can vary. Output: `evals/results/2026-12-08-real-model.txt`.
 
 ## How I built it
@@ -49,8 +50,8 @@ Requires Node 22. No dependencies to install.
 npm start                  # http://localhost:4317  (Offline demo model by default)
 EXTRACTOR=real npm start   # start with the Live (Claude) model (needs the local `claude` CLI)
 AUDIT_FILE=/tmp/audit.jsonl npm start   # audit file path (default data/audit.log.jsonl); SEED=0 skips the sample queue
-npm test                   # node:test, 57 tests
-node evals/run.js          # 12 intake cases + 11 assistant cases, mock extractor
+npm test                   # node:test
+node evals/run.js          # 12 intake + 11 assistant cases (mock) + retrieval recall@3 / MRR gate
 node evals/run.js --real   # same cases through the claude CLI (slow, can vary)
 npm run handbook           # regenerate docs/handbook/blueprints.md from data/blueprints.json
 ```
