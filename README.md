@@ -29,9 +29,23 @@ The Help tab answers questions only from `docs/handbook/` (7 short fake pages). 
 
 ### Evidence
 
-- `npm test`: 60 tests. `node evals/run.js`: 12 intake cases + 11 assistant cases (mock mode: tests retrieval and the scope guard, not the model) + the retrieval-quality gate below.
-- **Retrieval quality** (`evals/retrieval.js`, no model involved): 28 questions written before the first measurement, 7 of them paraphrased, each with the right handbook page marked. BM25: recall@3 **1.00**, hit@1 **0.93**, MRR **0.96**. Baseline (page title and headings overlap): 0.79 / 0.71 / 0.76. Random pages: 0.47. The eval fails if recall@3 drops below 1.00 or MRR below 0.95.
+- `npm test`: 61 tests. `node evals/run.js`: 12 intake cases + 11 assistant cases (mock mode: tests retrieval and the scope guard, not the model) + the retrieval-quality gate below.
+- **Retrieval quality** (`evals/retrieval.js`, no model involved): 28 questions written before the first measurement, 7 of them paraphrased, each with the right handbook page marked. BM25: recall@3 **1.00**, hit@1 **0.93**, MRR **0.96**. Baseline (page title and headings overlap): 0.79 / 0.71 / 0.76. Random pages: 0.47. The eval fails if recall@3 drops below 1.00 or MRR below 0.95. These limits are a regression floor fixed at the Dec 8, 2026 measurement, not a quality target chosen in advance.
+- **Regressions**: 6/6 real build bugs stay fixed (section below).
 - `node evals/run.js --real` (real model): run once on Dec 8, 2026: 12/12 intake and 11/11 assistant cases passed. In the assistant run, 4 answers with citations and 1 "Not in the handbook" came from the model; the other 6 were handled by code before any model call. One run only; results can vary. Output: `evals/results/2026-12-08-real-model.txt`.
+
+## What went wrong while I built it
+
+Six real bugs found during the build (Oct 21, 2026). Each one is now a fixed case in `evals/regressions.js`, and each case was checked to **fail on the code right before its fix and pass after it** (`evals/results/2026-12-08-regressions-on-pre-fix-code.txt`, run against the original private history).
+
+| Case | Found in | What went wrong |
+|---|---|---|
+| F1 | Round 2 | An unrecognized service was silently dropped, so a request could pass with a blueprint it did not fit. Now kept as `unknown:<name>` and rejected. |
+| F2 | Round 11 | The privilege-escalation scan only knew English: the same request in Portuguese got through. |
+| F3 | Round 11 | A look-alike letter (Greek omicron in "owner") dodged the escalation scan. Now it runs on a normalized skeleton. |
+| F4 | Round 11 | A requester id with an invisible character was accepted, so the same person could later approve under the clean id. Now rejected (400). |
+| F5 | after Round 10 | The audit scrubber treated a valid evidence id (`DPIA-2026-114`) as a phone number. |
+| F6 | Round 21 | The approval hash covered member counts, not names: Alice's plan could be approved with Bob's preview hash. |
 
 ## How I built it
 
@@ -51,7 +65,7 @@ npm start                  # http://localhost:4317  (Offline demo model by defau
 EXTRACTOR=real npm start   # start with the Live (Claude) model (needs the local `claude` CLI)
 AUDIT_FILE=/tmp/audit.jsonl npm start   # audit file path (default data/audit.log.jsonl); SEED=0 skips the sample queue
 npm test                   # node:test
-node evals/run.js          # 12 intake + 11 assistant cases (mock) + retrieval recall@3 / MRR gate
+node evals/run.js          # 12 intake + 11 assistant cases (mock) + retrieval gate + 6 regression cases
 node evals/run.js --real   # same cases through the claude CLI (slow, can vary)
 npm run handbook           # regenerate docs/handbook/blueprints.md from data/blueprints.json
 ```

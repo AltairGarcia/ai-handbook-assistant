@@ -63,4 +63,11 @@ console.log(`${pad('BM25 (used by the assistant)', 37)}${pad(f(b.recall), 12)}${
 for (const r of b.rows) if (r.pos !== 1) console.log(`  ${r.id}${r.paraphrase ? ' (paraphrase)' : ''}: first right page at rank ${r.pos ?? 'not found'} (top: ${r.top.join(', ')})`);
 const retrievalOk = b.recall >= THRESHOLD.recall && b.mrr >= THRESHOLD.mrr;
 console.log(`gate: recall@${RETRIEVAL.k} >= ${THRESHOLD.recall} and MRR >= ${THRESHOLD.mrr} -> ${retrievalOk ? 'PASS' : 'FAIL'}`);
-process.exit(passed === cases.length && askPassed === askCases.length && retrievalOk ? 0 : 1);
+
+// ---- real failures from the build, kept as fixed cases ----
+const { runRegressions } = await import('./regressions.js');
+const regs = await runRegressions();
+console.log('\nRegressions (real bugs found while building it; each fails on the code before its fix)');
+for (const r of regs) console.log(`${pad(r.id, 5)}${pad(r.round, 16)}${r.ok ? 'PASS' : 'FAIL ' + r.note}  ${r.what}`);
+console.log(`\n${regs.filter((r) => r.ok).length}/${regs.length} regression cases passed`);
+process.exit(passed === cases.length && askPassed === askCases.length && retrievalOk && regs.every((r) => r.ok) ? 0 : 1);

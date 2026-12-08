@@ -1,0 +1,14 @@
+Regression cases (evals/regressions.js) run against the original private history of this project (Oct 21, 2026; commit ids are from that history), checked on 2026-12-08.
+Each case must FAIL on the commit right before its fix and PASS on the fix commit.
+F1  before  7678594  11:11  FAIL   [Exploration Engine Ops Agent prototype (fake data, mock/real]
+F1  fix     e21d788  11:21  PASS   [Round 2: review fixes (ids, unknown services, mode capture, ]
+F2  before  e386b25  12:32  FAIL   [README: test count]
+F2  fix     d116419  12:40  PASS   [Round 11: security fixes (NFKC identities and text, pt/es es]
+F3  before  e386b25  12:32  FAIL   [README: test count]
+F3  fix     d116419  12:40  PASS   [Round 11: security fixes (NFKC identities and text, pt/es es]
+F4  before  e386b25  12:32  FAIL   [README: test count]
+F4  fix     d116419  12:40  PASS   [Round 11: security fixes (NFKC identities and text, pt/es es]
+F5  before  b848b77  12:31  FAIL   [scripts/precheck.sh: one-command pre-demo check (tests, eval]
+F5  fix     d19e9de  12:32  PASS   [Fix: audit kept validated evidence ids scrubbed as phone num]
+F6  before  79784cd  14:51  FAIL   [Round 20: full screenshot set of HEAD 774835d (1280x715)]
+F6  fix     b3cc8de  14:59  PASS   [Round 21: hash covers members/scopes/tags/terraform digest, ]
