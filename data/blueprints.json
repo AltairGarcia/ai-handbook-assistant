@@ -1,0 +1,75 @@
+{
+  "genai-sandbox": {
+    "description": "Isolated GenAI/LLM experimentation: model endpoint, retrieval index, small storage.",
+    "allowed_services": [
+      "azure-openai",
+      "ai-search",
+      "storage-account",
+      "key-vault",
+      "log-analytics",
+      "app-service"
+    ],
+    "defining_services": [
+      "azure-openai",
+      "ai-search"
+    ],
+    "allowed_data_classes": [
+      "public",
+      "internal"
+    ],
+    "max_duration_days": 30,
+    "monthly_budget_usd": 500,
+    "role_groups": [
+      "contributors",
+      "readers"
+    ]
+  },
+  "saas-trial": {
+    "description": "Time-boxed trial of an external SaaS product, wired to Entra ID (SSO) only.",
+    "allowed_services": [
+      "saas-tenant",
+      "entra-enterprise-app",
+      "key-vault"
+    ],
+    "defining_services": [
+      "saas-tenant",
+      "entra-enterprise-app"
+    ],
+    "allowed_data_classes": [
+      "public",
+      "internal"
+    ],
+    "max_duration_days": 45,
+    "monthly_budget_usd": 300,
+    "role_groups": [
+      "users",
+      "app-admins"
+    ]
+  },
+  "digital-twin-lab": {
+    "description": "Digital twin experiments: twin models, simulated IoT ingestion, dashboards.",
+    "allowed_services": [
+      "digital-twins",
+      "iot-hub",
+      "storage-account",
+      "key-vault",
+      "log-analytics",
+      "power-bi"
+    ],
+    "defining_services": [
+      "digital-twins",
+      "iot-hub"
+    ],
+    "allowed_data_classes": [
+      "public",
+      "internal",
+      "confidential"
+    ],
+    "max_duration_days": 60,
+    "monthly_budget_usd": 800,
+    "role_groups": [
+      "contributors",
+      "readers"
+    ]
+  }
+}

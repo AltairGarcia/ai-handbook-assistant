@@ -1,0 +1,105 @@
+{
+  "azure-openai": {
+    "contributors": {
+      "role": "Cognitive Services OpenAI User",
+      "plane": "data"
+    },
+    "readers": {
+      "role": "Reader",
+      "plane": "control"
+    }
+  },
+  "ai-search": {
+    "contributors": {
+      "role": "Search Index Data Contributor",
+      "plane": "data"
+    },
+    "readers": {
+      "role": "Search Index Data Reader",
+      "plane": "data"
+    }
+  },
+  "storage-account": {
+    "contributors": {
+      "role": "Storage Blob Data Contributor",
+      "plane": "data"
+    },
+    "readers": {
+      "role": "Storage Blob Data Reader",
+      "plane": "data"
+    }
+  },
+  "key-vault": {
+    "contributors": {
+      "role": "Key Vault Secrets User",
+      "plane": "data"
+    },
+    "readers": {
+      "role": "Key Vault Reader",
+      "plane": "control"
+    }
+  },
+  "log-analytics": {
+    "contributors": {
+      "role": "Log Analytics Reader",
+      "plane": "control"
+    },
+    "readers": {
+      "role": "Log Analytics Reader",
+      "plane": "control"
+    }
+  },
+  "app-service": {
+    "contributors": {
+      "role": "Website Contributor",
+      "plane": "control"
+    },
+    "readers": {
+      "role": "Reader",
+      "plane": "control"
+    }
+  },
+  "digital-twins": {
+    "contributors": {
+      "role": "Azure Digital Twins Data Owner",
+      "plane": "data",
+      "note": "data-plane role on the twin instance only; the name says Owner but it is not an ARM Owner role"
+    },
+    "readers": {
+      "role": "Azure Digital Twins Data Reader",
+      "plane": "data"
+    }
+  },
+  "iot-hub": {
+    "contributors": {
+      "role": "IoT Hub Data Contributor",
+      "plane": "data"
+    },
+    "readers": {
+      "role": "IoT Hub Data Reader",
+      "plane": "data"
+    }
+  },
+  "power-bi": {
+    "contributors": {
+      "role": "Workspace Member",
+      "plane": "powerbi",
+      "note": "managed in Power BI, not Azure RBAC"
+    },
+    "readers": {
+      "role": "Workspace Viewer",
+      "plane": "powerbi",
+      "note": "managed in Power BI, not Azure RBAC"
+    }
+  },
+  "entra-enterprise-app": {
+    "users": {
+      "role": "App role: User",
+      "plane": "app"
+    },
+    "app-admins": {
+      "role": "App role: Admin (inside the SaaS only)",
+      "plane": "app"
+    }
+  }
+}

@@ -1,0 +1,179 @@
+# Handbook assistant with sources, inside an ops-guardrails prototype
+
+> **Resumo (PT-BR):** protótipo que especifiquei e dirigi com o Claude Code em 21/10/2026, com dados fictícios, rodando local. Um assistente que responde só com base num manual interno, mostra a página de onde tirou a resposta, diz "não está no manual" quando não sabe e bloqueia pedido de senha. O código confere cada citação antes de mostrar a resposta. Em volta, um fluxo de pedidos com regras em código e aprovação humana. Testes e casos de avaliação (modo simulado) rodam a cada mudança (GitHub Actions).
+
+**Fake data. Not connected to any cloud.** Built with Claude Code (see *How I built it*).
+
+## The assistant (start here)
+
+![Live run: an answer with citations, a question not in the handbook, and a blocked request](docs/demo.gif)
+
+*Recorded Dec 8, 2026 in Live mode (real model): 1) answer with 3 citations, 2) "Not in the handbook", 3) blocked by code before any model call.*
+
+The Help tab answers questions only from `docs/handbook/` (7 short fake pages). In order:
+
+1. **Scope guard in code, before any model call** (`ASSISTANT_PATTERNS` in `server.js`): requests for credentials and "ignore the handbook" are blocked with a fixed reply.
+2. **Retrieval**: local BM25 keyword search, top 3 chunks (`retrieve()`).
+3. **Facts from data, not from the model**: blueprint facts (duration, budget, data classes, services, approvers) come from a lookup in `data/blueprints.json`.
+4. **One isolated model call** (`runClaude()`): local `claude -p`, no tools. System prompt: answer only from SOURCES, cite the pages, or say "Not in the handbook — ask the platform team". The question is fenced as data.
+5. **The answer is checked before it is shown** (`checkAnswer()`): it must cite only pages that were retrieved, or it is discarded.
+6. **Traceability**: the UI shows "answered by: code / model / mock" and the cited chunks. The audit log records the page ids and a hash of the handbook version, never the question text.
+
+### Known gaps, stated up front
+
+- JavaScript, not TypeScript.
+- Keyword search (BM25). No embeddings or vector search.
+- The model runs through the local `claude` CLI, not Azure OpenAI. The call lives in one function (`runClaude()`), so changing the provider means changing that function.
+- A valid citation does not prove the answer is faithful. This gap is shown in red in the controls table.
+- The handbook is fake and small (7 pages).
+
+### Evidence
+
+- `npm test`: 57 tests. `node evals/run.js`: 12 intake cases + 11 assistant cases (mock mode: tests retrieval and the scope guard, not the model).
+- `node evals/run.js --real` (real model): run once on Dec 8, 2026: 12/12 intake and 11/11 assistant cases passed. In the assistant run, 4 answers with citations and 1 "Not in the handbook" came from the model; the other 6 were handled by code before any model call. One run only; results can vary. Output: `evals/results/2026-12-08-real-model.txt`.
+
+## How I built it
+
+I specified it, directed the coding agent (Claude Code), reviewed the changes, and ran the tests and evals. Most of the code was not written by hand. Built in one day (Oct 21, 2026). The public history starts from a cleaned snapshot (Dec 8, 2026).
+
+## The rest of the prototype
+
+The same app also shows how I would operate an isolated "exploration engine" where business teams prototype GenAI, digital twins and SaaS:
+shape the incoming request, check it against approved patterns, propose a workspace, get a human decision, and keep the lifecycle under control.
+
+## Run
+
+Requires Node 22. No dependencies to install.
+
+```bash
+npm start                  # http://localhost:4317  (Offline demo model by default)
+EXTRACTOR=real npm start   # start with the Live (Claude) model (needs the local `claude` CLI)
+AUDIT_FILE=/tmp/audit.jsonl npm start   # audit file path (default data/audit.log.jsonl); SEED=0 skips the sample queue
+npm test                   # node:test, 57 tests
+node evals/run.js          # 12 intake cases + 11 assistant cases, mock extractor
+node evals/run.js --real   # same cases through the claude CLI (slow, can vary)
+npm run handbook           # regenerate docs/handbook/blueprints.md from data/blueprints.json
+```
+
+The server listens on 127.0.0.1 only. The UI has an "AI model: Offline demo | Live (Claude)" toggle (mock / real in the code). On start the queue is seeded with the 5 sample requests through the offline path (they are set in a manufacturing company, with generic fake names). Tests and checks should always use a temp `AUDIT_FILE`.
+
+## What it does
+
+1. **Intake**: free-text request in, structured intake out (title, objective, owner, data classes, services, users, duration, external SaaS).
+2. **Guardrails** (plain code, `data/blueprints.json`): match one of 3 approved patterns (`genai-sandbox`, `saas-trial`, `digital-twin-lab`) and raise flags: personal data, data class not allowed, external SaaS, duration over max, unknown service (kept as `unknown:<name>`, never dropped), no single pattern fits, large group, privilege escalation. Decision: `ready_for_approval`, `needs_security_review` or `rejected`.
+3. **Proposal**: workspace and Entra-style group names (with a short suffix from the proposal id), **service-scoped roles** per group (`data/service-roles.json`, for example Cognitive Services OpenAI User, Search Index Data Reader, Storage Blob Data Contributor), tags (owner, cost_center placeholder, expires_on), a **budget alert threshold** and a proposed spend response, and a Terraform draft labeled "DRAFT — not applied".
+4. **Human decision**: the approver first sees a "What will run" panel (resolved actions, permission change none → listed roles, network note, rollback) and **Approve is bound to the hash of that preview**, which is recorded in the audit log. Approve or deny with a reason, by an approver on the allowlist (`data/approvers.json`). Security-review items need a security approver **and an evidence reference** (DPIA, ticket or data-owner confirmation), validated server-side. The requester cannot approve their own request. Every event goes to `data/audit.log.jsonl`.
+5. **Lifecycle report**: each prototype gets a stage: active, expiry warning (alarm 15 days before), grace (10 days), access removal due, then retired / moved to a decommissioned group (only ever proposed). Members inactive for more than 30 days are listed too. Every step is a proposal that needs approval. Demo "today" (`2026-10-22`) is the single clock for the lifecycle report, the proposals and the metrics. Nothing is ever deleted. The sequence follows the Microsoft Cloud Adoption Framework sandbox guidance (expiry tag, automation, remove access, move to a decommissioned management group): https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/considerations/sandbox-environments . The 15-day alarm and 10-day grace come from a community sandbox-automation runbook (github.com/mobindaraie/Sandbox-Automation), not from the CAF text.
+6. **Help assistant** (enablement tab): answers questions only from `docs/handbook/` (7 short fake pages; the blueprints page is generated from `data/blueprints.json`). Retrieval is local BM25 keyword search, top 3 chunks, no embeddings. Code runs first: credential and "ignore the handbook" requests are blocked, blueprint facts (duration, budget, data classes, services, and who approves) are answered by a lookup in `data/blueprints.json` ("answered by: code (blueprint lookup)"), and a question with no keyword match gets a fixed reply. The model is not called in any of these cases. Owner or skip-review questions are legitimate and go to retrieval. Otherwise the answer comes from `claude -p` (no tools, system prompt: answer only from SOURCES, cite pages, or say "Not in the handbook — ask the platform team"; the question is fenced as data). Code then checks that the answer cites only retrieved pages, else discards it. Citations are parsed leniently (case, comma lists). Mock mode returns the best-matching passage verbatim and labels it "best-matching passage (no reasoning)", never "grounded". The UI shows "answered by: code / model / mock" and the cited chunks. The audit log records `question_asked` with the asker id, page ids and a short hash of the handbook corpus (which exact content answered), never the question text. The real assistant call times out after 30 s.
+7. **Value metrics** (tab): six numbers (requests this week, share needing a security review, fit to an approved sandbox type, AI answers that could not be used, expired sandboxes still in use, people with unused access) plus the value model below them. Request counts come from the in-memory proposals (so they stay right if the audit file disappears), timings and failures from the audit log, lifecycle numbers from the fixtures; each metric states its source in its formula.
+8. **PowerShell preview** (`scripts/Invoke-LifecycleCleanup.ps1`): reads the lifecycle report and, per proposed action, calls `ShouldProcess`. Default run is `-WhatIf`. It never calls a cloud API.
+
+## How we'd measure value
+
+Baseline first (setup time, stale accesses, expired-but-running prototypes today), then compare after use. No ROI is claimed.
+
+The Value metrics tab has a value model (`data/value-assumptions.json`; every field is marked "assumption — replace with baseline"). **Every number on the reviewer-time card is an assumption until you replace it with a baseline.** It shows gross saving, the **incremental** cost of running the tool (its upkeep hours and the model cost per request) and **net = gross − cost**, which can be negative (the card then says so in red). Approver time is in both the manual and the assisted path, so it cancels out and is not counted as a cost, and the specialist's own job is not a cost of the tool either. The card states the volume above which it pays off ("Pays off above N requests/month"). Three scenarios (conservative, realistic, optimistic), a J-curve for the first `ramp_months` months, and the break-even volume per scenario. Humans still review every request: that review time is counted (the verification tax). Measured, not modeled: the bottleneck (where waiting requests sit), the configured budget alert threshold of expired sandboxes that show activity (a threshold, not measured spend or exposure), and risk as event counts (stale accesses and expired sandboxes detected, requests flagged for personal-data review, privilege-escalation requests rejected; detected and proposed, nothing is removed). Time to first useful prototype is decomposed; stages the prototype does not measure show "not measured", never 0, and open requests count as still running. Quote: "We don't measure AI by the code it writes but by the bottlenecks it clears." (DORA team, Google Cloud, *The ROI of AI-Assisted Software Development*, 2026; via InfoQ, May 2026: https://www.infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report/).
+
+## Architecture
+
+```
+ request text (UNTRUSTED)
+        |
+        v
+ +--------------+    mock: keyword rules (tests, eval, plan B)
+ |  extractor   |    real: `claude -p` (no tools, request + requester fenced as data)
+ +--------------+
+        | candidate JSON (may be wrong or hostile)
+        v
+ +--------------+
+ | schema check |  strict: bad enum / type / extra field -> reject, never repair
+ +--------------+
+        v
+ +--------------+    also scans the RAW text for privilege-escalation phrases
+ |  guardrails  |    (deterministic; the model never decides)
+ +--------------+
+        v
+ proposal + Terraform DRAFT --> human approval (allowlist, reason, evidence) --> audit log
+                                   (nothing is applied by this prototype)
+```
+
+Files: `server.js` (extractor, validation, guardrails, plan, audit, lifecycle, assistant, metrics, HTTP), `docs/handbook/`, `public/index.html` (UI), `data/` (blueprints, service roles, approvers, fake users and prototypes), `evals/`, `test/`, `scripts/`.
+
+## Controls: threat → control → evidence
+
+The "How it's built" tab has a table where each row names the test or eval case that exercises the control (`data/controls.json`; a test checks that every name exists). Principle mapping to the BSI/ANSSI ideas is my reading. One row is an explicit gap (a valid citation does not prove the claim is faithful), shown in red. A defense without evidence is only design intent.
+
+## Input hardening
+
+Identities (requester, approver, asker) are NFKC-normalized and rejected (400) if they contain control, format or separator characters, so an invisible character cannot dodge the no-self-approval rule. Request text is NFKC-normalized and stripped of format characters (bidi overrides, zero-width) before the guardrails and before it is shown. Request bodies are capped at 6 × the text limit + 1 KB (enough for JSON-escaped text); anything larger gets a clean 413 with `Connection: close`. A JSON body that is not an object gets 400. The evidence reference must contain a digit (a ticket or assessment id), not free prose.
+
+## Zero Trust: design intent vs what this prototype actually enforces
+
+My reading of Zero Trust applied to LLM systems (BSI/ANSSI-style principles). Not an official mapping.
+
+| Principle | Design intent | What this prototype actually enforces |
+|---|---|---|
+| No implicit trust | Request text is untrusted. | Fenced in the prompt (fence markers stripped from the text), strict schema on model output, raw text scanned by regex independently of the model. |
+| Model never decides | LLM only extracts. | Blueprint, flags and decision are plain code. |
+| Least privilege | Service-scoped roles via groups, no standing elevation. | The plan lists data-plane roles per requested service. No Owner/Contributor at resource-group or subscription scope. Draft only: nothing is assigned. |
+| Sandboxing | Isolated, budgeted, time-boxed workspace. | Allowed services and data classes are checked before a proposal exists. Resource group, budget alert and expiry tag exist only as a draft. |
+| Human in the loop | Every change needs a person. | Approver allowlist, security approver, reason, evidence reference, no self-approval. The approver is a dropdown (simulated). |
+| Continuous monitoring | Always-on lifecycle checks. | On-demand report over fixtures. Nothing runs on a schedule. |
+| Auditability | Tamper-evident record. | JSONL append-only by code, **not tamper-evident**. Writes fail closed. Free text scrubbed. |
+| Limited agent power | No credentials. | True here: output is text only. Request text never reaches the Terraform, only validated fields. |
+| Fully autonomous: not recommended | Agent proposes, people decide. | No automatic provisioning, deletion or approval path exists in the code. |
+
+## Implemented here / Proposed for production
+
+**Implemented here**
+- Extraction (mock or real) and strict schema validation.
+- Deterministic guardrails and the raw-text escalation scan.
+- Proposal, service-scoped role plan and Terraform draft (text only).
+- Approver allowlist, reasons, evidence reference, separation of duties.
+- Append-only audit file with scrubbing, fail-closed writes.
+- On-demand lifecycle report with proposed actions, plus a PowerShell preview script.
+- Local-only server (127.0.0.1, Host and content-type checks).
+
+**Proposed for production**
+- Identity from the SSO (Entra) session, authorization server-side, approvers through PIM or group membership. The dropdown here is a simulation.
+- Azure Policy / platform guardrails enforcing the same rules. This code is a pre-check, not an enforcement point.
+- Terraform from tested modules, `plan` in CI, applied by a pipeline identity after approval. The draft here was not run through `terraform validate`.
+- Tamper-evident audit: ship to Log Analytics or immutable storage, hash-chain the records.
+- Scheduled monitoring and Entra access reviews instead of an on-demand report. Budget alerts wired to automation: **Azure budgets alert, they do not stop spend**, so spend response (auto-shutdown, expiry cleanup) is a separate, approved step.
+- Sensitivity labels (Purview) to verify declared data classes (they are self-declared by the requester here), private endpoints per blueprint.
+- Data-handling terms for the model provider, or a model inside the tenant, before real requests are sent.
+
+## Privacy
+
+- **Real mode sends the intake text to the model provider** through the local `claude` CLI. Mock mode keeps everything on the machine. Use fake requests only.
+- The audit log holds actor ids, proposal ids, short titles (max 60 chars) and decision reasons (max 200 chars), with emails and phone-like numbers removed. It never holds the request text.
+
+## PowerShell preview
+
+```powershell
+./scripts/Invoke-LifecycleCleanup.ps1                        # preview (-WhatIf is the default)
+./scripts/Invoke-LifecycleCleanup.ps1 -Path ./report.json    # from a saved report
+```
+
+The script follows the same stage sequence (alarm, grace, remove access, retire, move to decommissioned). `pwsh` is not installed on the machine where I built this, so the script has **not been executed** and I have not pasted any output. Its syntax is unverified until someone runs it with PowerShell 7.
+
+## What it is NOT
+
+- **Local demo, no auth:** `POST /api/mode` (the Offline demo / Live toggle) has no authentication: anyone who can reach the local server can switch the model on. The server listens on 127.0.0.1 only. A real system would restrict it to an admin identity.
+- The escalation scan is a first line of defense, not a complete one. It runs on a normalized copy (NFKC, format characters removed, a short look-alike letter map, accents stripped) in English, Portuguese and Spanish. Other languages, encodings (base64) or spaced-out letters still get through.
+- No real provisioning, no Terraform is run, no Azure or Entra connection.
+- No real IAM. Approver identity is a dropdown. A real system takes it from SSO.
+- The **mock extractor** is keyword rules for the sample requests. It tests the guardrails and the flow, not the model. It does not understand negation ("no personal data" would still flag personal data), and it only recognizes a fixed list of unknown technologies.
+- The **real extractor** can fail, time out (60 s) or read a request differently from the mock. The UI shows the error and offers the mock. Results can vary between runs.
+- Proposals live in memory (restart clears them). The audit log is the only file written.
+- The assistant's mock mode is retrieval only: it cannot judge whether the answer is really in the handbook (low keyword coverage stands in for it). Real mode can, and its output is checked for valid citations. The handbook is fake. Questions are sent to the model provider in real mode.
+- The metrics are over a handful of fixtures and demo requests: they show the formulas, not real performance. The median decision time is seconds because a person clicks right away.
+- The regex escalation scan is a first line, not a complete prompt-injection defense. Its job here is to show that the decision does not depend on the model.
+
+## Next steps
+
+- SSO identity and Entra groups for approvers.
+- Terraform modules per blueprint with CI plan and Azure Policy.
+- Persist proposals; notifications before expiry through the approved channel.
+- Grow the eval set with anonymized real requests; run `--real` on a schedule and track drift.
+- Tag-based cost reporting per prototype and a retire/transition checklist.

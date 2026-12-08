@@ -1,0 +1,47 @@
+{
+  "requests_per_month": {
+    "value": 40,
+    "unit": "requests per month",
+    "source": "assumption \u2014 replace with baseline"
+  },
+  "baseline_days_to_sandbox": {
+    "value": 5,
+    "unit": "days from request to a working sandbox",
+    "source": "assumption \u2014 replace with baseline"
+  },
+  "manual_review_minutes_per_request": {
+    "value": 45,
+    "unit": "minutes of human review per request, today",
+    "source": "assumption \u2014 replace with baseline"
+  },
+  "assisted_review_minutes_per_request": {
+    "value": 15,
+    "unit": "minutes of human review per request, with the agent",
+    "source": "assumption \u2014 replace with baseline"
+  },
+  "reviewer_cost_usd_per_hour": {
+    "value": 60,
+    "unit": "USD per reviewer hour",
+    "source": "assumption \u2014 replace with baseline"
+  },
+  "tool_maintenance_hours_per_month": {
+    "value": 8,
+    "unit": "hours per month of EXTRA upkeep of this tool (blueprints, handbook, evals); the specialist's job exists either way",
+    "source": "assumption \u2014 replace with baseline"
+  },
+  "model_cost_usd_per_request": {
+    "value": 0.05,
+    "unit": "USD of model usage per request",
+    "source": "assumption \u2014 replace with baseline"
+  },
+  "approver_minutes_per_request": {
+    "value": 10,
+    "unit": "minutes of approver time per request, present in both paths: shown for transparency, it cancels out",
+    "source": "assumption \u2014 replace with baseline"
+  },
+  "ramp_months": {
+    "value": 3,
+    "unit": "months of slower review while two paths run in parallel",
+    "source": "assumption \u2014 replace with baseline"
+  }
+}

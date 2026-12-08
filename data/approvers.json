@@ -1,0 +1,5 @@
+{
+  "ready_for_approval": ["maria.platform@example.com", "tom.platform@example.com", "raj.security@example.com", "sofia.security@example.com"],
+  "needs_security_review": ["raj.security@example.com", "sofia.security@example.com"],
+  "demo_not_approver": "intern.demo@example.com"
+}

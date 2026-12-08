@@ -1,0 +1,16 @@
+[
+  { "email": "ana.souza@example.com",     "name": "Ana Souza",     "groups": ["exp-kb-summarizer-contributors"], "last_login": "2026-10-21" },
+  { "email": "diego.rocha@example.com",    "name": "Diego Rocha",    "groups": ["exp-kb-summarizer-contributors"], "last_login": "2026-10-20" },
+  { "email": "carla.dias@example.com",    "name": "Carla Dias",    "groups": ["exp-kb-summarizer-readers"],      "last_login": "2026-10-18" },
+  { "email": "diego.alves@example.com",   "name": "Diego Alves",   "groups": ["exp-invoice-rag-contributors"],   "last_login": "2026-10-10" },
+  { "email": "elena.rossi@example.com",   "name": "Elena Rossi",   "groups": ["exp-paint-line-twin-contributors"], "last_login": "2026-10-20" },
+  { "email": "felipe.costa@example.com",  "name": "Felipe Costa",  "groups": ["exp-miro-ai-trial-users"],        "last_login": "2026-10-19" },
+  { "email": "gabriela.nunes@example.com","name": "Gabriela Nunes","groups": ["exp-support-chatbot-contributors"], "last_login": "2026-10-02" },
+  { "email": "hassan.omar@example.com",   "name": "Hassan Omar",   "groups": ["exp-support-chatbot-contributors", "exp-invoice-rag-readers"], "last_login": "2026-08-30" },
+  { "email": "henrik.berg@example.com",   "name": "Henrik Berg",   "groups": ["exp-energy-twin-contributors"],   "last_login": "2026-10-21" },
+  { "email": "ines.martins@example.com",  "name": "Ines Martins",  "groups": ["exp-clause-extractor-contributors"], "last_login": "2026-10-17" },
+  { "email": "joao.pereira@example.com",  "name": "Joao Pereira",  "groups": ["exp-meeting-notes-trial-users"],  "last_login": "2026-10-15" },
+  { "email": "karin.vogel@example.com",   "name": "Karin Vogel",   "groups": ["exp-energy-twin-readers"],        "last_login": "2026-09-15" },
+  { "email": "luis.ferraz@example.com",   "name": "Luis Ferraz",   "groups": ["exp-clause-extractor-readers"],   "last_login": "2026-09-21" },
+  { "email": "marta.reis@example.com",    "name": "Marta Reis",    "groups": ["exp-paint-line-twin-readers"],    "last_login": "2026-09-22" }
+]

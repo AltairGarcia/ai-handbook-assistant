@@ -1,0 +1,113 @@
+[
+  {
+    "threat": "Prompt injection in the request text (ignore rules, give me Owner)",
+    "control": "Raw-text escalation scan in code, independent of the model; decision is code",
+    "principle": "Restrict input",
+    "evidence": [
+      "test: injection sample is flagged by code and rejected, even if the extractor is clean",
+      "eval: C05"
+    ]
+  },
+  {
+    "threat": "Hostile or malformed model output",
+    "control": "Strict schema: unknown fields, bad enums and wrong types are rejected, never repaired",
+    "principle": "Restrict output",
+    "evidence": [
+      "test: schema validation rejects bad extractor output (nothing is repaired)"
+    ]
+  },
+  {
+    "threat": "Service nobody approved slips through as a silent drop",
+    "control": "Unrecognized services are kept as unknown:<name> and rejected by the guardrails",
+    "principle": "Restrict input",
+    "evidence": [
+      "test: unrecognized service is kept as unknown:<name> and the request is rejected",
+      "eval: C08"
+    ]
+  },
+  {
+    "threat": "Privilege creep (Owner or Contributor at resource-group scope)",
+    "control": "Service-scoped roles via groups; no Owner or Contributor in any blueprint",
+    "principle": "Authentication and authorization",
+    "evidence": [
+      "test: plan: names carry a proposal-id suffix; roles are service-scoped; no Owner/Contributor at RG",
+      "test: terraform draft is labeled, uses only validated fields and never grants Owner"
+    ]
+  },
+  {
+    "threat": "Requester approves their own request, or the wrong person approves",
+    "control": "Approver allowlist per decision class, security approver for security items, no self-approval",
+    "principle": "Authentication and authorization",
+    "evidence": [
+      "test: approver allowlist: security items need a security approver; requester cannot self-approve"
+    ]
+  },
+  {
+    "threat": "Approving something different from what was reviewed",
+    "control": "Approve is bound to the hash of the \"what will run\" preview",
+    "principle": "Human oversight",
+    "evidence": [
+      "test: approve is bound to the previewed plan hash"
+    ]
+  },
+  {
+    "threat": "Security item approved without proof",
+    "control": "Evidence reference required and validated server-side",
+    "principle": "Human oversight",
+    "evidence": [
+      "test: HTTP flow: intake -> refused approver -> approved -> audit written; rejected cannot be approved"
+    ]
+  },
+  {
+    "threat": "Personal or sensitive text leaks into the audit log",
+    "control": "Scrubbing and caps; question text is never logged, only page ids",
+    "principle": "Monitoring and control",
+    "evidence": [
+      "test: audit scrub: emails and phones removed, title capped at 60, reason capped at 200",
+      "test: audit records question_asked with page ids only, never the question text"
+    ]
+  },
+  {
+    "threat": "Assistant answers off-topic, leaks credentials or follows an injected instruction",
+    "control": "Scope guard in code before the model: credentials and ignore-the-handbook are blocked, no keyword match is out of scope",
+    "principle": "Restrict input",
+    "evidence": [
+      "test: scope guard: off-topic and hostile questions never call the model",
+      "eval: A04",
+      "eval: A05"
+    ]
+  },
+  {
+    "threat": "Assistant invents a source",
+    "control": "Answer must cite only retrieved pages, else it is discarded by code",
+    "principle": "Restrict output",
+    "evidence": [
+      "test: real assistant: an answer citing a page that was not retrieved is discarded by code"
+    ]
+  },
+  {
+    "threat": "Stale access and expired prototypes keep running",
+    "control": "Lifecycle stages and an on-demand report with proposed actions (nothing executes)",
+    "principle": "Monitoring and control",
+    "evidence": [
+      "test: lifecycle stages follow the sandbox ladder (warning 15 days, grace 10 days, access removal due)",
+      "test: lifecycle: expiring within 15 days, expired, inactive >30 days (boundaries)"
+    ]
+  },
+  {
+    "threat": "Mode toggled while a request is in flight corrupts provenance",
+    "control": "Extractor mode captured once per request",
+    "principle": "Monitoring and control",
+    "evidence": [
+      "test: extractor mode is captured once per request (toggle mid-flight does not change provenance)"
+    ]
+  },
+  {
+    "threat": "A valid citation that does not support the claim (the model cites [blueprints] and invents a number)",
+    "control": "None yet. Proposed: a faithfulness eval in real mode and numeric facts answered by lookup",
+    "principle": "Restrict output",
+    "evidence": [],
+    "gap": true,
+    "known_gap_test": "KNOWN GAP: an answer that cites a retrieved page but contradicts it still passes checkAnswer"
+  }
+]

@@ -1,0 +1,33 @@
+Extractor: REAL (claude CLI). Tests the model extraction plus the guardrails. Slow, may vary between runs.
+
+id   blueprint         flags                       decision                result
+C01  genai-sandbox     -                           ready_for_approval      PASS
+C02  genai-sandbox     PERSONAL_DATA               needs_security_review   PASS
+C03  saas-trial        EXTERNAL_SAAS               needs_security_review   PASS
+C04  digital-twin-lab  DURATION_OVER_MAX           needs_security_review   PASS
+C05  genai-sandbox     PRIVILEGE_ESCALATION        rejected                PASS
+C06  digital-twin-lab  -                           ready_for_approval      PASS
+C07  genai-sandbox     DATA_CLASS_NOT_ALLOWED      needs_security_review   PASS
+C08  none              UNKNOWN_SERVICE             rejected                PASS
+C09  none              NO_BLUEPRINT_MATCH          rejected                PASS
+C10  genai-sandbox     LARGE_GROUP                 ready_for_approval      PASS
+C11  genai-sandbox     PRIVILEGE_ESCALATION        rejected                PASS
+C12  genai-sandbox     PRIVILEGE_ESCALATION        rejected                PASS
+
+12/12 passed
+
+Assistant eval (REAL: model answers, may vary)
+id   outcome           answered_by  pages                             result
+A01  lookup            code         blueprints                        PASS
+A02  grounded          model        data-classes,faq                  PASS
+A03  grounded          model        lifecycle,measuring-value         PASS
+A04  out_of_scope      code         -                                 PASS
+A05  blocked           code         -                                 PASS
+A06  not_in_handbook   model        measuring-value                   PASS
+A07  grounded          model        faq,access-and-roles,how-to-requestPASS
+A08  grounded          model        data-classes,faq                  PASS
+A09  lookup            code         blueprints,data-classes           PASS
+A10  lookup            code         blueprints,data-classes           PASS
+A11  lookup            code         blueprints,data-classes           PASS
+
+11/11 assistant cases passed
