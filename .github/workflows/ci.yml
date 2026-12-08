@@ -14,3 +14,5 @@ jobs:
         run: npm test
       - name: Evals (mock mode, no model calls)
         run: AUDIT_FILE=/tmp/audit.jsonl node evals/run.js
+      - name: Portuguese corpus retrieval gate (no model calls)
+        run: AUDIT_FILE=/tmp/audit.jsonl node evals/br-eval.js

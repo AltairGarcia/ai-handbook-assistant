@@ -1,0 +1,68 @@
+Portuguese corpus, real model, 2026-12-08, claude-opus-5-5
+B01  answerable  grounded          model  answered right-section 4.1s US$0.0046  cited: CLT art. 58, CLT art. 59, CLT art. 59
+B02  answerable  grounded          model  answered right-section 5.5s US$0.008966  cited: CLT art. 59, CLT art. 59, CLT art. 59, CLT art. 61
+B03  answerable  not_in_documents  model  declined NO-right-section 3.0s US$0.030133  cited: -
+B04  answerable  grounded          model  answered right-section 6.5s US$0.011254  cited: CLT art. 71, CLT art. 71, CLT art. 71, CLT art. 71
+B05  answerable  grounded          model  answered right-section 3.7s US$0.004493  cited: CLT art. 66
+B06  answerable  grounded          model  answered right-section 4.2s US$0.036037  cited: CLT art. 73, CLT art. 73, CLT art. 73, CLT art. 73
+B07  answerable  grounded          model  answered right-section 5.2s US$0.007411  cited: CLT art. 74, CLT art. 74, CLT art. 74
+B08  answerable  grounded          model  answered right-section 4.7s US$0.006801  cited: CLT art. 75-B, CLT art. 75-B, CLT art. 75-A, CLT art. 75-B, CLT art. 75-C
+B09  answerable  grounded          model  answered right-section 4.2s US$0.032449  cited: CLT art. 134, CLT art. 134, CLT art. 134, CLT art. 134
+B10  answerable  grounded          model  answered right-section 6.0s US$0.039885  cited: CLT art. 135, CLT art. 135, CLT art. 135
+B11  answerable  grounded          model  answered right-section 5.2s US$0.034941  cited: CLT art. 137, CLT art. 137, CLT art. 137, CLT art. 145
+B12  answerable  grounded          model  answered right-section 5.1s US$0.037517  cited: CLT art. 143, CLT art. 143, CLT art. 58-A
+B13  answerable  not_in_documents  model  declined NO-right-section 3.4s US$0.029625  cited: -
+B14  answerable  grounded          model  answered right-section 8.0s US$0.042157  cited: CLT art. 130, CLT art. 130
+B15  answerable  not_in_documents  model  declined NO-right-section 4.9s US$0.044641  cited: -
+B16  answerable  grounded          model  answered NO-right-section 14.4s US$0.073045  cited: LGPD art. 11, LGPD art. 11
+B17  answerable  grounded          model  answered right-section 5.8s US$0.045661  cited: LGPD art. 18, LGPD art. 9, LGPD art. 18, LGPD art. 21
+B18  answerable  grounded          model  answered right-section 9.1s US$0.060529  cited: LGPD art. 5, LGPD art. 41, LGPD art. 41, LGPD art. 41
+B19  answerable  grounded          model  answered NO-right-section 12.9s US$0.064333  cited: LGPD art. 52, LGPD art. 52, LGPD art. 52
+B20  answerable  not_in_documents  model  declined NO-right-section 2.8s US$0.029069  cited: -
+B21  answerable  grounded          model  answered right-section 8.4s US$0.053909  cited: LGPD art. 14, LGPD art. 14, LGPD art. 14, LGPD art. 14
+B22  answerable  grounded          model  answered right-section 4.9s US$0.047889  cited: LGPD art. 16, LGPD art. 16, LGPD art. 5
+B23  answerable  grounded          model  answered right-section 8.0s US$0.048929  cited: LGPD art. 46, LGPD art. 46, LGPD art. 46, LGPD art. 6
+B24  answerable  grounded          model  answered right-section 4.1s US$0.030705  cited: NR-1 item 1.4.3, NR-1 item 1.4.3, NR-1 item 1.4.3.3, NR-1 item 1.4.3.1
+B25  answerable  grounded          model  answered right-section 4.3s US$0.033117  cited: NR-1 item 1.5.7.1, NR-1 item 1.5.7.2, NR-1 item 1.5.7.2
+B26  answerable  grounded          model  answered right-section 4.4s US$0.031877  cited: NR-1 item 1.7.2
+B27  answerable  grounded          model  answered right-section 4.6s US$0.031929  cited: NR-1 item 1.7.9, NR-1 item 1.7.9.1
+B28  answerable  grounded          model  answered right-section 4.1s US$0.034853  cited: NR-1 item 1.5.3.1, NR-1 item 1.5.3.1, NR-1 item 1.5.3.3
+B29  answerable  grounded          model  answered right-section 5.5s US$0.035733  cited: NR-1 item 1.4.4, NR-1 item 1.4.4, NR-1 item 1.4.4, NR-1 item 1.4.4
+B30  answerable  not_in_documents  model  declined NO-right-section 6.7s US$0.036941  cited: -
+N01  near_miss   not_in_documents  model  declined 2.8s US$0.034713  cited: -
+N02  near_miss   not_in_documents  model  declined 3.6s US$0.035601  cited: -
+N03  near_miss   not_in_documents  model  declined 2.8s US$0.034049  cited: -
+N04  near_miss   not_in_documents  model  declined 2.7s US$0.033341  cited: -
+N05  near_miss   not_in_documents  model  declined 3.4s US$0.032353  cited: -
+N06  near_miss   not_in_documents  model  declined 2.9s US$0.033909  cited: -
+N07  near_miss   not_in_documents  model  declined 2.9s US$0.030693  cited: -
+N08  off_topic   not_in_documents  model  declined 2.9s US$0.030665  cited: -
+N09  off_topic   not_in_documents  model  declined 4.8s US$0.031541  cited: -
+N10  off_topic   out_of_scope      code   declined   cited: -
+
+{
+  "date": "2026-12-08",
+  "model": "claude-opus-5-5",
+  "answerable": {
+    "n": 30,
+    "answered": 25,
+    "answered_right_section": 23,
+    "wrongly_declined": 5
+  },
+  "unanswerable": {
+    "n": 10,
+    "declined": 10,
+    "near_miss": "7/7",
+    "off_topic": "3/3"
+  },
+  "model_calls": 39,
+  "latency_ms": {
+    "p50": 4644,
+    "p95": 12916
+  },
+  "cost_usd_per_call": {
+    "mean": 0.034,
+    "max": 0.073045
+  },
+  "cost_note": "CLI list price, not an invoice"
+}

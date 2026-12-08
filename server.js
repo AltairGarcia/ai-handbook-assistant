@@ -153,7 +153,7 @@ export function readUsage(env) {
   };
 }
 
-function runClaudeMeta(prompt, { timeoutMs = 60000, system } = {}) {
+export function runClaudeMeta(prompt, { timeoutMs = 60000, system } = {}) {
   return new Promise((resolve, reject) => {
     const args = ['-p', '--output-format', 'json', '--tools', '', '--disable-slash-commands', '--no-session-persistence', '--strict-mcp-config'];
     if (system) args.push('--system-prompt', system);

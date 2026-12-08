@@ -56,10 +56,10 @@ In order:
 | Real build bugs kept as regression cases | **6 / 6** stay fixed |
 | Latency per model call | p50 **4.1 s**, p95 **6.9 s** |
 | Cost per model call (CLI list price) | mean **US$ 0.031**, max US$ 0.043 |
-| Unit and security tests | **63** passing in CI |
+| Unit and security tests | **72** passing in CI |
 
 
-- `npm test`: 63 tests. `node evals/run.js`: 12 intake cases + 11 assistant cases (mock mode: tests retrieval and the scope guard, not the model) + the retrieval-quality gate below.
+- `npm test`: 72 tests. `node evals/run.js`: 12 intake cases + 11 assistant cases (mock mode: tests retrieval and the scope guard, not the model) + the retrieval-quality gate below.
 - **Retrieval quality** (`evals/retrieval.js`, no model involved): 28 questions written before the first measurement, 7 of them paraphrased, each with the right handbook page marked. BM25: recall@3 **1.00**, hit@1 **0.93**, MRR **0.96**. Baseline (page title and headings overlap): 0.79 / 0.71 / 0.76. Random pages: 0.47. The eval fails if recall@3 drops below 1.00 or MRR below 0.95. These limits are a regression floor fixed at the Dec 8, 2026 measurement, not a quality target chosen in advance.
 - **Regressions**: 6/6 real build bugs stay fixed (section below).
 - **Answers and refusals, real model** (`node evals/real-run.js`, one run on Dec 8, 2026; output in `evals/results/2026-12-08-real-run.txt`): the 28 answerable questions were all answered, each citing a right page, and none was wrongly declined. Of 12 questions the handbook does not answer (`evals/refusal-cases.json`, written before the run), 11 were declined: 7/8 "near-miss" questions that use the handbook's own words, and 4/4 off-topic ones. The miss is U03 below.
@@ -88,6 +88,24 @@ Six real bugs found during the build (Oct 21, 2026). Each one is now a fixed cas
 | F4 | Round 11 | A requester id with an invisible character was accepted, so the same person could later approve under the clean id. Now rejected (400). |
 | F5 | after Round 10 | The audit scrubber treated a valid evidence id (`DPIA-2026-114`) as a phone number. |
 | F6 | Round 21 | The approval hash covered member counts, not names: Alice's plan could be approved with Bob's preview hash. |
+
+## In Portuguese, on real public documents (LGPD, CLT, NR-1)
+
+The handbook above is fake and small. To test the same pipeline on real text, I added a second corpus: public Brazilian official texts that an HR or workplace-safety assistant answers from. **LGPD** (Lei 13.709/2018, arts. 1–22 and 37–52), **CLT** (working hours, arts. 58–75; vacations, arts. 129–145) and **NR-1** (items 1.4, 1.5 and 1.7, text in force since May 26, 2026). That is 138 sections, one per article or NR item, in `docs/corpus-br/`, with the source URL and date in each file. Official acts are not protected by copyright in Brazil (Lei 9.610/1998, art. 8, IV). `scripts/corpus-br/build.sh` rebuilds the corpus from the official pages. Portuguese has its own tokenizer, index and evals (`br.js`, `evals/br-eval.js`), so the handbook numbers above do not change.
+
+| What was measured (Dec 8, 2026; 30 questions + 10 unanswerable, written before measuring) | Result |
+|---|---|
+| Retrieval, no model: right article in top 3 / first | **23 / 30** (0.77) / 16 / 30 (0.53), MRR 0.65 |
+| Chunking compared on the same questions | sections 0.77 · fixed 60 words 0.83 · fixed 120 words 0.80. A difference of 1–2 questions out of 30, not distinguishable. I kept sections so each citation points to one article. |
+| Real model: answered citing the right article | **23 / 30** |
+| Real model: safely declined because search missed the article | 5 / 30 (B03, B13, B15, B20, B30) |
+| Real model: answered from a neighbouring article (the dangerous kind) | **2 / 30**: B16 cited art. 11 instead of art. 7; B19 ("vazamento de dados") cited art. 52, sanctions, instead of art. 48, "incidente de segurança" |
+| Unanswerable questions declined | **10 / 10** (near-miss 7/7, off-topic 3/3) |
+| Latency and cost per model call | p50 4.6 s, p95 12.9 s · mean US$ 0.034, max US$ 0.073 (CLI list price) |
+
+What this shows: keyword search breaks on vocabulary. "Vazamento" against "incidente de segurança", and "12 por 36" against "doze horas seguidas por trinta e seis". When the right article is not retrieved, the model mostly declines, which is safe (5 cases), but twice it answered from a neighbouring article. **Next step:** hybrid search (meaning plus keyword), measured on these same 30 questions, before and after. A bug found on the way: an early cleanup of the amendment notes silently dropped CLT art. 143. A test now checks the section count per source.
+
+Run: `npm run eval:br` (retrieval and refusals by code, no model; in CI) · `node evals/br-eval.js --real` (one run through the model; results in `evals/results/2026-12-08-br-real-run.txt`).
 
 ## How I built it
 

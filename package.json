@@ -4,11 +4,14 @@
   "description": "Prototype: Exploration Engine Ops Agent (fake data, no cloud connection)",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node server.js",
     "test": "node --test",
     "eval": "node evals/run.js",
-    "handbook": "node scripts/gen-handbook.js"
+    "handbook": "node scripts/gen-handbook.js",
+    "eval:br": "node evals/br-eval.js"
   }
 }
