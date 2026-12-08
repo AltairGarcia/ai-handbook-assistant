@@ -138,7 +138,22 @@ export function realPrompt(text, requester) {
 }
 
 // Local `claude` CLI only: no tools, no network of our own. Resolves with the model's text result.
-function runClaude(prompt, { timeoutMs = 60000, system } = {}) {
+async function runClaude(prompt, opts) { return (await runClaudeMeta(prompt, opts)).text; }
+
+// Token counts and cost come from the CLI's own JSON envelope. cost_usd is the CLI's list-price figure, not a bill.
+export function readUsage(env) {
+  const u = env.usage || {};
+  const n = (x) => (Number.isFinite(x) ? x : 0);
+  const tokens_in = n(u.input_tokens) + n(u.cache_creation_input_tokens) + n(u.cache_read_input_tokens);
+  return {
+    tokens_in: env.usage ? tokens_in : null,
+    tokens_out: env.usage ? n(u.output_tokens) : null,
+    cost_usd: Number.isFinite(env.total_cost_usd) ? +env.total_cost_usd.toFixed(6) : null,
+    model: env.modelUsage ? Object.keys(env.modelUsage)[0] || null : null,
+  };
+}
+
+function runClaudeMeta(prompt, { timeoutMs = 60000, system } = {}) {
   return new Promise((resolve, reject) => {
     const args = ['-p', '--output-format', 'json', '--tools', '', '--disable-slash-commands', '--no-session-persistence', '--strict-mcp-config'];
     if (system) args.push('--system-prompt', system);
@@ -155,7 +170,7 @@ function runClaude(prompt, { timeoutMs = 60000, system } = {}) {
       try {
         const env = JSON.parse(out);
         if (env.is_error) throw new Error(String(env.result).slice(0, 200));
-        finish(resolve, String(env.result).trim());
+        finish(resolve, { text: String(env.result).trim(), usage: readUsage(env) });
       } catch (e) { finish(reject, new Error(`could not read claude CLI output: ${e.message}`)); }
     });
   });
@@ -653,11 +668,11 @@ export async function answerQuestion(question, mode) {
   }
   const pages = [...new Set(hits.map((h) => h.page))];
   const t0 = Date.now();
-  const raw = await runClaude(askPrompt(question, hits), { system: ASK_SYSTEM, timeoutMs: 30000 });
-  const latency_ms = Date.now() - t0; // measured model latency
+  const { text: raw, usage } = await runClaudeMeta(askPrompt(question, hits), { system: ASK_SYSTEM, timeoutMs: 30000 });
+  const latency_ms = Date.now() - t0; // measured model latency (wall clock, includes the CLI start-up)
   const v = checkAnswer(raw, pages);
-  if (!v.ok) return mk('not_in_handbook', 'code', NOT_IN, hits, { detail: `model answer discarded: ${v.why}`, latency_ms });
-  return mk(v.outcome, 'model', v.answer, hits, { latency_ms });
+  if (!v.ok) return mk('not_in_handbook', 'code', NOT_IN, hits, { detail: `model answer discarded: ${v.why}`, latency_ms, usage });
+  return mk(v.outcome, 'model', v.answer, hits, { latency_ms, usage });
 }
 
 // ---------- 9. Ops metrics (live from the audit log and the fixtures; every metric carries its formula) ----------
@@ -910,8 +925,10 @@ export function createApp({ auditFile, mode = process.env.EXTRACTOR === 'real' ?
       return send(res, 502, { error: 'assistant_failed', detail: e.message, mode, fallback: 'mock' });
     }
     // Page ids only: the question text is never written to the log.
-    audit.append({ actor: 'assistant', asker, action: 'question_asked', handbook_version: HANDBOOK_VERSION, reason: `pages: ${r.pages.join(',') || 'none'}; outcome: ${r.outcome}; answered_by: ${r.answered_by}` });
-    send(res, 200, { latency_ms: null, ...r, handbook_version: HANDBOOK_VERSION });
+    const num = (x) => (Number.isFinite(x) ? x : null);
+    audit.append({ actor: 'assistant', asker, action: 'question_asked', handbook_version: HANDBOOK_VERSION, reason: `pages: ${r.pages.join(',') || 'none'}; outcome: ${r.outcome}; answered_by: ${r.answered_by}`,
+      latency_ms: num(r.latency_ms), tokens_in: num(r.usage?.tokens_in), tokens_out: num(r.usage?.tokens_out), cost_usd: num(r.usage?.cost_usd) });
+    send(res, 200, { latency_ms: null, usage: null, ...r, handbook_version: HANDBOOK_VERSION });
   }
 
   async function decide(req, res, id) {

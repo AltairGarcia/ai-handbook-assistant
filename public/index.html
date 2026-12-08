@@ -667,7 +667,7 @@ async function loadAsk() {
     }[data.outcome];
     return h('section', { class: 'card', style: 'margin-top:16px' }, h('div', { class: 'head' }, h('h2', {}, 'Answer'), example ? h('span', { class: 'pill neutral sm', style: 'margin-left:8px' }, 'Example answer') : null, h('span', { class: 'sp' }), pill(pc, label, icon)),
       h('div', { class: 'answer' }, cleanAnswer(data.answer).split('\n').filter(Boolean).map((t) => h('p', { style: 'margin:0 0 8px' }, t))),
-      h('div', { class: 'meta' }, how, data.pages.length ? ` ${data.outcome === 'not_in_handbook' ? 'Searched' : 'From'}: ${data.pages.map(pageName).join(', ')}.` : '', data.latency_ms != null ? ` Claude (live) · ${secs(data.latency_ms)}.` : ''),
+      h('div', { class: 'meta' }, how, data.pages.length ? ` ${data.outcome === 'not_in_handbook' ? 'Searched' : 'From'}: ${data.pages.map(pageName).join(', ')}.` : '', data.latency_ms != null ? ` Claude (live) · ${secs(data.latency_ms)}${data.usage && data.usage.tokens_in != null ? ` · ${data.usage.tokens_in + data.usage.tokens_out} tokens` : ''}${data.usage && data.usage.cost_usd != null ? ` · US$ ${data.usage.cost_usd.toFixed(4)} (list price)` : ''}.` : ''),
       ...(data.sources.length ? [h('div', { style: 'margin-top:12px' }, h('div', { class: 'tgroup', style: 'margin-top:0' }, `${data.outcome === 'not_in_handbook' ? 'Retrieved, not used' : 'Citations'} (${data.sources.length})`),
         data.sources.map((c) => h('div', { class: 'src' }, h('b', { style: 'font-weight:600' }, `${pageName(c.page)}: ${c.heading}`), h('div', {}, readable(c.text)))))] : []),
       techFooter());
