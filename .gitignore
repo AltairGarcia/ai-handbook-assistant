@@ -1,3 +1,4 @@
 node_modules/
 data/audit.log.jsonl
 .DS_Store
+.corpus-src/

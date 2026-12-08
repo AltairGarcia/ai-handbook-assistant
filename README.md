@@ -1,8 +1,8 @@
 # Docs assistant that answers only from your documents, with citations checked by code
 
-> **Resumo (PT-BR):** protótipo que especifiquei e dirigi com o Claude Code em 21/10/2026, com dados fictícios, rodando local. Um assistente que responde só com base num manual interno, mostra a página de onde tirou a resposta, diz "não está no manual" quando não sabe e bloqueia pedido de senha. O código confere cada citação antes de mostrar a resposta. Em volta, um fluxo de pedidos com regras em código e aprovação humana. Testes e casos de avaliação (modo simulado) rodam a cada mudança (GitHub Actions).
+> **Resumo (PT-BR):** protótipo que especifiquei e dirigi com o Claude Code em 21/10/2026 (medições e refinamentos em 08/12/2026), com dados fictícios, rodando local. Um assistente que responde só com base num manual interno, mostra a página de onde tirou a resposta, diz "não está no manual" quando não sabe e bloqueia pedido de senha. O código confere cada citação antes de mostrar a resposta. Em volta, um fluxo de pedidos com regras em código e aprovação humana. Testes e casos de avaliação (modo simulado) rodam a cada mudança (GitHub Actions).
 >
-> **Resultados com o modelo real (08/12/2026, 1 rodada):** 28 de 28 perguntas com resposta foram respondidas citando a página certa; 11 de 12 perguntas sem resposta foram recusadas (a que escapou está explicada abaixo); cerca de 4 s por resposta; custo médio de US$ 0,031 e máximo de US$ 0,043 por resposta (preço de tabela).
+> **Resultados da rodada com o modelo real (08/12/2026, 1 rodada):** 28 de 28 perguntas com resposta foram respondidas citando a página certa; 11 de 12 perguntas sem resposta foram recusadas (a que escapou está explicada abaixo); mediana de 4,1 s e custo médio de US$ 0,031 por chamada ao modelo (máximo US$ 0,043, preço de tabela); as perguntas respondidas por código não chamam o modelo.
 
 **Fake data. Not connected to any cloud.** Built with Claude Code (see *How I built it*).
 
@@ -10,7 +10,7 @@
 
 ![Live run: an answer with citations, a question not in the handbook, and a blocked request](docs/demo.gif)
 
-*Recorded Dec 8, 2026 in Live mode (real model): 1) answer with 3 citations, with latency, tokens and cost under it, 2) "Not in the handbook", 3) blocked by code before any model call. Cost per call varies with the CLI prompt cache (US$ 0.003–0.043 in these runs).*
+*Recorded Dec 8, 2026 in Live mode (real model): 1) answer with 3 citations, with latency, tokens and cost under it, 2) "Not in the handbook", 3) blocked by code before any model call. Cost per model call was US$ 0.027–0.043 in the measured Dec 8 run; the calls in the GIF cost less because the CLI prompt cache was warm.*
 
 The Help tab answers questions only from `docs/handbook/`: 7 short fake pages that describe a fictional internal sandbox platform called "Exploration Engine".
 
@@ -50,8 +50,8 @@ In order:
 
 | What was measured | Result (Dec 8, 2026) |
 |---|---|
-| Answerable questions answered, citing a right page (real model) | **28 / 28** |
-| Unanswerable questions declined (real model) | **11 / 12** (near-miss 7/8, off-topic 4/4) |
+| Answerable questions answered, citing a right page (run with the real model: 25 by the model, 3 by code) | **28 / 28** |
+| Unanswerable questions declined (same run: 8 by the model, 3 by code) | **11 / 12** (near-miss 7/8, off-topic 4/4) |
 | Retrieval: right page in top 3 / first (no model) | **28 / 28** in top 3, 26 / 28 first (simple baseline: 22 / 28 in top 3) |
 | Real build bugs kept as regression cases | **6 / 6** stay fixed |
 | Latency per model call | p50 **4.1 s**, p95 **6.9 s** |
@@ -80,7 +80,7 @@ In order:
 
 Six real bugs found during the build (Oct 21, 2026). Each one is now a fixed case in `evals/regressions.js`, and each case was checked to **fail on the code right before its fix and pass after it** (`evals/results/2026-12-08-regressions-on-pre-fix-code.txt`, run against the original private history).
 
-| Case | Found in | What went wrong |
+| Case | Found in ("Round N" = numbered iteration commits of the original private history) | What went wrong |
 |---|---|---|
 | F1 | Round 2 | An unrecognized service was silently dropped, so a request could pass with a blueprint it did not fit. Now kept as `unknown:<name>` and rejected. |
 | F2 | Round 11 | The privilege-escalation scan only knew English: the same request in Portuguese got through. |
@@ -91,7 +91,7 @@ Six real bugs found during the build (Oct 21, 2026). Each one is now a fixed cas
 
 ## How I built it
 
-I specified it, directed the coding agent (Claude Code), reviewed the changes, and ran the tests and evals. Most of the code was not written by hand. Built in one day (Oct 21, 2026). The public history starts from a cleaned snapshot (Dec 8, 2026).
+Claude Code wrote the code under my direction; I did not write it by hand. A second AI session re-ran the tests and evals and checked the numbers and the files before each push, and I approved and published them. The tests and evals run in CI on every push. The prototype was built in one day (Oct 21, 2026); the measurements, the refusal set and the latency/cost trace were added on Dec 8, 2026. The public history starts from a cleaned snapshot (Dec 8, 2026).
 
 ## The rest of the prototype
 
