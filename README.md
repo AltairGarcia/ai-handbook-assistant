@@ -1,4 +1,4 @@
-# Handbook assistant with sources, inside an ops-guardrails prototype
+# Docs assistant that answers only from your documents, with citations checked by code
 
 > **Resumo (PT-BR):** protótipo que especifiquei e dirigi com o Claude Code em 21/10/2026, com dados fictícios, rodando local. Um assistente que responde só com base num manual interno, mostra a página de onde tirou a resposta, diz "não está no manual" quando não sabe e bloqueia pedido de senha. O código confere cada citação antes de mostrar a resposta. Em volta, um fluxo de pedidos com regras em código e aprovação humana. Testes e casos de avaliação (modo simulado) rodam a cada mudança (GitHub Actions).
 
@@ -8,9 +8,9 @@
 
 ![Live run: an answer with citations, a question not in the handbook, and a blocked request](docs/demo.gif)
 
-*Recorded Dec 8, 2026 in Live mode (real model): 1) answer with 3 citations, 2) "Not in the handbook", 3) blocked by code before any model call.*
+*Recorded Dec 8, 2026 in Live mode (real model): 1) answer with 3 citations, with latency, tokens and cost under it, 2) "Not in the handbook", 3) blocked by code before any model call. Cost per call varies with the CLI prompt cache (US$ 0.003–0.04 in these runs).*
 
-The Help tab answers questions only from `docs/handbook/` (7 short fake pages).
+The Help tab answers questions only from `docs/handbook/`: 7 short fake pages that describe a fictional internal sandbox platform called "Exploration Engine".
 
 ```
  question (untrusted)
