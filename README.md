@@ -4,7 +4,9 @@
 >
 > **Resultados da rodada com o modelo real (08/12/2026, 1 rodada):** 28 de 28 perguntas com resposta foram respondidas citando a página certa; 11 de 12 perguntas sem resposta foram recusadas (a que escapou está explicada abaixo); mediana de 4,1 s e custo médio de US$ 0,031 por chamada ao modelo (máximo US$ 0,043, preço de tabela); as perguntas respondidas por código não chamam o modelo.
 
-**Fake data. Not connected to any cloud.** Built with Claude Code (see *How I built it*).
+> **Página pública (PT-BR): https://altairgarcia.github.io/ai-handbook-assistant/** — "Pergunte à lei": o corpus em português (CLT, LGPD, NR-1, mais abaixo) com uma demo que dá para usar. 39 das 40 perguntas medidas mostram a resposta gravada da rodada real (a 40ª, fora do assunto, o código barra antes do modelo); pergunta nova vai ao servidor em `live/` (porteiro em código no servidor, mesma busca BM25 top 3, mesmo prompt e mesma conferência de citação da medição, com limites por dia). O código da página está no ramo `gh-pages`; o experimento de busca por significado, no ramo `hybrid-br`.
+
+**The English prototype below uses fake data and runs locally, with no cloud connection.** The Portuguese corpus is real public text, and its live demo runs on the small server in `live/`. Built with Claude Code (see *How I built it*).
 
 ## The assistant (start here)
 
@@ -103,9 +105,13 @@ The handbook above is fake and small. To test the same pipeline on real text, I 
 | Unanswerable questions declined | **10 / 10** (near-miss 7/7, off-topic 3/3) |
 | Latency and cost per model call | p50 4.6 s, p95 12.9 s · mean US$ 0.034, max US$ 0.073 (CLI list price) |
 
-What this shows: keyword search breaks on vocabulary. "Vazamento" against "incidente de segurança", and "12 por 36" against "doze horas seguidas por trinta e seis". When the right article is not retrieved, the model mostly declines, which is safe (5 cases), but twice it answered from a neighbouring article. **Next step:** hybrid search (meaning plus keyword), measured on these same 30 questions, before and after. A bug found on the way: an early cleanup of the amendment notes silently dropped CLT art. 143. A test now checks the section count per source.
+What this shows: keyword search breaks on vocabulary. "Vazamento" against "incidente de segurança", and "12 por 36" against "doze horas seguidas por trinta e seis". When the right article is not retrieved, the model mostly declines, which is safe (5 cases), but twice it answered from a neighbouring article. **Tried since (Dec 9):** hybrid search (meaning plus keyword: `mxbai-embed-large` run locally, RRF 1:1), measured on these same 30 questions without the model. Right article in the top 3 went from 23 to 21, and B16/B19 stayed out of the top 3, so it was not adopted (branch `hybrid-br`, `evals/results/2026-12-09-br-hybrid-retrieval.txt`). **Next step:** look at the 7 retrieval misses one by one and test another meaning-based model on the same 30 questions. A bug found on the way: an early cleanup of the amendment notes silently dropped CLT art. 143. A test now checks the section count per source.
 
 Run: `npm run eval:br` (retrieval and refusals by code, no model; in CI) · `node evals/br-eval.js --real` (one run through the model; results in `evals/results/2026-12-08-br-real-run.txt`).
+
+### Live server (`live/`)
+
+New questions on the public page go to a small Cloudflare Worker: the guard in code, BM25 top 3, the same prompt and the same citation check as `br.js`. A test in `live/test/` (run by `npm test`, so in CI) checks that the Worker retrieves the same top 3 with the same scores and builds the same prompt as the repository for all 40 measured questions. The API key lives only in the Worker secret. A daily spend cap and a per-visitor daily limit are kept in a Durable Object; the visitor is an HMAC of the IP with a private secret, and older days are deleted. This folder is the deployed code without the `account_id`; `npx wrangler deploy` needs your own account and secrets.
 
 ## How I built it
 
@@ -118,7 +124,7 @@ shape the incoming request, check it against approved patterns, propose a worksp
 
 ## Run
 
-Requires Node 22. No dependencies to install.
+Requires Node 22. No dependencies to install for the prototype (the live server in `live/` has its own `package.json`).
 
 ```bash
 npm start                  # http://localhost:4317  (Offline demo model by default)

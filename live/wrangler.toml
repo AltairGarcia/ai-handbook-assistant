@@ -1,0 +1,20 @@
+name = "ai-handbook-live"
+main = "src/index.js"
+# account_id: defina o da sua conta Cloudflare (o do deploy real fica fora do repositório)
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ORIGENS = "https://altairgarcia.github.io,http://localhost:8788"
+TETO_USD_DIA = "2.00"
+MAX_POR_VISITANTE = "20"
+
+[[durable_objects.bindings]]
+name = "LIMITES"
+class_name = "Limites"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Limites"]
+
+# A chave NÃO fica aqui: `npx wrangler secret put ANTHROPIC_API_KEY` (digitada pelo dono no Terminal).

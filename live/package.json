@@ -1,0 +1,17 @@
+{
+  "name": "ai-handbook-live",
+  "private": true,
+  "type": "module",
+  "description": "IA ao vivo do portfólio Pergunte à lei: porteiro, BM25 top 3, claude-opus-5-5, checagem de citação, teto por dia e por visitante.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.18.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.172.1"
+  }
+}

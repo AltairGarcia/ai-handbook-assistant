@@ -1,7 +1,7 @@
 {
   "name": "exploration-engine-ops",
   "version": "0.1.0",
-  "description": "Prototype: Exploration Engine Ops Agent (fake data, no cloud connection)",
+  "description": "Docs assistant with checked citations: English prototype on fake data (local only) and a Portuguese corpus of public law texts with a live server in live/",
   "type": "module",
   "private": true,
   "engines": {
