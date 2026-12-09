@@ -247,7 +247,8 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       <h2>Onde ela erra</h2>
       <div>
         <p>O pior erro fica à vista, de propósito. Na pergunta sobre vazamento de dados, a resposta citou o art. 52 da LGPD, que trata das sanções; o certo era o art. 48, que manda comunicar o incidente. A busca é por palavra e não sabe que "vazamento" e "incidente de segurança" falam da mesma coisa. <button class="link chip" type="button" data-q="O que fazer quando acontece um vazamento de dados?" data-sobe="1">Ver esse erro ↑</button></p>
-        <p>O próximo passo é juntar a busca por significado à busca por palavra e medir de novo nestas mesmas 30 perguntas. Até lá, é um protótipo: não está em produção.</p>
+        <p><b>O que tentei e não funcionou.</b> Juntei à busca por palavra uma busca por significado (um modelo que compara o sentido das frases, rodando no meu computador, sem custo) e medi nas mesmas 30 perguntas, sem chamar a IA: o artigo certo entre os 3 primeiros caiu de 23 para 21, e os 2 erros perigosos continuaram. Por isso não entrou no produto. Uma pista: 16 artigos são mais longos do que esse modelo lê de uma vez. <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/c373a15/evals/results/2026-12-09-br-hybrid-retrieval.txt">Ver a medição</a>.</p>
+        <p>O próximo passo é olhar um por um os 7 erros de busca e testar um modelo que leia artigos longos, medindo de novo nestas mesmas 30 perguntas. É um protótipo: não está em produção.</p>
       </div>
     </section>
 
@@ -445,7 +446,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     const texto = esc(r.answer).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]/g, (m, inner) => inner.split(',').map((c) => { const id = c.trim().toLowerCase(); const rep = vistos.has(id); vistos.add(id); return ' <button type="button" class="cita' + (rep ? ' rep' : '') + '" aria-expanded="false" data-lei="' + id + '">' + esc(nome(id)) + '</button>'; }).join(''));
     const porque = r.id === 'B19' ? ' A busca por palavra não sabe que "vazamento" e "incidente de segurança" falam da mesma coisa, e a conferência só checa se o artigo foi buscado.' : (r.id === 'B16' ? ' O art. 11 trata de dados sensíveis; a pergunta pedia as hipóteses gerais do art. 7. A conferência só checa se o artigo foi buscado, não se é o que a pergunta pedia.' : ' A conferência só checa se o artigo foi buscado, não se é o que a pergunta pedia.');
     const certo = r.expect.map(nome).join(' ou ');
-    const alerta = errado ? '<p class="aviso-erro"><b>Erro perigoso, mostrado de propósito.</b> A resposta citou ' + [...new Set(r.cited)].map(nome).join(', ') + ', mas o artigo certo era ' + certo + '.' + porque + ' A próxima versão (busca por significado) será medida neste caso.</p>' : '';
+    const alerta = errado ? '<p class="aviso-erro"><b>Erro perigoso, mostrado de propósito.</b> A resposta citou ' + [...new Set(r.cited)].map(nome).join(', ') + ', mas o artigo certo era ' + certo + '.' + porque + ' A busca por significado testada em 09/12 também não trouxe o artigo certo neste caso.</p>' : '';
     saida.innerHTML = '<div class="resposta">' + texto + '</div><p class="meta">' + custo + ' · toque num artigo para ler o texto da lei</p>' + alerta + achadosHTML(hits, r.expect);
     const primeira = saida.querySelector('.cita');
     if (primeira) { primeira.setAttribute('aria-expanded', 'true'); folha(primeira.dataset.lei, qTokens, errado ? { errada: true, certo } : {}); }
