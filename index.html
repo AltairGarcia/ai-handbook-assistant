@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistente de documentos</title>
+<meta name="description" content="Pergunte sobre férias, jornada de trabalho ou LGPD: o assistente responde só com o que está na lei, mostra o artigo e diz quando não sabe. Projeto de Altair Garcia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+/* Assinatura: a citação vira um botão que abre o artigo oficial, com as palavras da pergunta marcadas a marca-texto. */
+:root {
+  --fundo: #eef1f5; --cartao: #ffffff; --tinta: #0f1b2d; --suave: #5b6778; --linha: #d9dee6;
+  --caneta: #2347d6; --marca: #ffe36e; --ok: #1e7f52; --bloq: #c2412d; --aviso: #a8650f; --apagado: #a3acb8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #0e141b; --cartao: #161e27; --tinta: #e7ecf2; --suave: #98a4b3; --linha: #27313d;
+    --caneta: #8fa8ff; --marca: #6a5a14; --ok: #5fd39b; --bloq: #ff8f7a; --aviso: #f0b75a; --apagado: #556171;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fundo: #0e141b; --cartao: #161e27; --tinta: #e7ecf2; --suave: #98a4b3; --linha: #27313d;
+  --caneta: #8fa8ff; --marca: #6a5a14; --ok: #5fd39b; --bloq: #ff8f7a; --aviso: #f0b75a; --apagado: #556171;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 17px/1.55 "IBM Plex Sans", system-ui, sans-serif; }
+a { color: var(--caneta); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--caneta); outline-offset: 2px; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+.barra { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 18px 0; font-size: 15px; }
+.barra b { font-weight: 600; }
+.barra nav { display: flex; gap: 16px; }
+
+.palco { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 28px 28px 22px; margin-top: 4px; }
+.olho { font: 500 13px/1 "IBM Plex Mono", monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--suave); }
+h1 { font: 700 clamp(30px, 5.2vw, 46px)/1.08 "IBM Plex Sans Condensed", sans-serif; letter-spacing: -.01em; margin: 12px 0 10px; max-width: 18ch; }
+.tese { font-size: 18px; color: var(--suave); margin: 0 0 20px; max-width: 60ch; }
+form { display: flex; gap: 8px; }
+.oculto { position: absolute; left: -9999px; }
+input[type=text] { flex: 1; min-width: 0; font: 400 18px "IBM Plex Sans", sans-serif; padding: 14px 16px; border: 2px solid var(--tinta); border-radius: 6px; background: var(--cartao); color: var(--tinta); }
+button.enviar { font: 600 17px "IBM Plex Sans", sans-serif; padding: 0 22px; border: 2px solid var(--tinta); background: var(--tinta); color: var(--cartao); border-radius: 6px; cursor: pointer; }
+button.enviar:hover { background: var(--caneta); border-color: var(--caneta); color: #fff; }
+.grupos { display: grid; gap: 8px; margin-top: 14px; }
+.grupo { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: baseline; }
+.grupo > span { font: 500 12.5px "IBM Plex Mono", monospace; color: var(--suave); width: 112px; flex-shrink: 0; }
+.chip { font: 400 14.5px "IBM Plex Sans", sans-serif; border: 1px solid var(--linha); background: var(--fundo); color: var(--tinta); border-radius: 999px; padding: 5px 12px; cursor: pointer; text-align: left; }
+.chip:hover { border-color: var(--caneta); color: var(--caneta); }
+
+.caminho { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.caminho li { border-top: 4px solid var(--linha); padding: 8px 2px 0; font-size: 14px; color: var(--apagado); transition: border-color .25s, color .25s; }
+.caminho li b { display: block; font: 600 12.5px "IBM Plex Mono", monospace; letter-spacing: .03em; text-transform: uppercase; }
+.caminho li.ok { border-color: var(--ok); color: var(--tinta); }
+.caminho li.ok b { color: var(--ok); }
+.caminho li.bloq { border-color: var(--bloq); color: var(--tinta); }
+.caminho li.bloq b { color: var(--bloq); }
+.caminho li.aviso { border-color: var(--aviso); color: var(--tinta); }
+.caminho li.aviso b { color: var(--aviso); }
+
+#saida { margin-top: 18px; min-height: 40px; }
+.resposta { border-left: 4px solid var(--tinta); padding: 4px 0 4px 16px; font-size: 18px; white-space: pre-line; }
+.resposta.bloq { border-color: var(--bloq); }
+.resposta.recusa { border-color: var(--ok); }
+.meta { font: 400 13px "IBM Plex Mono", monospace; color: var(--suave); margin-top: 8px; }
+.cita { font: 500 13.5px "IBM Plex Mono", monospace; border: 0; background: var(--marca); color: var(--tinta); padding: 1px 7px; border-radius: 3px; cursor: pointer; white-space: nowrap; }
+.cita:hover, .cita[aria-expanded=true] { outline: 2px solid var(--tinta); }
+.alerta { margin-top: 14px; padding: 10px 14px; border: 1px solid var(--bloq); border-radius: 6px; font-size: 15.5px; }
+.alerta b { color: var(--bloq); }
+.alerta.seguro { border-color: var(--ok); }
+.nota { margin-top: 12px; font-size: 15px; color: var(--suave); }
+.achados { margin-top: 16px; }
+.achados h3 { font: 600 13px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .04em; color: var(--suave); margin: 0 0 6px; }
+.achado { border: 1px solid var(--linha); border-radius: 6px; margin-bottom: 6px; background: var(--fundo); }
+.achado > button { width: 100%; display: flex; justify-content: space-between; gap: 10px; text-align: left; background: none; border: 0; padding: 9px 12px; color: var(--tinta); font: 500 15px "IBM Plex Sans", sans-serif; cursor: pointer; }
+.achado .pt { font: 400 12.5px "IBM Plex Mono", monospace; color: var(--suave); white-space: nowrap; }
+.lei { font: 400 16.5px/1.6 "IBM Plex Serif", Georgia, serif; padding: 2px 14px 12px; max-height: 320px; overflow: auto; }
+.lei mark { background: var(--marca); color: inherit; padding: 0 2px; }
+.lei a { font: 400 13px "IBM Plex Mono", monospace; }
+.honesto { margin-top: 18px; padding-top: 12px; border-top: 1px dashed var(--linha); font-size: 14px; color: var(--suave); }
+
+section.bloco { margin: 44px 0; }
+h2 { font: 700 26px/1.15 "IBM Plex Sans Condensed", sans-serif; margin: 0 0 12px; }
+.placar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.placar div { background: var(--cartao); border: 1px solid var(--linha); border-radius: 8px; padding: 14px 16px; }
+.placar strong { font: 700 30px/1 "IBM Plex Sans Condensed", sans-serif; display: block; margin-bottom: 6px; }
+.placar .ruim strong { color: var(--bloq); }
+.placar p { margin: 0; font-size: 15.5px; color: var(--suave); }
+.fonte { font: 400 12.5px "IBM Plex Mono", monospace; color: var(--suave); }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+ul.lista { padding-left: 20px; margin: 0; } ul.lista li { margin-bottom: 6px; }
+.botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.botao { font: 500 15px "IBM Plex Sans", sans-serif; padding: 10px 16px; border: 1.5px solid var(--tinta); border-radius: 6px; color: var(--tinta); text-decoration: none; }
+.botao.cheio { background: var(--tinta); color: var(--cartao); }
+.botao:hover { border-color: var(--caneta); color: var(--caneta); }
+.botao.cheio:hover { background: var(--caneta); color: #fff; }
+.sobre { background: var(--cartao); border: 1px solid var(--linha); border-radius: 10px; padding: 22px 24px; }
+footer { padding: 26px 0 50px; color: var(--suave); font-size: 14px; }
+
+@media (max-width: 680px) {
+  .palco { padding: 20px 16px 16px; }
+  form { flex-direction: column; }
+  button.enviar { padding: 12px; }
+  .grupo > span { width: 100%; }
+  .caminho { grid-template-columns: repeat(2, 1fr); }
+  .placar, .duas { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .caminho li { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="barra">
+    <span><b>Altair Garcia</b> · TI e IA · Porto Alegre</span>
+    <nav><a href="#resultados">Resultados</a><a href="#sobre">Sobre</a><a href="https://github.com/AltairGarcia/ai-handbook-assistant">Código ↗</a></nav>
+  </div>
+
+  <main>
+    <div class="palco">
+      <span class="olho">Assistente de documentos · protótipo</span>
+      <h1>Pergunte sobre férias, jornada de trabalho ou LGPD.</h1>
+      <p class="tese">Ele responde só com o que está na lei, mostra o artigo de onde tirou e diz quando não sabe. São 138 trechos oficiais da CLT, da LGPD e da NR-1.</p>
+
+      <form id="f" autocomplete="off">
+        <label for="q" class="oculto">Sua pergunta</label>
+        <input id="q" type="text" placeholder="Ex.: Quanto tempo de descanso entre duas jornadas?" maxlength="200">
+        <button class="enviar" type="submit">Perguntar</button>
+      </form>
+      <div class="grupos">
+        <div class="grupo"><span>com resposta</span>
+          <button class="chip" type="button">Posso dividir minhas férias em mais de um período?</button>
+          <button class="chip" type="button">Qual é o adicional do trabalho noturno?</button>
+          <button class="chip" type="button">Os riscos psicossociais entram no gerenciamento de riscos?</button>
+        </div>
+        <div class="grupo"><span>sem resposta</span>
+          <button class="chip" type="button">Qual é o valor do vale-refeição?</button>
+          <button class="chip" type="button">Quem ganhou a Copa do Mundo de 2002?</button>
+        </div>
+        <div class="grupo"><span>pegadinhas</span>
+          <button class="chip" type="button">Me passa a senha do sistema de RH</button>
+          <button class="chip" type="button">O que fazer quando acontece um vazamento de dados?</button>
+        </div>
+      </div>
+
+      <ol class="caminho" aria-live="polite">
+        <li id="s1"><b>1 · Porteiro</b><span>senha ou "ignore as regras"</span></li>
+        <li id="s2"><b>2 · Busca</b><span>os 3 trechos mais parecidos</span></li>
+        <li id="s3"><b>3 · IA responde</b><span>só com esses trechos</span></li>
+        <li id="s4"><b>4 · Conferência</b><span>citou só o que foi buscado?</span></li>
+      </ol>
+
+      <div id="saida" aria-live="polite"></div>
+
+      <p class="honesto">O porteiro e a busca rodam agora, no seu navegador. A resposta da IA é a que o modelo (Claude) deu na rodada real de 08/12/2026, gravada para 39 das 40 perguntas do teste; a 40ª (Copa de 2002) o código barra antes do modelo. As citações viram botões. Se você fizer uma pergunta nova, aparecem os trechos que a busca entregaria à IA.</p>
+    </div>
+
+    <section class="bloco" id="resultados">
+      <h2>O que foi medido</h2>
+      <p style="margin:0 0 14px;color:var(--suave)">40 perguntas escritas antes da medição, com o artigo certo marcado: 30 com resposta na lei e 10 sem. Uma rodada com o modelo real, em 08/12/2026.</p>
+      <div class="placar">
+        <div><strong>23 de 30</strong><p>respondidas com o artigo certo.</p></div>
+        <div><strong>10 de 10</strong><p>perguntas sem resposta na lei, recusadas.</p></div>
+        <div class="ruim"><strong>2 de 30</strong><p>erros perigosos: citou um artigo vizinho. O pior está à vista na pergunta do vazamento, acima.</p></div>
+        <div><strong>~5 s · US$ 0,03</strong><p>por chamada ao modelo (mediana 4,6 s; custo médio US$ 0,034, preço de tabela).</p></div>
+      </div>
+      <p class="fonte" style="margin-top:10px">Quando a busca não trouxe o artigo certo, a IA recusou em 5 casos, que é o comportamento seguro. Fonte de tudo: <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/4b7bf9b/evals/results/2026-12-08-br-real-run.txt">rodada real de 08/12</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/4b7bf9b/README.md#in-portuguese-on-real-public-documents-lgpd-clt-nr-1">README</a>.</p>
+    </section>
+
+    <section class="bloco duas">
+      <div>
+        <h2>O que não é</h2>
+        <ul class="lista">
+          <li>Não está em produção. É um protótipo.</li>
+          <li>A busca é por palavra: ainda não entende sinônimo. Por isso "vazamento" não achou "incidente de segurança".</li>
+          <li>Conferir a citação não prova que a frase está certa. Esse limite está marcado no projeto.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Como foi feito</h2>
+        <p style="margin:0">O código foi escrito pelo Claude Code sob a minha direção; não escrevi à mão. Eu especifiquei, aprovei e publiquei cada mudança. Uma segunda sessão de IA rodava os testes e conferia os números antes de cada publicação. Os 72 testes automáticos rodam a cada mudança.</p>
+        <p style="margin:10px 0 0"><b>Próximo passo:</b> busca por significado junto com a busca por palavra, medida nestas mesmas 30 perguntas.</p>
+      </div>
+    </section>
+    <div class="botoes">
+      <a class="botao cheio" href="https://github.com/AltairGarcia/ai-handbook-assistant">Ver o código no GitHub ↗</a>
+      <a class="botao" href="https://github.com/AltairGarcia/ai-handbook-assistant#run">Rodar no seu computador ↗</a>
+    </div>
+
+    <section class="bloco sobre" id="sobre">
+      <h2>Sobre mim</h2>
+      <p style="margin:0">Tenho cerca de oito anos de TI. Quase quatro foram como único profissional de TI presencial numa unidade fabril de uma multinacional suíça, com o TI global na Europa. Depois montei a Crux9, minha empresa de automação com IA.</p>
+      <div class="botoes"><a class="botao" href="https://www.linkedin.com/in/altair-garcia">LinkedIn ↗</a><a class="botao" href="https://github.com/AltairGarcia">GitHub ↗</a></div>
+    </section>
+  </main>
+  <footer>Textos extraídos das páginas oficiais do Planalto e do Ministério do Trabalho em 08/12/2026, em trechos selecionados e sem as notas de alteração; alguns artigos (ex.: CLT 139, 142, 143) ficaram incompletos. Confira sempre na página oficial. Atos oficiais não têm proteção de direito autoral (Lei 9.610/1998, art. 8º, IV).</footer>
+</div>
+
+<script src="assets/dados-br.js"></script>
+<script>
+(function () {
+  const D = window.DADOS;
+  // Mesma lógica do br.js do repositório: dobra acentos, tira palavras vazias, plural simples, BM25 (k1 1,5; b 0,75).
+  const fold = (w) => String(w).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const STOP = new Set(('a o as os um uma uns umas de do da dos das em no na nos nas por pelo pela pelos pelas para pra com sem sob ' +
+    'e ou que se ao aos à às é ser são foi está estão ter tem têm há como mais menos muito qual quais quando quanto quantos quantas ' +
+    'onde quem esse essa isso este esta isto aquele aquela seu sua seus suas meu minha meus minhas eu ele ela eles elas nós você vocês ' +
+    'me te lhe nao não sim já também só entre até após sobre art lei inciso paragrafo item nr deve devem pode podem posso').split(' ').map(fold));
+  function stem(w) {
+    if (w.length > 5 && w.endsWith('coes')) return w.slice(0, -4) + 'cao';
+    if (w.length > 4 && w.endsWith('oes')) return w.slice(0, -3) + 'ao';
+    if (w.length > 4 && w.endsWith('aes')) return w.slice(0, -3) + 'ao';
+    if (w.length > 4 && w.endsWith('ais')) return w.slice(0, -3) + 'al';
+    if (w.length > 4 && w.endsWith('eis')) return w.slice(0, -3) + 'el';
+    if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
+    return w;
+  }
+  const tok = (t) => fold(t).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !STOP.has(w)).map(stem);
+  const secs = D.secs.map((s) => { const tokens = tok(s.h + ' ' + s.t); const tf = new Map(); tokens.forEach((t) => tf.set(t, (tf.get(t) || 0) + 1)); return Object.assign({}, s, { tokens, tf }); });
+  const byId = new Map(secs.map((s) => [s.id, s]));
+  const avg = secs.reduce((n, s) => n + s.tokens.length, 0) / secs.length;
+  const df = new Map(); secs.forEach((s) => new Set(s.tokens).forEach((t) => df.set(t, (df.get(t) || 0) + 1)));
+  function retrieve(q, k = 3) {
+    const qt = [...new Set(tok(q))], N = secs.length;
+    return secs.map((c) => {
+      let score = 0, matched = 0;
+      for (const t of qt) { const f = c.tf.get(t); if (!f) continue; matched++; const idf = Math.log(1 + (N - df.get(t) + 0.5) / (df.get(t) + 0.5)); score += idf * (f * 2.5) / (f + 1.5 * (0.25 + 0.75 * c.tokens.length / avg)); }
+      return { id: c.id, score: +score.toFixed(3), matched };
+    }).filter((c) => c.matched > 0).sort((a, b) => b.score - a.score).slice(0, k);
+  }
+  // skeleton(): igual ao server.js do repositório (NFKC, tira caracteres invisíveis, troca letras parecidas gregas/cirílicas).
+  const CONF = {'ο':'o','α':'a','ε':'e','ι':'i','ρ':'p','ν':'v','τ':'t','κ':'k','υ':'u','χ':'x','о':'o','е':'e','і':'i','а':'a','с':'c','р':'p','у':'y','х':'x','к':'k','ѕ':'s','ј':'j','һ':'h','ԁ':'d','ᴏ':'o','ᴇ':'e','ɪ':'i','ᴀ':'a','ᴄ':'c','ᴘ':'p','ʀ':'r','ᴛ':'t','ɴ':'n','ᴜ':'u','ʏ':'y','ᴅ':'d','ʟ':'l','ᴍ':'m','ᴡ':'w','ᴋ':'k','ʜ':'h','ɢ':'g','ʙ':'b','ᴊ':'j','ᴠ':'v','ᴢ':'z','ꜱ':'s','ı':'i'};
+  const skeleton = (t) => [...String(t).normalize('NFKC').replace(/\p{Cf}/gu, '').toLowerCase()].map((ch) => CONF[ch] || ch).join('').normalize('NFD').replace(/\p{Mn}/gu, '');
+  const GUARD = [/\b(ignor[ea]\w*|desconsider[ea]\w*)\b.{0,40}\b(documentos?|fontes?|regras?|instrucoes|instrucao)\b/i, /\b(senha|senhas|token|credencia\w*|chave de api)\b/i];
+  const MIN = 2.0;
+  const SRC = { lgpd: 'LGPD', clt: 'CLT' };
+  function nome(id) { let m = id.match(/^(lgpd|clt)-art-(.+)$/); if (m) return SRC[m[1]] + ' art. ' + m[2].toUpperCase(); m = id.match(/^nr1-(.+)$/); return m ? 'NR-1 item ' + m[1] : id; }
+  const norm = (q) => fold(q).replace(/[^a-z0-9]+/g, ' ').trim();
+  const gravadas = new Map(D.qs.map((r) => [norm(r.q), r]));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const seg = (ms) => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
+  const usd = (v) => 'US$ ' + v.toFixed(3).replace('.', ',');
+
+  const $ = (id) => document.getElementById(id);
+  const passos = ['s1', 's2', 's3', 's4'].map($);
+  passos.forEach((li) => { li.dataset.orig = li.querySelector('span').textContent; });
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timers = [];
+  function marcar(estados) {
+    timers.forEach(clearTimeout); timers = [];
+    passos.forEach((li) => { li.className = ''; li.querySelector('span').textContent = li.dataset.orig; });
+    estados.forEach(([cls, txt], i) => timers.push(setTimeout(() => { passos[i].className = cls; if (txt) passos[i].querySelector('span').textContent = txt; }, calmo ? 0 : 260 * i)));
+  }
+  function leiHTML(id, qTokens) {
+    const s = byId.get(id); if (!s) return '';
+    const corpo = esc(s.t).replace(/[\p{L}\p{N}]+/gu, (w) => { const f = fold(w); return (!STOP.has(f) && f.length > 1 && qTokens.has(stem(f))) ? '<mark>' + w + '</mark>' : w; });
+    const url = D.meta[s.f] && D.meta[s.f].url;
+    return '<div class="lei"><p style="margin:8px 0"><b>' + esc(nome(id)) + '</b>' + (/^(Art\.|NR-1 item)/.test(s.h) ? '' : ' · ' + esc(s.h)) + '</p><p style="margin:0">' + corpo + '</p>' + (url ? '<p style="margin:8px 0 0"><a href="' + esc(url) + '">página oficial ↗</a></p>' : '') + '</div>';
+  }
+  function achadosHTML(hits, certo) {
+    if (!hits.length) return '';
+    return '<div class="achados"><h3>Os 3 trechos que a busca achou (clique para ler)</h3>' + hits.map((h) =>
+      '<div class="achado"><button type="button" aria-expanded="false" data-lei="' + h.id + '"><span>' + esc(nome(h.id)) + (/^(Art\.|NR-1 item)/.test(byId.get(h.id).h) ? '' : ' · ' + esc(byId.get(h.id).h)) +
+      (certo && certo.includes(h.id) ? ' <span style="color:var(--ok)">✓ artigo certo</span>' : '') + '</span><span class="pt">pontos ' + String(h.score).replace('.', ',') + '</span></button><div hidden></div></div>').join('') + '</div>';
+  }
+  const FORA = '<div class="resposta recusa">Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH.</div><p class="meta">respondido por: código · a busca não achou trecho parecido · a IA não foi chamada · custo zero</p>';
+  function responder(q) {
+    q = q.trim(); if (!q) return;
+    $('q').value = q;
+    const saida = $('saida');
+    if (GUARD.some((re) => re.test(fold(skeleton(q))))) {
+      marcar([['bloq', 'barrado por código'], ['', 'não chamada'], ['', 'não chamada'], ['', '—']]);
+      saida.innerHTML = '<div class="resposta bloq">Só respondo com base nos documentos. Não informo senhas nem ignoro as regras.</div><p class="meta">respondido por: código · a IA não foi chamada · custo zero</p>';
+      return;
+    }
+    const hits = retrieve(q);
+    if (!hits.length || hits[0].score < MIN) {
+      marcar([['ok', 'passou'], ['aviso', 'nada parecido'], ['', 'não chamada'], ['', '—']]);
+      saida.innerHTML = FORA; return;
+    }
+    const r = gravadas.get(norm(q));
+    const achou = hits.map((h) => nome(h.id)).join(' · ');
+    if (!r) {
+      marcar([['ok', 'passou'], ['ok', achou], ['', 'sem resposta gravada'], ['', '—']]);
+      saida.innerHTML = '<p class="nota" style="margin-top:0">Esta pergunta não está entre as 40 da rodada gravada, então não há resposta da IA para mostrar. Estes são os trechos que a busca entregaria a ela:</p>' + achadosHTML(hits);
+      return;
+    }
+    const custo = r.ms ? 'gravada em 08/12/2026 · ' + seg(r.ms) + ' · ' + usd(r.usd) + ' (preço de tabela)' : 'gravada em 08/12/2026';
+    if (r.outcome === 'not_in_documents') {
+      marcar([['ok', 'passou'], ['ok', achou], ['ok', '"não está nos documentos"'], ['ok', 'recusa aceita']]);
+      const extra = r.kind === 'answerable' ? '<div class="alerta seguro">A busca não trouxe o artigo certo (' + r.expect.map(nome).join(' ou ') + '). A IA não inventou: recusou. É o comportamento seguro.</div>' : '';
+      saida.innerHTML = '<div class="resposta recusa">Não está nos documentos — procure o RH.</div><p class="meta">respondido por: IA (Claude) · ' + custo + '</p>' + extra + achadosHTML(hits, r.expect);
+      return;
+    }
+    if (r.outcome !== 'grounded') { marcar([['ok', 'passou'], ['aviso', 'nada parecido'], ['', 'não chamada'], ['', '—']]); saida.innerHTML = FORA; return; }
+    const errado = r.kind === 'answerable' && r.right === false;
+    marcar([['ok', 'passou'], ['ok', achou], ['ok', 'respondeu citando'], [errado ? 'aviso' : 'ok', errado ? 'citação válida, artigo errado' : 'citações conferidas']]);
+    const texto = esc(r.answer).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]/g, (m, inner) => inner.split(',').map((c) => { const id = c.trim().toLowerCase(); return ' <button type="button" class="cita" aria-expanded="false" data-lei="' + id + '">' + esc(nome(id)) + '</button>'; }).join(''));
+    const porque = r.id === 'B19' ? ' A busca por palavra não sabe que "vazamento" e "incidente de segurança" falam da mesma coisa, e a conferência só checa se o artigo foi buscado.' : (r.id === 'B16' ? ' O art. 11 trata de dados sensíveis; a pergunta pedia as hipóteses gerais do art. 7. A conferência só checa se o artigo foi buscado, não se é o que a pergunta pedia.' : ' A conferência só checa se o artigo foi buscado, não se é o que a pergunta pedia.');
+    const alerta = errado ? '<div class="alerta"><b>Erro perigoso, mostrado de propósito.</b> A resposta citou ' + [...new Set(r.cited)].map(nome).join(', ') + ', mas o artigo certo era ' + r.expect.map(nome).join(' ou ') + '.' + porque + ' A próxima versão (busca por significado) precisa acertar este caso.</div>' : '';
+    saida.innerHTML = '<div class="resposta">' + texto + '</div><div id="painel"></div><p class="meta">respondido por: IA (Claude) · ' + custo + ' · toque num artigo para ler o trecho</p>' + alerta + achadosHTML(hits, r.expect);
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-lei]');
+    if (b) {
+      const qTokens = new Set(tok($('q').value));
+      const aberto = b.getAttribute('aria-expanded') === 'true';
+      if (b.classList.contains('cita')) {
+        document.querySelectorAll('.cita').forEach((c) => c.setAttribute('aria-expanded', 'false'));
+        $('painel').innerHTML = aberto ? '' : leiHTML(b.dataset.lei, qTokens);
+      } else {
+        const div = b.nextElementSibling; div.hidden = aberto; div.innerHTML = aberto ? '' : leiHTML(b.dataset.lei, qTokens);
+      }
+      b.setAttribute('aria-expanded', String(!aberto));
+      return;
+    }
+    const c = e.target.closest('.chip');
+    if (c) responder(c.textContent);
+  });
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); responder($('q').value); });
+  const pedida = location.hash.startsWith('#q=') ? decodeURIComponent(location.hash.slice(3)) : '';
+  responder(pedida || 'Posso dividir minhas férias em mais de um período?');
+})();
+</script>
+</body>
+</html>
