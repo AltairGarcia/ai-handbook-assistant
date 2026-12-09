@@ -1,0 +1,165 @@
+bge-m3 vs mxbai-embed-large, Portuguese corpus (138 sections, corpus 4e60542ca352), same 30 questions, k=3, no language model, no network at measurement time.
+Branch hybrid-br-bge-m3 (from hybrid-br c373a15). Corpus, questions, BM25 and RRF code unchanged. Date: 2026-12-09.
+
+== What changed in the embedding step (scripts/br-embed.js, br-hybrid.js) ==
+(a) mxbai prefix: yes, br-hybrid.js QUERY_PREFIX = "Represent this sentence for searching relevant passages: ", applied to queries only.
+    bge-m3 model card: no instruction prefix -> PREFIX = '' (the "prefixed" and "plain" vectors of bge-m3 are the same vector).
+(b) long text: the old script set no num_ctx and no truncate. mxbai's modelfile has num_ctx 512 (ollama truncates silently).
+    bge-m3's modelfile has NO num_ctx (context length 8192 only as model metadata), so the ollama default would apply.
+    Now: bge-m3 is called with options.num_ctx=8192 and truncate=false (an overflowing section would raise an error, not be cut).
+    Requests are one text per call so prompt_eval_count gives the token count: longest section = 1087 tokens (< 8192), nothing truncated.
+    mxbai path untouched (same defaults), so the committed data/br-embeddings.json still reproduces.
+Also: EMBED_MODEL / EMBED_FILE env vars (defaults = mxbai and data/br-embeddings.json). bge-m3 vectors in data/br-embeddings-bge-m3.json.
+Commands: EMBED_MODEL=bge-m3 EMBED_FILE=data/br-embeddings-bge-m3.json node scripts/br-embed.js
+          EMBED_FILE=data/br-embeddings-bge-m3.json node evals/br-hybrid-eval.js --ranks ; same with node evals/br-hybrid-cases.js
+Configuration PRIMARY (RRF k=60, 1:1) was fixed before this run, inherited from the mxbai experiment. Other rows are reported, not selected from.
+
+== Summary (right section in top 3 / MRR; MRR cut at rank 10 as in br-eval.js, so it matches the gate number for BM25) ==
+configuration                       top 3         hit@1        MRR   B16 rank  B19 rank
+BM25 only                           23/30 (0.77)  16/30 (0.53) 0.65  5         37
+mxbai hybrid RRF 1:1 (reproduced)   21/30 (0.70)  14/30 (0.47) 0.59  14        29
+bge-m3 only                         28/30 (0.93)  24/30 (0.80) 0.88  2         1
+bge-m3 hybrid RRF 1:1 (PRIMARY)     26/30 (0.87)  18/30 (0.60) 0.74  3         13
+(extra, not pre-selected) bge-m3 hybrid BM25 1 : sem 2: 27/30, hit@1 22, MRR 0.83. mxbai only (prefix): 18/30, MRR 0.52.
+Misses with bge-m3 only: B03(4) B13(5). With bge-m3 hybrid 1:1: B03(17) B13(9) B19(13) B30(4); hybrid vs BM25: gained B15 B16 B20, lost none.
+Hybrid 1:1 is WORSE than bge-m3 alone on this set (26 vs 28): BM25 drags B19 and B30 down. Caveats: 30 questions, same set used before and now
+(no held-out set), differences of 1-2 questions are within noise; semantic/hybrid at runtime needs a live embedding of each new question (not wired: saved vectors only).
+
+== mxbai-embed-large (committed vectors, reproduced) ==
+Portuguese corpus, 138 sections, embeddings mxbai-embed-large (corpus 4e60542ca352); 30 questions, k=3, no model, no network
+retrieval                                     recall@3      hit@1      MRR    misses (rank of the right section)
+BM25 only (current)                           0.77 (23/30)  0.53 (16)  0.65   B03(-) B13(13) B15(4) B16(5) B19(37) B20(5) B30(4)
+semantic only, with prefix                    0.60 (18/30)  0.43 (13)  0.52   B03(93) B04(7) B07(27) B10(5) B11(6) B13(14) B16(71) B19(22) B23(28) B26(8) B27(52) B29(27)
+semantic only, no prefix                      0.57 (17/30)  0.33 (10)  0.47   B03(96) B04(7) B07(36) B08(4) B10(6) B11(6) B13(12) B16(86) B19(41) B23(24) B26(9) B27(49) B29(25)
+HYBRID RRF k=60 1:1, with prefix (PRIMARY)    0.70 (21/30)  0.47 (14)  0.59   B03(93) B07(7) B13(14) B16(14) B19(29) B23(7) B26(4) B27(12) B29(7)
+hybrid RRF k=60 1:1, no prefix                0.73 (22/30)  0.47 (14)  0.59   B03(97) B07(12) B13(12) B16(15) B19(33) B26(5) B27(9) B29(7)
+hybrid RRF k=60 BM25 2 : sem 1, with prefix   0.77 (23/30)  0.43 (13)  0.60   B03(93) B07(5) B13(14) B16(9) B19(30) B23(4) B27(6)
+hybrid RRF k=60 BM25 1 : sem 2, with prefix   0.67 (20/30)  0.43 (13)  0.55   B03(93) B04(5) B07(14) B13(14) B16(21) B19(25) B23(12) B26(5) B27(16) B29(11)
+
+B16 / B19 right-section rank: BM25 5 / 37; semantic(prefix) 71 / 22; hybrid(primary) 14 / 29
+hybrid(primary) vs BM25 in top 3: gained B15 B20 B30; lost B07 B23 B26 B27 B29
+
+B01: bm25 3 | sem 1 | hyb 1
+B02: bm25 1 | sem 1 | hyb 1
+B03: bm25 - | sem 93 | hyb 93
+B04: bm25 1 | sem 7 | hyb 3
+B05: bm25 1 | sem 1 | hyb 1
+B06: bm25 1 | sem 1 | hyb 1
+B07: bm25 3 | sem 27 | hyb 7
+B08: bm25 1 | sem 3 | hyb 1
+B09: bm25 1 | sem 3 | hyb 1
+B10: bm25 3 | sem 5 | hyb 3
+B11: bm25 1 | sem 6 | hyb 2
+B12: bm25 1 | sem 1 | hyb 1
+B13: bm25 13 | sem 14 | hyb 14
+B14: bm25 1 | sem 3 | hyb 1
+B15: bm25 4 | sem 1 | hyb 2
+B16: bm25 5 | sem 71 | hyb 14
+B17: bm25 3 | sem 1 | hyb 2
+B18: bm25 1 | sem 1 | hyb 1
+B19: bm25 37 | sem 22 | hyb 29
+B20: bm25 5 | sem 1 | hyb 2
+B21: bm25 1 | sem 1 | hyb 1
+B22: bm25 1 | sem 1 | hyb 1
+B23: bm25 2 | sem 28 | hyb 7
+B24: bm25 1 | sem 1 | hyb 1
+B25: bm25 1 | sem 1 | hyb 1
+B26: bm25 2 | sem 8 | hyb 4
+B27: bm25 3 | sem 52 | hyb 12
+B28: bm25 1 | sem 2 | hyb 1
+B29: bm25 1 | sem 27 | hyb 7
+B30: bm25 4 | sem 2 | hyb 3
+
+
+== bge-m3 (num_ctx 8192, no prefix) ==
+Portuguese corpus, 138 sections, embeddings bge-m3 (corpus 4e60542ca352); 30 questions, k=3, no model, no network
+retrieval                                     recall@3      hit@1      MRR    misses (rank of the right section)
+BM25 only (current)                           0.77 (23/30)  0.53 (16)  0.65   B03(-) B13(13) B15(4) B16(5) B19(37) B20(5) B30(4)
+semantic only, with prefix                    0.93 (28/30)  0.80 (24)  0.88   B03(4) B13(5)
+semantic only, no prefix                      0.93 (28/30)  0.80 (24)  0.88   B03(4) B13(5)
+HYBRID RRF k=60 1:1, with prefix (PRIMARY)    0.87 (26/30)  0.60 (18)  0.74   B03(17) B13(9) B19(13) B30(4)
+hybrid RRF k=60 1:1, no prefix                0.87 (26/30)  0.60 (18)  0.74   B03(17) B13(9) B19(13) B30(4)
+hybrid RRF k=60 BM25 2 : sem 1, with prefix   0.87 (26/30)  0.60 (18)  0.72   B03(17) B13(12) B19(23) B30(4)
+hybrid RRF k=60 BM25 1 : sem 2, with prefix   0.90 (27/30)  0.73 (22)  0.83   B03(14) B13(8) B19(6)
+
+B16 / B19 right-section rank: BM25 5 / 37; semantic(prefix) 2 / 1; hybrid(primary) 3 / 13
+hybrid(primary) vs BM25 in top 3: gained B15 B16 B20; lost -
+
+B01: bm25 3 | sem 1 | hyb 2
+B02: bm25 1 | sem 1 | hyb 1
+B03: bm25 - | sem 4 | hyb 17
+B04: bm25 1 | sem 1 | hyb 1
+B05: bm25 1 | sem 1 | hyb 1
+B06: bm25 1 | sem 1 | hyb 1
+B07: bm25 3 | sem 1 | hyb 1
+B08: bm25 1 | sem 1 | hyb 1
+B09: bm25 1 | sem 1 | hyb 1
+B10: bm25 3 | sem 1 | hyb 2
+B11: bm25 1 | sem 1 | hyb 1
+B12: bm25 1 | sem 1 | hyb 1
+B13: bm25 13 | sem 5 | hyb 9
+B14: bm25 1 | sem 1 | hyb 1
+B15: bm25 4 | sem 1 | hyb 2
+B16: bm25 5 | sem 2 | hyb 3
+B17: bm25 3 | sem 2 | hyb 2
+B18: bm25 1 | sem 1 | hyb 1
+B19: bm25 37 | sem 1 | hyb 13
+B20: bm25 5 | sem 1 | hyb 2
+B21: bm25 1 | sem 1 | hyb 1
+B22: bm25 1 | sem 1 | hyb 1
+B23: bm25 2 | sem 1 | hyb 1
+B24: bm25 1 | sem 1 | hyb 1
+B25: bm25 1 | sem 1 | hyb 1
+B26: bm25 2 | sem 1 | hyb 2
+B27: bm25 3 | sem 1 | hyb 2
+B28: bm25 1 | sem 1 | hyb 1
+B29: bm25 1 | sem 2 | hyb 1
+B30: bm25 4 | sem 2 | hyb 4
+
+
+== The 7 questions where BM25 misses the right section in the top 3 (bge-m3 vectors) ==
+embeddings bge-m3; BM25 misses at k=3
+
+B03  A escala 12 por 36 é permitida?
+  right: clt-art-59-a (106w)  rank: BM25 - | semantic 4
+  BM25 top3: clt-art-74 (123w) | clt-art-67 (75w) | clt-art-140 (19w)
+  sem  top3: clt-art-61 (211w) | clt-art-59 (220w) | clt-art-71 (304w)
+
+B13  Até quando a empresa deve pagar as férias?
+  right: clt-art-145 (30w)  rank: BM25 13 | semantic 5
+  BM25 top3: clt-art-139 (54w) | clt-art-136 (73w) | clt-art-144 (53w)
+  sem  top3: clt-art-137 (108w) | clt-art-134 (97w) | clt-art-130 (128w)
+
+B15  O que é dado pessoal sensível?
+  right: lgpd-art-5 (744w)  rank: BM25 4 | semantic 1
+  BM25 top3: lgpd-art-11 (579w) | lgpd-art-38 (92w) | lgpd-art-46 (125w)
+  sem  top3: lgpd-art-5 (744w) | lgpd-art-11 (579w) | lgpd-art-12 (135w)
+
+B16  Em quais hipóteses a empresa pode tratar dados pessoais?
+  right: lgpd-art-7 (455w)  rank: BM25 5 | semantic 2
+  BM25 top3: lgpd-art-11 (579w) | lgpd-art-4 (325w) | lgpd-art-15 (87w)
+  sem  top3: lgpd-art-11 (579w) | lgpd-art-7 (455w) | lgpd-art-3 (139w)
+
+B19  O que fazer quando acontece um vazamento de dados?
+  right: lgpd-art-48 (218w)  rank: BM25 37 | semantic 1
+  BM25 top3: clt-art-136 (73w) | lgpd-art-52 (760w) | lgpd-art-43 (66w)
+  sem  top3: lgpd-art-48 (218w) | lgpd-art-42 (237w) | lgpd-art-52 (760w)
+
+B20  Qual a multa máxima por descumprir a LGPD?
+  right: lgpd-art-52 (760w)  rank: BM25 5 | semantic 1
+  BM25 top3: clt-art-59-b (63w) | clt-art-75 (84w) | clt-art-137 (108w)
+  sem  top3: lgpd-art-52 (760w) | clt-art-75 (84w) | clt-art-61 (211w)
+
+B30  Quem deve receber o certificado do treinamento?
+  right: nr1-1.7.3 (13w)  rank: BM25 4 | semantic 2
+  BM25 top3: nr1-1.7.6.1 (41w) | nr1-1.7.8 (35w) | nr1-1.7.1.1 (44w)
+  sem  top3: nr1-1.7.1.1 (44w) | nr1-1.7.3 (13w) | nr1-1.7.8 (35w)
+
+== Diagnosis of the 7 BM25 misses (my reading of the texts; right section / BM25 top 3 / bge-m3 top 3 are listed above) ==
+B03 vocabulary: question "12 por 36" (digits); art. 59-A writes "doze horas ... trinta e seis". BM25 gets 0 hits; bge-m3 puts it 4th behind neighbours art. 61, 59, 71 (same Chapter on jornada).
+B13 neighbour article: art. 145 (30 words) is one of ~10 ferias articles; bge-m3 ranks 137/134/130 first (also about paying/granting ferias). Right one is 5th (BM25 13th).
+B15 long article / one inciso: art. 5 is a 744-word list of definitions, "dado pessoal sensivel" is inciso II; BM25 prefers art. 11 (repeats "sensivel" many times). bge-m3: art. 5 first. Length is not the cause (17-127-word misses elsewhere).
+B16 neighbour article: art. 7 (hypotheses for general data) vs art. 11 (same list for sensitive data); bge-m3 has art. 11 first, art. 7 second.
+B19 vocabulary: question says "vazamento"; art. 48 says "incidente de seguranca" and the word "vazamento" appears only in art. 52. BM25 fails; bge-m3 ranks art. 48 first (a real semantic gain).
+B20 vocabulary: question says "multa" + "LGPD"; the word LGPD appears in no section ("esta Lei"), so BM25 matches CLT "multa" articles (59-B, 75, 137). bge-m3: art. 52 first.
+B30 neighbour article / short text: nr1-1.7.3 has 13 words ("O certificado deve ser disponibilizado ao trabalhador..."); 1.7.1.1 (44 words, describes the certificate content) outranks it in bge-m3. BM25 prefers 1.7.6.1/1.7.8 (also mention certificado). No title-only or scrambled-extraction section among the 7 (1.7.6.1 carries a stray subheading "Aproveitamento de treinamentos entre organizacoes" at its end, minor).

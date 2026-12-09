@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { CORPUS_BR, retrieveBr } from './br.js';
 
 export const QUERY_PREFIX = 'Represent this sentence for searching relevant passages: ';
-export const EMBED_FILE = 'data/br-embeddings.json';
+// EMBED_FILE env selects another embeddings file (e.g. data/br-embeddings-bge-m3.json); default stays the committed mxbai file.
+export const EMBED_FILE = process.env.EMBED_FILE || 'data/br-embeddings.json';
 export const RRF_K = 60;
 
 export function loadEmbeddings(file = fileURLToPath(new URL(`./${EMBED_FILE}`, import.meta.url))) {
