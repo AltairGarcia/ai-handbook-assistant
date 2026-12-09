@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Assistente de documentos</title>
 <meta name="description" content="Pergunte sobre férias, jornada de trabalho ou LGPD: o assistente responde só com o que está na lei, mostra o artigo e diz quando não sabe. Projeto de Altair Garcia.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Assistente de documentos · Altair Garcia">
+<meta property="og:description" content="Pergunte sobre férias, jornada de trabalho ou LGPD: ele responde só com o que está na lei, mostra o artigo e diz quando não sabe.">
+<meta property="og:url" content="https://altairgarcia.github.io/ai-handbook-assistant/">
+<meta property="og:image" content="https://altairgarcia.github.io/ai-handbook-assistant/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
@@ -285,7 +294,7 @@ footer { padding: 26px 0 50px; color: var(--suave); font-size: 14px; }
     const achou = hits.map((h) => nome(h.id)).join(' · ');
     if (!r) {
       marcar([['ok', 'passou'], ['ok', achou], ['', 'sem resposta gravada'], ['', '—']]);
-      saida.innerHTML = '<p class="nota" style="margin-top:0">Esta pergunta não está entre as 40 da rodada gravada, então não há resposta da IA para mostrar. Estes são os trechos que a busca entregaria a ela:</p>' + achadosHTML(hits);
+      saida.innerHTML = '<p class="nota" style="margin-top:0">Esta pergunta não está entre as 40 da rodada gravada, então não há resposta da IA para mostrar. Estes são os trechos que a busca entregaria a ela.</p><div class="alerta"><b>Isto não é a resposta.</b> A busca por palavra pode não trazer o artigo certo. Quem manda é a lei oficial: <a href="' + esc(D.meta.clt.url) + '">CLT</a> · <a href="' + esc(D.meta.lgpd.url) + '">LGPD</a> · <a href="' + esc(D.meta.nr1.url) + '">NR-1</a>.</div>' + achadosHTML(hits);
       return;
     }
     const custo = r.ms ? 'gravada em 08/12/2026 · ' + seg(r.ms) + ' · ' + usd(r.usd) + ' (preço de tabela)' : 'gravada em 08/12/2026';
