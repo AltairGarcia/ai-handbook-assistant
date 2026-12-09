@@ -228,7 +228,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   </div>
 
   <div class="miolo">
-    <p class="honesto">A busca roda agora, no seu navegador. Para as 40 perguntas do teste, a resposta mostrada é a que o modelo (Claude) deu na rodada real de 08/12/2026; a 40ª, sobre a Copa de 2002, o código barra antes do modelo. Pergunta nova vai ao modelo ao vivo, com os mesmos 3 trechos e a mesma conferência de citação, e com limite de perguntas por dia; quando o limite acaba, aparecem os trechos da busca e perguntas parecidas.</p>
+    <p class="honesto">A busca roda agora, no seu navegador. Para as 40 perguntas do teste, a resposta mostrada é a que o modelo (Claude) deu na rodada real de 08/12/2026; a 40ª, sobre a Copa de 2002, o código barra antes do modelo. Pergunta nova vai ao modelo ao vivo, com os mesmos 3 trechos e a mesma conferência de citação, e com limite de perguntas por dia; quando o limite acaba, aparecem os trechos da busca e perguntas parecidas. O código desse servidor ainda não está no repositório.</p>
     <section class="parte" id="medi">
       <h2>O que medi</h2>
       <div>
@@ -247,8 +247,8 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       <h2>Onde ela erra</h2>
       <div>
         <p>O pior erro fica à vista, de propósito. Na pergunta sobre vazamento de dados, a resposta citou o art. 52 da LGPD, que trata das sanções; o certo era o art. 48, que manda comunicar o incidente. A busca é por palavra e não sabe que "vazamento" e "incidente de segurança" falam da mesma coisa. <button class="link chip" type="button" data-q="O que fazer quando acontece um vazamento de dados?" data-sobe="1">Ver esse erro ↑</button></p>
-        <p><b>O que tentei e não funcionou.</b> Juntei à busca por palavra uma busca por significado (um modelo que compara o sentido das frases, rodando no meu computador, sem custo) e medi nas mesmas 30 perguntas, sem chamar a IA: o artigo certo entre os 3 primeiros caiu de 23 para 21, e os 2 casos dos erros perigosos continuaram sem o artigo certo entre os 3 primeiros. Por isso não entrou no produto. Uma pista: os artigos mais longos ultrapassam o que esse modelo lê de uma vez. <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/c373a15/evals/results/2026-12-09-br-hybrid-retrieval.txt">Ver a medição</a>.</p>
-        <p>O próximo passo é olhar um por um os 7 erros de busca e testar um modelo que leia artigos longos, medindo de novo nestas mesmas 30 perguntas. É um protótipo de portfólio; a busca por significado não está no ar nesta página.</p>
+        <p><b>O que tentei e não funcionou.</b> Juntei à busca por palavra uma busca por significado (um modelo que compara o sentido das frases, rodando no meu computador, sem custo) e medi nas mesmas 30 perguntas, sem chamar a IA: o artigo certo entre os 3 primeiros caiu de 23 para 21, e os 2 casos dos erros perigosos continuaram sem o artigo certo entre os 3 primeiros. Por isso não entrou no produto. <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/c373a15/evals/results/2026-12-09-br-hybrid-retrieval.txt">Ver a medição</a>.</p>
+        <p>O próximo passo é olhar um por um os 7 erros de busca e testar outro modelo de busca por significado, medindo de novo nestas mesmas 30 perguntas. É um protótipo de portfólio; a busca por significado não está no ar nesta página.</p>
       </div>
     </section>
 
@@ -266,7 +266,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       <h2>Quem fez</h2>
       <div>
         <p>Sou Altair Garcia. Tenho cerca de oito anos de TI. Quase quatro foram como único profissional de TI presencial numa unidade fabril de uma multinacional suíça, com o TI global na Europa. Depois montei a Crux9, minha empresa de automação com IA.</p>
-        <p>O código deste projeto foi escrito pelo Claude Code sob a minha direção; não escrevi à mão. Eu especifiquei, aprovei e publiquei cada mudança. Uma segunda sessão de IA rodava os testes e conferia os números antes de cada publicação. Os 72 testes automáticos rodam a cada mudança.</p>
+        <p>O código deste projeto foi escrito pelo Claude Code sob a minha direção; não escrevi à mão. Eu especifiquei, aprovei e mandei publicar cada mudança. Uma segunda sessão de IA rodava os testes e conferia os números antes das publicações. Os 72 testes automáticos do código principal rodam a cada mudança nele; a página e o servidor ao vivo ficam fora deles.</p>
         <div class="saidas">
           <a href="https://github.com/AltairGarcia/ai-handbook-assistant">Ver o código no GitHub ↗</a>
           <a href="https://github.com/AltairGarcia/ai-handbook-assistant#run">Rodar no seu computador ↗</a>
@@ -302,6 +302,8 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     return w;
   }
   const tok = (t) => fold(t).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !STOP.has(w)).map(stem);
+  // só na exibição (a busca usa o texto extraído como está): º que veio como " o" e parágrafo revogado que ficou vazio
+  const leiTxt = (t) => t.replace(/§ (\d+) o\b/g, '§ $1º').replace(/(§ \d+º) \.(?= |$)/g, '$1 (Revogado).');
   const secs = D.secs.map((s) => { const tokens = tok(s.h + ' ' + s.t); const tf = new Map(); tokens.forEach((t) => tf.set(t, (tf.get(t) || 0) + 1)); return Object.assign({}, s, { tokens, tf }); });
   const byId = new Map(secs.map((s) => [s.id, s]));
   const avg = secs.reduce((n, s) => n + s.tokens.length, 0) / secs.length;
@@ -346,7 +348,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     const s = byId.get(id);
     if (!s) { f.innerHTML = '<p class="vazia">' + esc(opts.vazio || 'Nenhum artigo citado.') + '</p>'; return; }
     let n = 0;
-    const corpo = esc(s.t).replace(/[\p{L}\p{N}]+/gu, (w) => { const k = fold(w); if (!STOP.has(k) && k.length > 1 && qTokens.has(stem(k))) { n++; return '<mark>' + w + '</mark>'; } return w; });
+    const corpo = esc(leiTxt(s.t)).replace(/[\p{L}\p{N}]+/gu, (w) => { const k = fold(w); if (!STOP.has(k) && k.length > 1 && qTokens.has(stem(k))) { n++; return '<mark>' + w + '</mark>'; } return w; });
     const url = D.meta[s.f] && D.meta[s.f].url;
     const extra = /^(Art\.|NR-1 item)/.test(s.h) ? '' : ' · ' + esc(s.h);
     f.innerHTML = '<div class="cab"><b>' + esc(nome(id)) + extra + '</b><span>' + (opts.errada ? 'citado, mas é o artigo errado' : (opts.rotulo || 'citado na resposta')) + '</span></div>' +
