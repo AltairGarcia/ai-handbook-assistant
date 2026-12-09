@@ -28,7 +28,7 @@
   --azul-claro: #E6ECF5;
   --painel: #F1F2F4;
   --ponto: 76, 112, 176;
-  --marca: #FFE45C;
+  --marca: #FFEC8A;
   --rosa: #FFB7CB;
   --linha: #E3E5E8;
   --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -108,6 +108,9 @@ h1 { font: 500 clamp(48px, 7vw, 84px)/1.02 var(--serif); letter-spacing: -0.025e
 .aviso-erro { margin: 16px 0 0; padding: 12px 14px; background: color-mix(in srgb, var(--rosa) 30%, var(--branco)); border-radius: 6px; font-size: 14.5px; }
 .aviso-ok { margin: 16px 0 0; padding: 12px 14px; background: var(--folha); border-radius: 6px; font-size: 14.5px; }
 .nota { font-size: 15px; margin: 0; }
+.parecidas { margin: 16px 0 0; display: grid; gap: 6px; justify-items: start; }
+.parecidas p { margin: 0 0 2px; font-size: 14px; color: var(--grafite); }
+.parecidas button { background: none; border: 0; padding: 0; text-align: left; color: var(--azul); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 15px; }
 details.achados { margin-top: 18px; font-size: 14.5px; }
 details.achados summary { cursor: pointer; color: var(--grafite); }
 details.achados summary:hover { color: var(--azul); }
@@ -124,11 +127,11 @@ details.achados summary:hover { color: var(--azul); }
 .folha .vazia { font: italic 400 18px/1.6 var(--serif); color: var(--grafite); margin: 40px 0 0; }
 .folha .marcou { font-size: 13px; color: var(--grafite); margin: 12px 0 0; }
 .folha.errada { box-shadow: inset 4px 0 0 var(--rosa); }
-mark { color: #17191D; background: linear-gradient(100deg, transparent 0 1.5%, var(--marca) 3% 97%, transparent 99%) no-repeat 0 58% / 0 78%; padding: 0 2px; margin: 0 -1px; border-radius: 3px 6px 4px 5px; animation: passa .55s cubic-bezier(.4, .1, .2, 1) forwards; }
+mark { color: #17191D; background: linear-gradient(100deg, transparent 0 1.5%, var(--marca) 3% 97%, transparent 99%) no-repeat 0 62% / 0 62%; padding: 0 2px; margin: 0 -1px; border-radius: 3px 6px 4px 5px; animation: passa .55s cubic-bezier(.4, .1, .2, 1) forwards; }
 .folha.errada mark { background-image: linear-gradient(100deg, transparent 0 1.5%, var(--rosa) 3% 97%, transparent 99%); }
 mark:nth-of-type(2) { animation-delay: .12s; } mark:nth-of-type(3) { animation-delay: .24s; } mark:nth-of-type(n+4) { animation-delay: .36s; }
-@keyframes passa { to { background-size: 100% 78%; } }
-@media (prefers-reduced-motion: reduce) { mark { animation: none; background-size: 100% 78%; } .trilha span { transition: none; } }
+@keyframes passa { to { background-size: 100% 62%; } }
+@media (prefers-reduced-motion: reduce) { mark { animation: none; background-size: 100% 62%; } .trilha span { transition: none; } }
 
 .prova { text-align: center; padding: 64px 24px 8px; max-width: 900px; margin: 0 auto; }
 .prova p { font: 400 clamp(22px, 2.6vw, 30px)/1.35 var(--serif); margin: 0 0 10px; }
@@ -169,7 +172,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   .topo .quem span { display: none; }
 }
 @media (max-width: 520px) {
-  .abre { padding: 64px 16px 48px; }
+  .abre { padding: 40px 16px 40px; min-height: calc(100svh - 61px); display: flex; flex-direction: column; justify-content: center; }
   .tente { margin-bottom: 26px; }
   .tese { font-size: 18px; }
   .painel { padding: 14px 8px 0; margin: 0 8px; }
@@ -357,6 +360,15 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       '<button type="button" class="achado" data-lei="' + h.id + '"><span>' + esc(nome(h.id)) +
       (certo && certo.includes(h.id) ? ' <span class="certo">· artigo certo</span>' : '') + '</span><span class="pt">' + String(h.score).replace('.', ',') + ' pontos</span></button>').join('') + '</details>';
   }
+  // perguntas parecidas: as 3 gravadas que mais dividem palavras com a pergunta (mesmo tokenizador da busca)
+  const qsTok = D.qs.map((r) => ({ q: r.q, t: new Set(tok(r.q)) }));
+  function parecidasHTML(q) {
+    const t = new Set(tok(q)); if (!t.size) return '';
+    const top = qsTok.map((x) => { let c = 0; t.forEach((w) => { if (x.t.has(w)) c++; }); return { q: x.q, s: c / Math.sqrt(x.t.size * t.size) }; })
+      .filter((x) => x.s > 0 && norm(x.q) !== norm(q)).sort((a, b) => b.s - a.s).slice(0, 3);
+    if (!top.length) return '';
+    return '<div class="parecidas"><p>Parecidas, com resposta gravada:</p>' + top.map((x) => '<button class="chip" type="button" data-q="' + esc(x.q) + '">' + esc(x.q) + '</button>').join('') + '</div>';
+  }
   const achou = (hits) => 'achou ' + hits.length + (hits.length === 1 ? ' trecho' : ' trechos');
   const FORA = 'Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH.';
   function responder(q) {
@@ -380,7 +392,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     const r = gravadas.get(norm(q));
     if (!r) {
       marcar([['ok', 'passou pelo filtro'], ['ok', achou(hits)], ['', 'sem resposta gravada'], ['', '—']]);
-      saida.innerHTML = '<p class="nota">Esta pergunta não está entre as 40 da rodada gravada, então não há resposta da IA para mostrar. Ao lado, o trecho que a busca põe em primeiro lugar.</p><p class="aviso-erro"><b>Isto não é a resposta.</b> A busca por palavra pode não trazer o artigo certo. Quem manda é a lei oficial: <a href="' + esc(D.meta.clt.url) + '">CLT</a> · <a href="' + esc(D.meta.lgpd.url) + '">LGPD</a> · <a href="' + esc(D.meta.nr1.url) + '">NR-1</a>.</p>' + achadosHTML(hits);
+      saida.innerHTML = '<p class="nota">Esta pergunta não está entre as 40 da rodada gravada, então não há resposta da IA para mostrar. Ao lado, o trecho que a busca põe em primeiro lugar.</p>' + parecidasHTML(q) + '<p class="aviso-erro"><b>Isto não é a resposta.</b> A busca por palavra pode não trazer o artigo certo. Quem manda é a lei oficial: <a href="' + esc(D.meta.clt.url) + '">CLT</a> · <a href="' + esc(D.meta.lgpd.url) + '">LGPD</a> · <a href="' + esc(D.meta.nr1.url) + '">NR-1</a>.</p>' + achadosHTML(hits);
       folha(hits[0].id, qTokens, { rotulo: '1º trecho da busca' });
       return;
     }
