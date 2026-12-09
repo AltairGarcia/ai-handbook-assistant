@@ -12,6 +12,8 @@
     "test": "node --test",
     "eval": "node evals/run.js",
     "handbook": "node scripts/gen-handbook.js",
-    "eval:br": "node evals/br-eval.js"
+    "eval:br": "node evals/br-eval.js",
+    "eval:br:hybrid": "node evals/br-hybrid-eval.js",
+    "embed:br": "node scripts/br-embed.js"
   }
 }
