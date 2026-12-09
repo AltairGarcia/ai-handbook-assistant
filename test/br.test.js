@@ -29,8 +29,30 @@ test('corpus loads, ids are unique and every expected id in the eval exists', ()
 
 test('corpus keeps every section it was built from (a cleanup once swallowed CLT art. 143)', () => {
   const count = (p) => CORPUS_BR.chunks.filter((c) => c.id.startsWith(p)).length;
-  assert.deepEqual([count('lgpd-'), count('clt-'), count('nr1-')], [38, 43, 57]);
+  // NR-1: 57 items were built before; 5 were only a heading (1.5.3, 1.5.4, 1.5.5, 1.5.6, 1.5.8) and are now the first words of their first sub-item (1.5.7 'Documentação' was already dropped by a length filter)
+  assert.deepEqual([count('lgpd-'), count('clt-'), count('nr1-')], [38, 43, 52]);
   assert.ok(CORPUS_BR.chunks.some((c) => c.id === 'clt-art-143' && /abono pecuni/.test(c.text)));
+});
+
+test('corpus text is clean: no amendment notes, no loose ordinal "o", no heading-only section, revoked marked as such', () => {
+  const note = /\((?:Redação dada|Incluíd|Inserid|Acrescentad|Renumerad|Vide |Vigência|Revogad\w+ (?:pel|por)|Parágrafo incluído|Promulgação)|Este texto não substitui/i;
+  for (const c of CORPUS_BR.chunks) {
+    assert.ok(!note.test(c.text), `${c.id} still has an amendment note`);
+    assert.ok(!/\d o\b/.test(c.text), `${c.id} has a loose ordinal "o" (should be º)`);
+    assert.ok(c.text.split(/\s+/).length >= 8, `${c.id} is only a heading: ${c.text}`);
+  }
+  const text = (id) => CORPUS_BR.chunks.find((c) => c.id === id).text;
+  for (const [id, re] of [['clt-art-74', /§ 1º \(Revogado\)\./], ['clt-art-134', /§ 2º \(Revogado\)\./], ['lgpd-art-7', /§ 1º \(Revogado\)\. § 2º \(Revogado\)\./]]) assert.match(text(id), re, id);
+  // arts. 139, 142, 143 once lost sentences to a note that had no closing parenthesis
+  assert.match(text('clt-art-139'), /setores da empresa\. § 1º - As férias poderão ser gozadas em 2 \(dois\) períodos anuais desde que nenhum deles seja inferior a 10 \(dez\) dias corridos\. § 2º .* § 3º - Em igual prazo/);
+  assert.match(text('clt-art-142'), /concessão\. § 1º - Quando o salário for pago por hora.* § 6º - Se, no momento das férias/);
+  assert.match(text('clt-art-143'), /aquisitivo\. § 2º - Tratando-se de férias coletivas/);
+  assert.ok(!text('clt-art-58').includes('Parágrafo incluído'));
+});
+
+test('live/src/corpus.js is the same corpus as docs/corpus-br (regenerate with scripts/corpus-br/gen-live-corpus.mjs)', async () => {
+  const { SECS } = await import('../live/src/corpus.js');
+  assert.deepEqual(SECS, CORPUS_BR.chunks.map((c) => ({ id: c.id, h: c.heading, t: c.text })));
 });
 
 test('the Portuguese path leaves the English handbook untouched', () => {
