@@ -228,7 +228,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   </div>
 
   <div class="miolo">
-    <p class="honesto">A busca roda agora, no seu navegador. A resposta é a que o modelo (Claude) deu na rodada real de 08/12/2026, gravada para 39 das 40 perguntas do teste; a 40ª, sobre a Copa de 2002, o código barra antes do modelo. Se você fizer uma pergunta nova, aparecem os trechos que a busca entregaria à IA.</p>
+    <p class="honesto">A busca roda agora, no seu navegador. Para as 40 perguntas do teste, a resposta mostrada é a que o modelo (Claude) deu na rodada real de 08/12/2026; a 40ª, sobre a Copa de 2002, o código barra antes do modelo. Pergunta nova vai ao modelo ao vivo, com os mesmos 3 trechos e a mesma conferência de citação, e com limite de perguntas por dia; quando o limite acaba, aparecem os trechos da busca e perguntas parecidas.</p>
     <section class="parte" id="medi">
       <h2>O que medi</h2>
       <div>
@@ -371,6 +371,45 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   }
   const achou = (hits) => 'achou ' + hits.length + (hits.length === 1 ? ' trecho' : ' trechos');
   const FORA = 'Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH.';
+  // Pergunta fora das 40 gravadas: vai ao servidor ao vivo (mesmo porteiro, mesma busca, mesmo modelo da medição, teto por dia).
+  // Sem servidor, sem limite ou com erro: cai no caminho antigo (trechos da busca + perguntas parecidas).
+  const AO_VIVO = 'https://ai-handbook-live.altair-pessoal.workers.dev';
+  let pedido = 0;
+  function semServidor(q, hits, qTokens, aviso) {
+    const saida = $('saida');
+    marcar([['ok', 'passou pelo filtro'], ['ok', achou(hits)], ['', 'sem resposta gravada'], ['', '—']]);
+    saida.innerHTML = (aviso ? '<p class="nota">' + aviso + '</p>' : '') + '<p class="nota">Esta pergunta não está entre as 40 da rodada gravada, então não há resposta da IA para mostrar. Ao lado, o trecho que a busca põe em primeiro lugar.</p>' + parecidasHTML(q) + '<p class="aviso-erro"><b>Isto não é a resposta.</b> A busca por palavra pode não trazer o artigo certo. Quem manda é a lei oficial: <a href="' + esc(D.meta.clt.url) + '">CLT</a> · <a href="' + esc(D.meta.lgpd.url) + '">LGPD</a> · <a href="' + esc(D.meta.nr1.url) + '">NR-1</a>.</p>' + achadosHTML(hits);
+    folha(hits[0].id, qTokens, { rotulo: '1º trecho da busca' });
+  }
+  async function aoVivo(q, hits, qTokens) {
+    const n = ++pedido, saida = $('saida');
+    if (!AO_VIVO.startsWith('https://')) return semServidor(q, hits, qTokens);
+    marcar([['ok', 'passou pelo filtro'], ['ok', achou(hits)], ['', 'perguntando ao modelo…'], ['', '—']]);
+    saida.innerHTML = '<p class="nota">Esta pergunta não está entre as 40 gravadas. Perguntando ao modelo ao vivo, com os mesmos 3 trechos…</p>';
+    folha(hits[0].id, qTokens, { rotulo: '1º trecho da busca' });
+    let r;
+    try {
+      const resp = await fetch(AO_VIVO + '/perguntar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pergunta: q }) });
+      r = await resp.json();
+    } catch (e) { r = { outcome: 'erro' }; }
+    if (n !== pedido) return;
+    if (r.outcome === 'limite') return semServidor(q, hits, qTokens, 'O limite de perguntas ao vivo de hoje acabou' + (r.motivo === 'visitante' ? ' para você' : '') + '. Abaixo, o que a busca acha e perguntas parecidas com resposta gravada.');
+    if (!['grounded', 'not_in_documents', 'blocked', 'out_of_scope'].includes(r.outcome)) return semServidor(q, hits, qTokens, 'O modelo ao vivo não respondeu agora.');
+    const meta = 'resposta ao vivo' + (r.ms ? ' · ' + seg(r.ms) : '') + (r.usd ? ' · ' + usd(r.usd) + ' (preço de tabela)' : '');
+    if (r.outcome !== 'grounded') {
+      marcar([['ok', 'passou pelo filtro'], ['ok', achou(hits)], ['ok', 'a IA disse "não está nos documentos"'], ['ok', 'nada a conferir']]);
+      saida.innerHTML = '<p class="recusa">' + esc(r.answer || 'Não está nos documentos. Procure o RH.') + '</p><p class="meta">' + meta + '</p>' + achadosHTML(hits);
+      folha(null, qTokens, { vazio: 'A IA leu os trechos que a busca trouxe e não achou a resposta neles. Por isso não citou nenhum artigo.' });
+      return;
+    }
+    marcar([['ok', 'passou pelo filtro'], ['ok', achou(hits)], ['ok', 'respondeu citando'], ['ok', 'citação conferida']]);
+    const vistos = new Set();
+    const texto = esc(r.answer).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]/g, (m, inner) => inner.split(',').map((c) => { const id = c.trim().toLowerCase(); const rep = vistos.has(id); vistos.add(id); return ' <button type="button" class="cita' + (rep ? ' rep' : '') + '" aria-expanded="false" data-lei="' + esc(id) + '">' + esc(nome(id)) + '</button>'; }).join(''));
+    saida.innerHTML = '<div class="resposta">' + texto + '</div><p class="meta">' + meta + ' · não conferida por pessoa: confira o artigo · toque num artigo para ler o texto da lei</p>' + achadosHTML(hits);
+    window.__ERRADO = '';
+    const primeira = saida.querySelector('.cita');
+    if (primeira) { primeira.setAttribute('aria-expanded', 'true'); folha(primeira.dataset.lei, qTokens); }
+  }
   function responder(q) {
     q = q.trim(); if (!q) return;
     $('q').value = q;
@@ -390,12 +429,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       return;
     }
     const r = gravadas.get(norm(q));
-    if (!r) {
-      marcar([['ok', 'passou pelo filtro'], ['ok', achou(hits)], ['', 'sem resposta gravada'], ['', '—']]);
-      saida.innerHTML = '<p class="nota">Esta pergunta não está entre as 40 da rodada gravada, então não há resposta da IA para mostrar. Ao lado, o trecho que a busca põe em primeiro lugar.</p>' + parecidasHTML(q) + '<p class="aviso-erro"><b>Isto não é a resposta.</b> A busca por palavra pode não trazer o artigo certo. Quem manda é a lei oficial: <a href="' + esc(D.meta.clt.url) + '">CLT</a> · <a href="' + esc(D.meta.lgpd.url) + '">LGPD</a> · <a href="' + esc(D.meta.nr1.url) + '">NR-1</a>.</p>' + achadosHTML(hits);
-      folha(hits[0].id, qTokens, { rotulo: '1º trecho da busca' });
-      return;
-    }
+    if (!r) { aoVivo(q, hits, qTokens); return; }
     const custo = r.ms ? 'resposta gravada em 08/12/2026 · ' + seg(r.ms) + ' · ' + usd(r.usd) + ' (preço de tabela)' : 'resposta gravada em 08/12/2026';
     if (r.outcome === 'not_in_documents') {
       marcar([['ok', 'passou pelo filtro'], ['ok', achou(hits)], ['ok', 'a IA disse "não está nos documentos"'], ['ok', 'nada a conferir']]);
