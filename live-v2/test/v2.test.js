@@ -2,7 +2,7 @@
 // O stream falso imita a sequência real do Claude Opus 5.5 (bloco de pensamento vazio antes do texto, eventos de mensagem, finalMessage()).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { criarApp, MODEL, reservaPara, custoUsd, foraDoAssunto } from '../src/app.js';
+import { criarApp, MODEL, RESERVA_MAX, custoUsd, foraDoAssunto } from '../src/app.js';
 import { RegrasLimites } from '../src/limites.js';
 import { buscarV2, textoDoTrecho } from '../src/busca.js';
 import { SCHEMA, SYSTEM_V2, lerParcial, respostaVisivel, lerSaidaFinal, conferirV2, MOTIVOS } from '../src/saida.js';
@@ -28,7 +28,7 @@ function ambiente(extra = {}) {
   const storage = armazenamentoFalso();
   const regras = new RegrasLimites(storage);
   const env = {
-    ORIGENS: 'https://altairgarcia.github.io,http://localhost:8788', TETO_USD_DIA: '1.00', MAX_POR_VISITANTE: '20',
+    ORIGENS: 'https://altairgarcia.github.io', TETO_USD_DIA: '1.00', MAX_POR_VISITANTE: '20',
     ANTHROPIC_API_KEY: 'chave-falsa', SAL_VISITANTE: 'sal-falso',
     LIMITES: { idFromName: (n) => n, get: () => regras },
     ...extra,
@@ -131,8 +131,11 @@ test('saúde: GET /v2/saude devolve os campos do contrato', async () => {
   const app = criarApp({ criarCliente: clienteFalso().criarCliente });
   const res = await app.fetch(new Request('https://v2.exemplo/v2/saude', { headers: { Origin: ORIGEM } }), env, {});
   const s = await res.json();
-  assert.deepEqual(Object.keys(s).sort(), ['busca', 'chave', 'disponivel_hoje', 'modelo', 'ok', 'sal', 'teto_usd_dia', 'versao']);
+  assert.deepEqual(Object.keys(s).sort(), ['busca', 'chave', 'config_ok', 'corpus', 'disponivel_hoje', 'modelo', 'ok', 'sal', 'teto_usd_dia', 'versao', 'vetores']);
   assert.equal(s.versao, 'v2');
+  assert.equal(s.config_ok, true);
+  assert.match(s.corpus, /^[0-9a-f]{16}$/);
+  assert.match(s.vetores, /^[0-9a-f]{16}$/);
   assert.equal(s.modelo, 'claude-opus-5-5');
   assert.equal(s.teto_usd_dia, 1);
   assert.equal(s.disponivel_hoje, true);
@@ -190,7 +193,7 @@ test('ordem dos eventos: trechos → delta… → final, e o pedido ao modelo é
   assert.equal(storage.m.get(`gasto:${d}`), +(900 * 4e-6 + 150 * 20e-6).toFixed(6));
 });
 
-test('pedido barrado não chama o modelo: porteiro (só barrado) e fora do escopo (trechos → barrado)', async () => {
+test('pedido barrado não chama o modelo nem a busca: porteiro e fora do escopo saem só `barrado` (adendo 10/12 tarde)', async () => {
   const cli = clienteFalso({ eventos: eventosPadrao(['{}']) });
   const app = criarApp({ criarCliente: cli.criarCliente });
   const { env, storage } = ambiente();
@@ -200,14 +203,13 @@ test('pedido barrado não chama o modelo: porteiro (só barrado) e fora do escop
 
   assert.ok(foraDoAssunto(FORA));
   const b = await perguntar(app, env, FORA);
-  assert.deepEqual(b.eventos.map((e) => e.ev), ['trechos', 'barrado']);
-  assert.deepEqual(b.eventos[1].data, { outcome: 'out_of_scope', texto: OUT_OF_SCOPE_BR });
+  assert.deepEqual(b.eventos, [{ ev: 'barrado', data: { outcome: 'out_of_scope', texto: OUT_OF_SCOPE_BR } }]);
 
   assert.equal(cli.chamadas.length, 0);
   assert.equal([...storage.m.keys()].some((k) => k.startsWith('v:')), false, 'nenhum visitante contado');
 });
 
-test('limite: visitante, teto e sem chave terminam em `limite` sem chamar o modelo', async () => {
+test('limite: visitante, teto e sem chave saem só `limite` (antes da busca) sem chamar o modelo', async () => {
   const ids = await idsDe(Q);
   const ok = { eventos: eventosPadrao([saidaJson({ sem_resposta: false, resposta: `Sim [${ids[0]}].`, citacoes: [ids[0]] })]) };
 
@@ -217,23 +219,22 @@ test('limite: visitante, teto e sem chave terminam em `limite` sem chamar o mode
   let app = criarApp({ criarCliente: cli.criarCliente });
   assert.equal((await perguntar(app, env, Q)).eventos.at(-1).data.outcome, 'grounded');
   const segunda = await perguntar(app, env, Q);
-  assert.deepEqual(segunda.eventos.map((e) => e.ev), ['trechos', 'limite']);
-  assert.deepEqual(segunda.eventos[1].data, { motivo: 'visitante' });
+  assert.deepEqual(segunda.eventos, [{ ev: 'limite', data: { motivo: 'visitante' } }]);
   assert.equal((await perguntar(app, env, Q, { ip: '198.51.100.9' })).eventos.at(-1).ev, 'final', 'outro visitante segue');
   assert.equal(cli.chamadas.length, 2);
 
-  // teto: a reserva do pior caso (≈ US$ 0,10) não cabe em US$ 0,05
-  assert.ok(reservaPara(askPromptBr(Q, retrieveBr(Q))) > 0.05);
+  // teto: a reserva do pior caso (US$ 0,0503) não cabe em US$ 0,02
+  assert.ok(RESERVA_MAX > 0.02);
   cli = clienteFalso(ok);
-  ({ env } = ambiente({ TETO_USD_DIA: '0.05' }));
+  ({ env } = ambiente({ TETO_USD_DIA: '0.02' }));
   const t = await perguntar(criarApp({ criarCliente: cli.criarCliente }), env, Q);
-  assert.deepEqual(t.eventos.map((e) => [e.ev, e.data.motivo]), [['trechos', undefined], ['limite', 'teto']]);
+  assert.deepEqual(t.eventos, [{ ev: 'limite', data: { motivo: 'teto' } }]);
 
   // sem chave (ou sem sal): não há como cobrar nem contar o visitante
   for (const falta of ['ANTHROPIC_API_KEY', 'SAL_VISITANTE']) {
     ({ env } = ambiente({ [falta]: undefined }));
     const r = await perguntar(criarApp({ criarCliente: cli.criarCliente }), env, Q);
-    assert.deepEqual(r.eventos.map((e) => [e.ev, e.data.motivo]), [['trechos', undefined], ['limite', 'sem_chave']], falta);
+    assert.deepEqual(r.eventos, [{ ev: 'limite', data: { motivo: 'sem_chave' } }], falta);
   }
   assert.equal(cli.chamadas.length, 0);
 });
@@ -309,12 +310,12 @@ test('recusa: sem_resposta → not_in_documents sem deltas; recusa do modelo (st
   assert.equal(r.eventos[1].data.conferido, false);
 });
 
-test('erro de rede ou do modelo → final error; a reserva conta o pior caso e é acertada', async () => {
+test('erro de rede (sem status HTTP) → final error; conta a reserva do pior caso (a API cobra pedido interrompido) e ela é acertada', async () => {
   const ids = await idsDe(Q);
   const texto = pedacos(saidaJson({ sem_resposta: false, resposta: `Sim, em até três períodos [${ids[0]}].`, citacoes: [ids[0]] }), 6);
   const eventos = eventosPadrao(texto);
   const meio = eventos.findIndex((e) => e.delta?.type === 'text_delta') + 8;   // já saíram alguns deltas
-  const reserva = reservaPara(askPromptBr(Q, retrieveBr(Q)));
+  const reserva = RESERVA_MAX;
   const cenarios = {
     'erro no meio do stream': { eventos, erro: { apos: meio } },
     'laço termina limpo, finalMessage rejeita': { eventos, erro: { apos: meio, limpo: true } },
@@ -337,7 +338,7 @@ test('erro de rede ou do modelo → final error; a reserva conta o pior caso e �
   }
 });
 
-test('visitante fecha a página no meio: o stream do modelo é abortado e a reserva acertada', async () => {
+test('visitante fecha a página no meio: o stream do modelo NÃO é abortado, termina e conta o custo medido', async () => {
   const ids = await idsDe(Q);
   const cli = clienteFalso({ eventos: eventosPadrao(pedacos(saidaJson({ sem_resposta: false, resposta: `Sim, em até três períodos, com acordo [${ids[0]}].`, citacoes: [ids[0]] }), 3)) });
   const { env, storage } = ambiente();
@@ -346,9 +347,9 @@ test('visitante fecha a página no meio: o stream do modelo é abortado e a rese
   await leitor.read();       // trechos
   await leitor.cancel();     // a página fechou
   await Promise.all(promessas);
-  assert.equal(cli.streams[0].abortado, true);
+  assert.equal(cli.streams[0].abortado, false);
   assert.equal(storage.m.get(`reserva:${hoje()}`), 0);
-  assert.ok(storage.m.get(`gasto:${hoje()}`) > 0);
+  assert.equal(storage.m.get(`gasto:${hoje()}`), +(900 * 4e-6 + 150 * 20e-6).toFixed(6));
 });
 
 test('troca de modelo no meio da saída (fallback): o JSON continuado ou recomeçado fecha, e o custo usa o fator da v1', async () => {
@@ -394,7 +395,7 @@ test('busca injetada (método significado, pontos em cosseno): trechos vêm dela
   for (const id of ids) assert.ok(textoDoTrecho(id), id);
   const resposta = `Sim, em até três períodos [clt-art-134].`;
   const cli = clienteFalso({ eventos: eventosPadrao([saidaJson({ sem_resposta: false, resposta, citacoes: ['clt-art-134'] })]) });
-  const { env } = ambiente();
+  const { env, storage } = ambiente();
   const app = criarApp({ criarCliente: cli.criarCliente, busca: buscaSignificado });
 
   const saude = await (await app.fetch(new Request('https://v2.exemplo/v2/saude'), env, {})).json();
@@ -408,17 +409,17 @@ test('busca injetada (método significado, pontos em cosseno): trechos vêm dela
   assert.equal(chamadas[0].env, env, 'a busca recebe o env (binding AI)');
   assert.equal(cli.chamadas[0].messages[0].content, askPromptBr(Q, ids.map((id) => ({ id, text: textoDoTrecho(id) }))), 'o modelo vê os trechos da busca escolhida');
 
-  // fora do assunto pelo BM25, mesmo com trechos da busca escolhida: barrado sem modelo
+  // fora do assunto pelo BM25: barrado ANTES da busca escolhida, sem trechos e sem modelo
   const f = await perguntar(app, env, FORA);
-  assert.deepEqual(f.eventos.map((e) => e.ev), ['trechos', 'barrado']);
-  assert.equal(f.eventos[0].data.hits.length, 3);
-  assert.equal(f.eventos[1].data.outcome, 'out_of_scope');
+  assert.deepEqual(f.eventos.map((e) => [e.ev, e.data.outcome]), [['barrado', 'out_of_scope']]);
+  assert.equal(chamadas.length, 1, 'a busca escolhida não rodou para a pergunta fora do assunto');
 
-  // busca escolhida sem nenhum trecho: nada a mostrar nem a mandar ao modelo
+  // busca escolhida sem nenhum trecho: nada a mostrar nem a mandar ao modelo; a reserva volta inteira
   const vazia = criarApp({ criarCliente: cli.criarCliente, busca: { ...buscaSignificado, buscar: async () => [] } });
   const v = await perguntar(vazia, env, Q);
-  assert.deepEqual(v.eventos.map((e) => [e.ev, e.data.outcome]), [['trechos', undefined], ['barrado', 'out_of_scope']]);
+  assert.deepEqual(v.eventos.map((e) => [e.ev, e.data.outcome]), [['barrado', 'out_of_scope']]);
   assert.equal(cli.chamadas.length, 1);
+  assert.equal(storage.m.get(`reserva:${hoje()}`), 0);
 });
 
 test('rotas fora do SSE: 404 nas rotas da v1, 403 de origem, 400 de pergunta vazia ou longa', async () => {

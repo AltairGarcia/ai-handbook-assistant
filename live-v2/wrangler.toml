@@ -5,8 +5,13 @@ compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
-ORIGENS = "https://altairgarcia.github.io,http://localhost:8788"
+# Só a página publicada. Para rodar local, a origem da página local entra na linha de comando, sem mudar este arquivo
+# (o --var vence o [vars]; o valor vai até o fim, com os ":" da URL):
+#   npx wrangler dev --var ORIGENS:http://localhost:8788
+ORIGENS = "https://altairgarcia.github.io"
 # Teto próprio da v2: somado aos US$ 2 da v1, o total fica em US$ 3 por dia.
+# Os dois precisam ser número > 0 (TETO com ponto decimal, MAX inteiro). Valor inválido ou ausente = a IA não é chamada
+# (a pergunta sai `limite sem_chave` e /v2/saude mostra config_ok:false): falha fechada, nunca sem teto.
 TETO_USD_DIA = "1.00"
 MAX_POR_VISITANTE = "20"
 

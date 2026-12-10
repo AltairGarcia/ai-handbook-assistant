@@ -11,6 +11,7 @@ import * as nucleo from '../src/busca-v2.js';
 import { VETORES } from '../src/vetores.js';
 import { SECS, VERSAO_CORPUS } from '../src/corpus.js';
 import { criarApp } from '../src/app.js';
+import { RegrasLimites } from '../src/limites.js';
 import { retrieveBr, displayName } from '../src/br.js';
 
 // Raiz do repositório público, duas pastas acima. Sem a raiz, o teste FALHA em vez de pular.
@@ -99,27 +100,50 @@ test('BUSCA do Worker com env.AI falso reproduz a medição: 29/30 no top 3 (só
   assert.equal(hit1, 25);
 });
 
-test('pelo servidor: POST /v2/perguntar sem chave → trechos da medição, depois limite sem_chave (ou barrado pelo BM25)', async () => {
-  const ai = aiFalso();
-  const env = { AI: ai, ORIGENS: ORIGEM, LIMITES: { idFromName: (n) => n, get: () => ({ estado: async () => ({ gasto: 0 }) }) } };
-  const app = criarApp({ criarCliente: () => { throw new Error('o modelo não pode ser chamado'); } });
-  const saude = await (await app.fetch(new Request('https://v2.exemplo/v2/saude'), env, {})).json();
+test('pelo servidor: N10 sai barrado pelo BM25 sem busca; sem chave, as outras 39 saem só `limite` sem Workers AI; com chave, trechos = medição', async () => {
+  const pedir = async (app, env, q) => {
+    const promessas = [];
+    const res = await app.fetch(new Request('https://v2.exemplo/v2/perguntar', { method: 'POST', headers: { Origin: ORIGEM, 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.7' }, body: JSON.stringify({ pergunta: q }) }), env, { waitUntil: (p) => promessas.push(p) });
+    const corpo = await res.text();
+    await Promise.all(promessas);
+    return corpo.split('\n\n').filter((b) => b.trim()).map((b) => ({ ev: /^event: (.+)$/m.exec(b)[1], data: JSON.parse(/^data: (.+)$/m.exec(b)[1]) }));
+  };
+  const fim = (ev) => (ev.at(-1).ev === 'limite' ? ev.at(-1).data.motivo : ev.at(-1).data.outcome);
+
+  // sem chave: nada roda além do código (porteiro, corte BM25); nenhuma chamada ao Workers AI
+  let ai = aiFalso();
+  let env = { AI: ai, ORIGENS: ORIGEM, TETO_USD_DIA: '1.00', MAX_POR_VISITANTE: '20', LIMITES: { idFromName: (n) => n, get: () => ({ estado: async () => ({ gasto: 0 }) }) } };
+  const semModelo = criarApp({ criarCliente: () => { throw new Error('o modelo não pode ser chamado'); } });
+  const saude = await (await semModelo.fetch(new Request('https://v2.exemplo/v2/saude'), env, {})).json();
   assert.deepEqual(saude.busca, { metodo: 'significado', provedor: 'workers-ai' });
   assert.equal(saude.chave, false);
   const fins = {};
   for (const c of TODAS) {
-    const promessas = [];
-    const res = await app.fetch(new Request('https://v2.exemplo/v2/perguntar', { method: 'POST', headers: { Origin: ORIGEM, 'Content-Type': 'application/json' }, body: JSON.stringify({ pergunta: c.question }) }), env, { waitUntil: (p) => promessas.push(p) });
-    const corpo = await res.text();
-    await Promise.all(promessas);
-    const ev = corpo.split('\n\n').filter((b) => b.trim()).map((b) => ({ ev: /^event: (.+)$/m.exec(b)[1], data: JSON.parse(/^data: (.+)$/m.exec(b)[1]) }));
-    assert.equal(ev.length, 2, c.id);
-    assert.equal(ev[0].ev, 'trechos', c.id);
-    assert.deepEqual(ev[0].data.hits, await BUSCA.buscar(c.question, 3, { AI: aiFalso() }), c.id);
-    fins[c.id] = ev[1].ev === 'limite' ? ev[1].data.motivo : ev[1].data.outcome;
+    const ev = await pedir(semModelo, env, c.question);
+    assert.equal(ev.length, 1, c.id);
+    fins[c.id] = fim(ev);
   }
   // a recusa por código é a mesma da medição (BM25 < 2,0 no corpus corrigido): só N10; nenhuma das 30 com resposta
   assert.deepEqual(Object.entries(fins).filter(([, f]) => f !== 'sem_chave'), [['N10', 'out_of_scope']]);
+  assert.equal(ai.chamadas.length, 0, 'sem chave: o Workers AI não é chamado');
+
+  // com chave e limite folgado: os trechos são os da busca medida, e o Workers AI roda 1 vez por pergunta que passou do corte
+  const m = new Map();
+  const regras = new RegrasLimites({ get: async (k) => m.get(k), put: async (o) => { for (const [k, v] of Object.entries(o)) m.set(k, v); }, list: async () => new Map(), delete: async () => {} });
+  ai = aiFalso();
+  env = { ...env, AI: ai, MAX_POR_VISITANTE: '100', ANTHROPIC_API_KEY: 'chave-falsa', SAL_VISITANTE: 'sal-falso', LIMITES: { idFromName: (n) => n, get: () => regras } };
+  const recusa = { type: 'message_delta', delta: { stop_reason: 'refusal' }, usage: { input_tokens: 900, output_tokens: 0 } };
+  const comModelo = criarApp({ criarCliente: () => ({ beta: { messages: { stream: () => ({
+    async *[Symbol.asyncIterator]() { yield { type: 'message_start', message: { model: 'claude-opus-5-5', usage: { input_tokens: 900, output_tokens: 1 } } }; yield recusa; },
+    async finalMessage() { return { model: 'claude-opus-5-5', stop_reason: 'refusal', usage: recusa.usage }; },
+  }) } } }) });
+  for (const c of TODAS) {
+    const ev = await pedir(comModelo, env, c.question);
+    if (c.id === 'N10') { assert.deepEqual(ev.map((e) => e.ev), ['barrado'], c.id); continue; }
+    assert.deepEqual(ev.map((e) => e.ev), ['trechos', 'final'], c.id);
+    assert.deepEqual(ev[0].data.hits, await BUSCA.buscar(c.question, 3, { AI: aiFalso() }), c.id);
+  }
+  assert.equal(ai.chamadas.length, 39, 'N10 nunca chega à busca com significado');
 });
 
 test('Workers AI fora do ar ou binding ausente: cai para o BM25, rotulado palavra', async () => {

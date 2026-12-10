@@ -128,11 +128,12 @@ export function lerSaidaFinal(texto, marcas = []) {
 
 const normalizar = (c) => String(c).trim().toLowerCase();
 
-// Conferência, a mesma regra da v1 (checkAnswerBr): toda citação tem de estar entre os trechos buscados,
-// e com resposta é preciso pelo menos 1 citação. Vale para a lista citacoes E para todo [id] escrito no texto,
-// porque é o texto que o visitante lê. `conferido: true` só sai com outcome grounded.
+// Conferência, a regra da v1 (checkAnswerBr) mais a lista: é o TEXTO que o visitante lê, então o selo exige
+// pelo menos 1 [id] no texto e todo [id] do texto entre os trechos buscados; além disso, citacoes ⊆ trechos buscados
+// (lista vazia vale: quem certifica é o texto). `conferido: true` só sai com outcome grounded, e `citacoes` do final
+// são os ids distintos do texto, na ordem em que aparecem.
 // citation_failed leva `motivo` (adendo do contrato, 10/12), um por mensagem da página:
-//   longa_demais (passou de LIMITE_RESPOSTA) · sem_citacao (resposta sem nenhum id na lista) · fora_da_busca (citou id que a busca não trouxe).
+//   longa_demais (passou de LIMITE_RESPOSTA) · sem_citacao (nenhum [id] no texto) · fora_da_busca (texto ou lista com id que a busca não trouxe).
 export const MOTIVOS = ['fora_da_busca', 'sem_citacao', 'longa_demais'];
 export function conferirV2(saida, ids) {
   const semResposta = { outcome: 'not_in_documents', conferido: false, resposta: NOT_IN_BR, citacoes: [] };
@@ -142,9 +143,8 @@ export function conferirV2(saida, ids) {
   if (!resposta || resposta.startsWith('Não está nos documentos')) return semResposta;
   if (resposta.length > LIMITE_RESPOSTA) return falhou('longa_demais');
   const daLista = saida.citacoes.map(normalizar).filter(Boolean);
-  const doTexto = [...resposta.matchAll(/\[([^\]]+)\]/g)].flatMap((m) => m[1].split(',')).map(normalizar).filter(Boolean);
-  if (!daLista.length) return falhou('sem_citacao');
-  const todas = [...new Set([...daLista, ...doTexto])];
-  if (todas.some((c) => !ids.includes(c))) return falhou('fora_da_busca');
-  return { outcome: 'grounded', conferido: true, resposta, citacoes: todas.map((id) => ({ id, nome: displayName(id) })) };
+  const doTexto = [...new Set([...resposta.matchAll(/\[([^\]]+)\]/g)].flatMap((m) => m[1].split(',')).map(normalizar).filter(Boolean))];
+  if (!doTexto.length) return falhou('sem_citacao');
+  if ([...doTexto, ...daLista].some((c) => !ids.includes(c))) return falhou('fora_da_busca');
+  return { outcome: 'grounded', conferido: true, resposta, citacoes: doTexto.map((id) => ({ id, nome: displayName(id) })) };
 }

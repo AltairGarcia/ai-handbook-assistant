@@ -1,13 +1,17 @@
-// v2 da IA ao vivo do "Pergunte à lei" (contrato: 05-Evidence/portfolio-publico/v2/CONTRATO-v2.md no Career Vault).
-// Mesmo fluxo e mesmas proteções da v1: porteiro em código → busca top 3 → modelo só com esses trechos → a resposta só pode citar o que a busca trouxe.
+// v2 da IA ao vivo do "Pergunte à lei" (o contrato servidor ↔ página da v2 é mantido fora deste repositório).
+// Mesmas proteções da v1, nesta ordem: porteiro em código → corte de fora do assunto (BM25, em código) → limite por visitante
+// e reserva do pior caso → SÓ ENTÃO a busca escolhida (Workers AI) → modelo só com esses trechos → a resposta só pode citar o que a busca trouxe.
 // O que muda: a resposta sai aos poucos (SSE) e o modelo devolve saída estruturada {sem_resposta, resposta, citacoes}.
 // Este arquivo não importa o SDK nem o runtime da Cloudflare: o cliente do modelo entra por criarCliente, para testar com um SDK falso.
 import { guardBr, askPromptBr, retrieveBr, MIN_SCORE_BR, NOT_IN_BR, OUT_OF_SCOPE_BR, BLOCKED_BR } from './br.js';
 import { BUSCA, textoDoTrecho } from './busca.js';
+import { SECS } from './corpus.js';
 import { SCHEMA, SYSTEM_V2, respostaVisivel, lerSaidaFinal, conferirV2 } from './saida.js';
+import { impressoes } from './impressoes.js';
 
 // Corte de "fora do assunto": SEMPRE pelo BM25 (limiar 2,0 da v1, na escala do BM25), separado dos trechos mostrados.
 // Assim a busca escolhida pode ser outra (no método significado, `pontos` é cosseno, máx. ~0,75) sem mexer no corte.
+// Roda ANTES do limite e da busca escolhida: é código local, não gasta Workers AI nem conta o visitante.
 export const foraDoAssunto = (pergunta) => {
   const topo = retrieveBr(pergunta, 1)[0];
   return !topo || topo.score < MIN_SCORE_BR;
@@ -16,17 +20,43 @@ export const foraDoAssunto = (pergunta) => {
 export const VERSAO = 'v2';
 export const MODEL = 'claude-opus-5-5';
 const PRECO = { in: 4 / 1e6, out: 20 / 1e6 };   // US$ por token, tabela de 09/12/2026 (Claude Opus 5.5: $4 / $20 por milhão)
-export const MAX_TOKENS = 4000;
-const MAX_PERGUNTA = 200;
+// Provisório (10/12): a v1 teve mediana de 255 e máximo de 1501 tokens de saída pelo CLI em 08/12; afinar na 1ª chamada real.
+export const MAX_TOKENS = 1200;
+export const MAX_PERGUNTA = 200;
+// Corpo do POST em bytes: {"pergunta": até 200 caracteres}, mesmo com cada um escapado como \uXXXX (6 bytes), cabe com folga.
+export const MAX_CORPO = 4096;
 const FATOR_FALLBACK = 1.25;                        // se a resposta veio do modelo de reserva (ex.: Opus 4.8, US$ 5/25), o preço sobe ~25%
 // Reserva antes de chamar = pior caso, como na v1: entrada estimada (≈ 3 caracteres por token, por cima; agora com o schema,
 // que a API transforma em instrução extra) + todos os tokens de saída permitidos.
 const TAM_SCHEMA = JSON.stringify(SCHEMA).length;
 export const reservaPara = (prompt) => +((Math.ceil((SYSTEM_V2.length + TAM_SCHEMA + prompt.length) / 3) * PRECO.in + MAX_TOKENS * PRECO.out) * FATOR_FALLBACK).toFixed(4);
+// A reserva sai ANTES da busca (que gasta Workers AI), então não conhece os trechos: vale o pior caso de qualquer pergunta,
+// o prompt com os 3 trechos que mais o alongam e uma pergunta de 200 caracteres. O prompt soma um bloco por trecho, então
+// ordenar pelo bloco de cada trecho sozinho dá o máximo. No corpus de 133 trechos (lgpd-art-52, lgpd-art-5, nr1-1.5.4.4) e com
+// 1200 tokens de saída: US$ 0,0503 por pergunta (com 4000 e os trechos da pergunta, eram ~US$ 0,10).
+const MAIORES = [...SECS].map((s) => ({ id: s.id, text: s.t }))
+  .sort((a, b) => askPromptBr('', [b]).length - askPromptBr('', [a]).length).slice(0, 3);
+export const RESERVA_MAX = reservaPara(askPromptBr('x'.repeat(MAX_PERGUNTA), MAIORES));
+
 // Custo medido, mesma conta da v1: usage do topo × fator quando o modelo de reserva rodou.
 export function custoUsd(msg) {
   const reservaRodou = msg.model !== MODEL || (msg.usage?.iterations ?? []).some((e) => e.type === 'fallback_message');
   return ((msg.usage?.input_tokens || 0) * PRECO.in + (msg.usage?.output_tokens || 0) * PRECO.out) * (reservaRodou ? FATOR_FALLBACK : 1);
+}
+
+// Quanto contar quando a chamada ao modelo falha. Formas do @anthropic-ai/sdk 1.18.0 (core/error.js, conferidas com fetch falso):
+//  - resposta HTTP de erro (400, 401, 429, 529…): subclasse de APIError com `status` numérico, antes de qualquer evento.
+//    Doc da Anthropic (support.claude.com/en/articles/8977456, 10/12): "Failed requests aren't charged." → conta o medido (0 sem usage).
+//  - evento `error` no meio do stream (ex.: overloaded_error depois do 200): APIError SEM `status`, com `type` e corpo da API.
+//    É pedido que falhou para a própria API → conta só o usage já medido (message_start/message_delta), por cima do "não cobrado".
+//  - queda de conexão, timeout, stream que acaba sem message_stop, erro desconhecido: APIConnectionError ou outro, sem `status`.
+//    Mesma doc: "If your client disconnects or times out in the middle of a request that was on track to succeed, that request
+//    is still charged." → a reserva do pior caso (não dá para medir o que a API cobrou).
+export function custoDoErro(erro, parcial, reservaUsd) {
+  const medido = parcial?.usage ? custoUsd(parcial) : 0;
+  if (typeof erro?.status === 'number') return medido;
+  if (typeof erro?.type === 'string' && typeof erro?.error?.error?.type === 'string') return medido;
+  return reservaUsd;
 }
 
 // O pedido ao modelo: saída estruturada + streaming + o mesmo fallback da v1 (padrão do servidor, por categoria de recusa).
@@ -40,6 +70,31 @@ export const pedidoAoModelo = (prompt) => ({
   betas: ['server-side-fallback-2026-07-01'],
   fallbacks: 'default',
 });
+
+// Config falha FECHADA: sem número válido não há teto nem limite, e a IA não é chamada (a pergunta sai `limite sem_chave`,
+// como sem chave: a página já mostra "A IA ao vivo não está ligada agora" e os trechos locais; /v2/saude diz config_ok:false).
+// TETO_USD_DIA: decimal com ponto, > 0 ("1.00"). MAX_POR_VISITANTE: inteiro > 0 ("20"). Ausente, vazio, "1,00" ou "vinte" = inválido.
+export function lerConfig(env) {
+  const t = String(env?.TETO_USD_DIA ?? '').trim();
+  const m = String(env?.MAX_POR_VISITANTE ?? '').trim();
+  const teto = /^\d+(\.\d+)?$/.test(t) && Number(t) > 0 ? Number(t) : null;
+  const maxVis = /^\d+$/.test(m) && Number.isSafeInteger(Number(m)) && Number(m) > 0 ? Number(m) : null;
+  return { ok: teto !== null && maxVis !== null, teto, maxVis };
+}
+
+// Quem é o visitante: IPv4 inteiro; IPv6 pelo prefixo /64 (uma casa ou linha recebe um /64 inteiro e troca o fim do endereço à vontade).
+export function chaveVisitante(ip) {
+  const s = String(ip || '').trim().toLowerCase().split('%')[0];
+  if (!s.includes(':')) return s || 'desconhecido';
+  const v4 = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/.exec(s);
+  if (v4) return v4[1];
+  const partes = s.split('::');
+  if (partes.length > 2) return s;   // não é IPv6 válido: fica como veio
+  const grupos = (txt) => (txt ? txt.split(':').flatMap((g) => (g.includes('.') ? ['0', '0'] : [g])) : []);
+  const cab = grupos(partes[0]);
+  const todos = partes.length === 2 ? [...cab, ...Array(Math.max(0, 8 - cab.length - grupos(partes[1]).length)).fill('0'), ...grupos(partes[1])] : cab;
+  return todos.slice(0, 4).map((g) => (parseInt(g, 16) || 0).toString(16)).join(':') + '::/64';
+}
 
 const dia = () => new Date().toISOString().slice(0, 10);
 
@@ -67,70 +122,96 @@ async function hashVisitante(ip, d, sal) {
   return [...new Uint8Array(mac)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-// Eventos, nesta ordem: trechos → barrado | limite | (delta… → final). barrado e limite encerram.
-// Pedido barrado pelo porteiro: só `barrado` (não há busca, então não há trechos).
-async function responder({ pergunta, req, env, limites, teto, maxVis, enviar, criarCliente, busca, fora, agora }) {
-  if (guardBr(pergunta)) return enviar('barrado', { outcome: 'blocked', texto: BLOCKED_BR });
+// Corpo com teto em bytes: recusa pelo Content-Length ANTES de ler; sem ele (ou se ele mentir), para de ler ao passar do teto.
+// Devolve o texto, ou null quando passou do teto.
+async function lerCorpo(req, max) {
+  const cl = req.headers.get('Content-Length');
+  if (cl !== null && !(/^\d+$/.test(cl.trim()) && Number(cl) <= max)) return null;
+  if (!req.body) return '';
+  const leitor = req.body.getReader();
+  const pedacos = [];
+  let n = 0;
+  for (;;) {
+    const { value, done } = await leitor.read();
+    if (done) break;
+    n += value.byteLength;
+    if (n > max) { leitor.cancel().catch(() => {}); return null; }
+    pedacos.push(value);
+  }
+  const tudo = new Uint8Array(n);
+  let i = 0;
+  for (const p of pedacos) { tudo.set(p, i); i += p.byteLength; }
+  return new TextDecoder().decode(tudo);
+}
 
-  // trechos = os da busca escolhida, com os campos do contrato (pontos e metodo como ela devolveu)
-  const hits = (await busca.buscar(pergunta, 3, env)).map(({ id, nome, pontos, metodo }) => ({ id, nome, pontos, metodo }));
-  await enviar('trechos', { hits, porteiro: 'ok' });
-  if (!hits.length || fora(pergunta)) return enviar('barrado', { outcome: 'out_of_scope', texto: OUT_OF_SCOPE_BR });
-
-  // limites antes de gastar: sem chave ou sem sal não há como cobrar nem contar o visitante
-  if (!env.ANTHROPIC_API_KEY || !env.SAL_VISITANTE) return enviar('limite', { motivo: 'sem_chave' });
-  const d = dia();
-  const ip = req.headers.get('CF-Connecting-IP') || 'desconhecido';
-  const prompt = askPromptBr(pergunta, hits.map((h) => ({ id: h.id, text: textoDoTrecho(h.id) })));
-  const reservaUsd = reservaPara(prompt);
-  const reserva = await limites.reservar(d, await hashVisitante(ip, d, env.SAL_VISITANTE), teto, maxVis, reservaUsd);
-  if (!reserva.ok) return enviar('limite', { motivo: reserva.motivo });
-
-  // sem nova tentativa automática: uma pergunta = no máximo uma cobrança
-  const t0 = agora();
-  let usd = reservaUsd;   // se algo falhar no meio, conta o pior caso (a cobrança pode ter acontecido)
-  let fim = { outcome: 'error', resposta: '', citacoes: [], conferido: false, modelo: MODEL };
+// O modelo, do pedido ao `final`. Nunca lança: devolve {usd, fim}. O visitante que fecha a página NÃO aborta a chamada:
+// a API cobra a resposta inteira mesmo assim, então o laço lê até o fim (o Worker segue vivo por ctx.waitUntil) e conta o custo real.
+async function perguntarAoModelo({ prompt, ids, env, criarCliente, enviar, reservaUsd }) {
+  let parcial = null;   // usage medido até aqui (message_start, message_delta), para quando o stream falhar no meio
   try {
     const stream = criarCliente(env).beta.messages.stream(pedidoAoModelo(prompt));
     let texto = '';          // o JSON da resposta, somando os blocos de texto (os de pensamento ficam de fora)
     const marcas = [];       // onde houve troca para o modelo de reserva no meio da saída
     let enviado = '';
     for await (const ev of stream) {
+      if (ev.type === 'message_start' && ev.message?.usage) parcial = { model: ev.message.model, usage: { ...ev.message.usage } };
+      if (ev.type === 'message_delta' && ev.usage) parcial = { model: parcial?.model ?? MODEL, usage: { ...parcial?.usage, ...ev.usage } };
       if (ev.type === 'content_block_start' && ev.content_block?.type === 'fallback') { marcas.push(texto.length); continue; }
       if (ev.type !== 'content_block_delta' || ev.delta?.type !== 'text_delta') continue;
       texto += ev.delta.text;
       const visivel = respostaVisivel(texto);
       if (visivel.length > enviado.length && visivel.startsWith(enviado)) {
-        const novo = visivel.slice(enviado.length);
+        enviar('delta', { texto: visivel.slice(enviado.length) });   // página fechada: o envio falha calado e o laço segue
         enviado = visivel;
-        if (!(await enviar('delta', { texto: novo }))) {   // o visitante saiu: para de gerar (e de cobrar)
-          stream.abort();
-          throw new Error('conexão com a página fechada');
-        }
       }
     }
     // Sempre esperar a mensagem final: um erro do stream pode encerrar o laço sem exceção, e ele aparece aqui.
     const msg = await stream.finalMessage();
-    usd = custoUsd(msg);
-    fim.modelo = msg.model || MODEL;
-    if (msg.stop_reason === 'refusal') {
-      fim = { ...fim, outcome: 'not_in_documents', resposta: NOT_IN_BR };   // como na v1: recusa do modelo = não está nos documentos
-    } else {
-      const saida = lerSaidaFinal(texto, marcas);   // JSON cortado (max_tokens) ou fora do formato → fica error
-      if (saida) {
-        const v = conferirV2(saida, hits.map((h) => h.id));
-        fim = { ...fim, outcome: v.outcome, resposta: v.resposta, citacoes: v.citacoes, conferido: v.conferido, motivo: v.motivo };
-      }
-    }
-  } catch {
-    usd = reservaUsd;
-    fim = { ...fim, outcome: 'error', resposta: '', citacoes: [], conferido: false };
+    const fim = { outcome: 'error', resposta: '', citacoes: [], conferido: false, modelo: msg.model || MODEL };
+    if (msg.stop_reason === 'refusal') return { usd: custoUsd(msg), fim: { ...fim, outcome: 'not_in_documents', resposta: NOT_IN_BR } };   // como na v1
+    const saida = lerSaidaFinal(texto, marcas);   // JSON cortado (max_tokens) ou fora do formato → fica error
+    if (!saida) return { usd: custoUsd(msg), fim };
+    const v = conferirV2(saida, ids);
+    return { usd: custoUsd(msg), fim: { ...fim, outcome: v.outcome, resposta: v.resposta, citacoes: v.citacoes, conferido: v.conferido, motivo: v.motivo } };
+  } catch (erro) {
+    return { usd: custoDoErro(erro, parcial, reservaUsd), fim: { outcome: 'error', resposta: '', citacoes: [], conferido: false, modelo: MODEL } };
+  }
+}
+
+// Eventos: barrado | limite | (trechos → delta… → final). barrado, limite e final encerram.
+// Barrado (porteiro ou fora do assunto) e limite saem SOZINHOS: nenhum deles roda a busca escolhida, então não há trechos.
+async function responder({ pergunta, req, env, limites, cfg, enviar, criarCliente, busca, fora, agora }) {
+  // 1–2. em código, sem Workers AI, sem modelo e sem contar o visitante
+  if (guardBr(pergunta)) return enviar('barrado', { outcome: 'blocked', texto: BLOCKED_BR });
+  if (fora(pergunta)) return enviar('barrado', { outcome: 'out_of_scope', texto: OUT_OF_SCOPE_BR });
+
+  // 3. limites antes de gastar: sem chave, sem sal ou com config inválida não há como cobrar nem contar o visitante
+  if (!cfg.ok || !env.ANTHROPIC_API_KEY || !env.SAL_VISITANTE) return enviar('limite', { motivo: 'sem_chave' });
+  const d = dia();
+  const visitante = await hashVisitante(chaveVisitante(req.headers.get('CF-Connecting-IP')), d, env.SAL_VISITANTE);
+  const reservaUsd = RESERVA_MAX;
+  const reserva = await limites.reservar(d, visitante, cfg.teto, cfg.maxVis, reservaUsd);
+  if (!reserva.ok) return enviar('limite', { motivo: reserva.motivo });
+
+  // Daqui em diante a reserva existe: todo caminho passa pelo finally, que a troca pelo gasto (0 se o modelo não rodou).
+  const t0 = agora();
+  let usd = 0;
+  try {
+    // 4. a busca escolhida (Workers AI), só agora; trechos com os campos do contrato (pontos e metodo como ela devolveu)
+    const hits = (await busca.buscar(pergunta, 3, env)).map(({ id, nome, pontos, metodo }) => ({ id, nome, pontos, metodo }));
+    if (!hits.length) return enviar('barrado', { outcome: 'out_of_scope', texto: OUT_OF_SCOPE_BR });
+    enviar('trechos', { hits, porteiro: 'ok' });
+
+    // 5. o modelo, sem nova tentativa automática: uma pergunta = no máximo uma cobrança
+    const prompt = askPromptBr(pergunta, hits.map((h) => ({ id: h.id, text: textoDoTrecho(h.id) })));
+    const r = await perguntarAoModelo({ prompt, ids: hits.map((h) => h.id), env, criarCliente, enviar, reservaUsd });
+    usd = r.usd;
+    // `motivo` só em citation_failed (adendo do contrato): fora_da_busca | sem_citacao | longa_demais
+    return enviar('final', { outcome: r.fim.outcome, resposta: r.fim.resposta, citacoes: r.fim.citacoes, conferido: r.fim.conferido, ms: agora() - t0, usd: +usd.toFixed(4), modelo: r.fim.modelo, versao: VERSAO,
+      ...(r.fim.outcome === 'citation_failed' ? { motivo: r.fim.motivo } : {}) });
   } finally {
     await limites.registrar(d, usd, reservaUsd);
   }
-  // `motivo` só em citation_failed (adendo do contrato): fora_da_busca | sem_citacao | longa_demais
-  await enviar('final', { outcome: fim.outcome, resposta: fim.resposta, citacoes: fim.citacoes, conferido: fim.conferido, ms: agora() - t0, usd: +usd.toFixed(4), modelo: fim.modelo, versao: VERSAO,
-    ...(fim.outcome === 'citation_failed' ? { motivo: fim.motivo } : {}) });
 }
 
 // busca: o objeto de busca.js ({metodo, provedor, buscar}); trocar a busca é trocar esse objeto, nada aqui muda.
@@ -142,18 +223,22 @@ export function criarApp({ criarCliente, busca = BUSCA, fora = foraDoAssunto, ag
       if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: c.headers });
 
       const limites = env.LIMITES.get(env.LIMITES.idFromName('global'));
-      const teto = Number(env.TETO_USD_DIA || 1);
-      const maxVis = Number(env.MAX_POR_VISITANTE || 20);
+      const cfg = lerConfig(env);
 
       if (url.pathname === '/v2/saude' && req.method === 'GET') {
         const { gasto } = await limites.estado(dia());
-        return json({ ok: true, versao: VERSAO, modelo: MODEL, chave: Boolean(env.ANTHROPIC_API_KEY), sal: Boolean(env.SAL_VISITANTE), teto_usd_dia: teto, disponivel_hoje: gasto + 0.12 <= teto, busca: { metodo: busca.metodo, provedor: busca.provedor } }, 200, c.headers);
+        const { corpus, vetores } = await impressoes();
+        return json({ ok: true, versao: VERSAO, modelo: MODEL, chave: Boolean(env.ANTHROPIC_API_KEY), sal: Boolean(env.SAL_VISITANTE),
+          config_ok: cfg.ok, teto_usd_dia: cfg.teto, disponivel_hoje: cfg.ok && gasto + RESERVA_MAX <= cfg.teto,
+          busca: { metodo: busca.metodo, provedor: busca.provedor }, corpus, vetores }, 200, c.headers);
       }
       if (url.pathname !== '/v2/perguntar' || req.method !== 'POST') return json({ erro: 'não encontrado' }, 404, c.headers);
       if (!c.ok) return json({ erro: 'origem não permitida' }, 403, c.headers);
 
+      const corpo = await lerCorpo(req, MAX_CORPO);
+      if (corpo === null) return json({ erro: `corpo com mais de ${MAX_CORPO} bytes` }, 413, c.headers);
       let pergunta = '';
-      try { pergunta = String((await req.json()).pergunta || '').trim(); } catch { /* corpo inválido */ }
+      try { pergunta = String(JSON.parse(corpo).pergunta || '').trim(); } catch { /* corpo inválido */ }
       if (!pergunta || pergunta.length > MAX_PERGUNTA) return json({ erro: `pergunta vazia ou com mais de ${MAX_PERGUNTA} caracteres` }, 400, c.headers);
 
       // Daqui em diante tudo sai como SSE. O trabalho continua depois do return (ctx.waitUntil) e a reserva é acertada em qualquer caminho.
@@ -162,21 +247,20 @@ export function criarApp({ criarCliente, busca = BUSCA, fora = foraDoAssunto, ag
       const enc = new TextEncoder();
       let aberta = true;
       let encerrou = false;   // já saiu barrado, limite ou final
-      const enviar = async (evento, dados) => {
+      escritor.closed.catch(() => { aberta = false; });
+      // Não espera a página ler: um leitor parado (nem lê nem fecha) não pode segurar o modelo nem a reserva.
+      // O que não foi lido fica na fila do stream (no máximo ~1500 caracteres de resposta + o final).
+      const enviar = (evento, dados) => {
         if (['barrado', 'limite', 'final'].includes(evento)) encerrou = true;
         if (!aberta) return false;
-        try {
-          await escritor.write(enc.encode(`event: ${evento}\ndata: ${JSON.stringify(dados)}\n\n`));
-          return true;
-        } catch {
-          aberta = false;
-          return false;
-        }
+        escritor.write(enc.encode(`event: ${evento}\ndata: ${JSON.stringify(dados)}\n\n`)).catch(() => { aberta = false; });
+        return true;
       };
-      const trabalho = responder({ pergunta, req, env, limites, teto, maxVis, enviar, criarCliente, busca, fora, agora })
-        // falha fora do modelo (busca, contadores): a página ainda recebe um final. A reserva, quando existe, é acertada no finally do modelo.
-        .catch(() => { if (!encerrou) return enviar('final', { outcome: 'error', resposta: '', citacoes: [], conferido: false, ms: 0, usd: 0, modelo: MODEL, versao: VERSAO }); })
-        .finally(() => escritor.close().catch(() => {}));
+      const trabalho = responder({ pergunta, req, env, limites, cfg, enviar, criarCliente, busca, fora, agora })
+        // falha fora do modelo (busca, contadores): a página ainda recebe um final. A reserva, quando existe, é acertada no finally.
+        .catch(() => { if (!encerrou) enviar('final', { outcome: 'error', resposta: '', citacoes: [], conferido: false, ms: 0, usd: 0, modelo: MODEL, versao: VERSAO }); })
+        // fechar sem esperar: com o leitor parado, o close ficaria pendente e seguraria o waitUntil à toa
+        .finally(() => { escritor.close().catch(() => {}); });
       ctx?.waitUntil?.(trabalho);
       return new Response(readable, {
         status: 200,
