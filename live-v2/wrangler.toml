@@ -1,0 +1,23 @@
+name = "ai-handbook-live-v2"
+main = "src/index.js"
+# account_id: defina o da sua conta Cloudflare (o do deploy real fica fora do repositório)
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ORIGENS = "https://altairgarcia.github.io,http://localhost:8788"
+# Teto próprio da v2: somado aos US$ 2 da v1, o total fica em US$ 3 por dia.
+TETO_USD_DIA = "1.00"
+MAX_POR_VISITANTE = "20"
+
+# Durable Object próprio da v2: contadores separados dos da v1.
+[[durable_objects.bindings]]
+name = "LIMITES"
+class_name = "LimitesV2"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LimitesV2"]
+
+# A chave e o sal NÃO ficam aqui: `npx wrangler secret put ANTHROPIC_API_KEY` e `npx wrangler secret put SAL_VISITANTE`,
+# digitados pelo dono no Terminal dentro de live-v2/ (são segredos deste Worker, separados dos da v1).
