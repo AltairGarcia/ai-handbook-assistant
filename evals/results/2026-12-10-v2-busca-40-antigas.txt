@@ -1,0 +1,31 @@
+Busca da v2 ("Pergunte à lei"), medida nas 40 perguntas antigas (evals/br-cases.json: 30 com resposta + 10 sem). 2026-12-10.
+Ramo v2-busca, corpus corrigido de 133 trechos (versão 21f6c9a0ae9c). Nenhum modelo de linguagem é chamado.
+
+== REGRA DE ESCOLHA (escrita e commitada ANTES de gerar qualquer vetor e de rodar a medição; não muda depois) ==
+O que já se sabia ao escrever: no corpus ANTIGO (138 trechos) o bge-m3 via ollama deu 28/30 só por significado e 26/30 no
+híbrido RRF 1:1 (commit 648b3dd). As 40 perguntas são as mesmas daquela medição: não há conjunto separado para validar.
+
+Candidatas (embeddings bge-m3, sem prefixo de instrução; k = 3):
+  C1 palavra       BM25 atual (retrieveBr de br.js), sem provedor
+  C2 significado   cosseno entre o vetor da pergunta e o de cada trecho
+  C3 hibrido 1:1   RRF k=60 sobre as duas listas inteiras, peso BM25 1 : significado 1
+  C4 hibrido 1:2   RRF k=60, peso BM25 1 : significado 2
+  C5 rerank        top 10 do C3 -> @cf/baai/bge-reranker-base -> top 3 (da posição 11 em diante fica a ordem do C3).
+                   Só entra se houver rota Workers AI.
+
+1. Linha que decide: a medida com vetores do Workers AI (corpus E pergunta pelo mesmo provedor, @cf/baai/bge-m3), porque é o
+   que roda no Worker. As linhas ollama são referência. Se não houver rota Workers AI, decide a linha ollama e a escolha só vale
+   até o dono escolher o provedor.
+2. Métrica principal: quantas das 30 com resposta têm o artigo certo no top 3 (é o que o modelo recebe). Pergunta com mais de
+   um artigo aceito (B18, B22, B28) conta se qualquer um deles estiver no top 3, como em evals/br-eval.js.
+3. Margem: 1 pergunta em 30 é ruído. Elegíveis = candidatas com top 3 >= (melhor top 3 - 1).
+4. Entre as elegíveis ganha a mais simples, nesta ordem: C1 < C2 < C3 < C4 < C5 (primeiro menos idas à rede, depois menos
+   parâmetros escolhidos; 1:1 antes de 1:2 porque peso igual não é ajuste). hit@1 e MRR (cortado na posição 10, como em
+   br-eval.js) são reportados e não desempatam.
+5. As 10 sem resposta não entram na escolha. A recusa por código fica a regra que já existe (porteiro + nota BM25 do 1º lugar
+   < 2,0), igual para todos os métodos: cosseno, RRF e reranker estão em outra escala e nenhum limiar novo é criado aqui. Os
+   pontos do 1º lugar das 10 contra a faixa das 30 são reportados, por método, para o dono ver se um limiar novo é viável.
+6. Posição de B16 e B19 (lista inteira) e latência são reportadas e não decidem. A latência daqui passa pelo `wrangler dev`
+   desta máquina e não representa o Worker em produção.
+7. Âncora do harness: C1 tem de reproduzir 22/30 no top 3, hit@1 15/30, MRR 0,641 e B16 na posição 4. Se não reproduzir,
+   a medição está errada e nada é escolhido.
