@@ -263,7 +263,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
           <input id="q" type="text" placeholder="Ex.: quanto tempo de descanso entre duas jornadas?" maxlength="200">
           <button class="enviar" type="submit">Perguntar</button>
         </form>
-        <p class="privacidade"><span class="so-vivo">Pergunta nova vai ao servidor do portfólio (Cloudflare) e à IA (Anthropic); o código do servidor não grava o texto da pergunta, só um contador por dia.</span><span class="so-desligada">Nesta prévia a IA ao vivo ainda não está ligada: a pergunta não sai do seu navegador.</span><span class="so-sim">Simulação local: a pergunta não sai do seu navegador.</span></p>
+        <p class="privacidade"><span class="so-vivo">Pergunta nova vai ao servidor do portfólio (Cloudflare) e à IA (Anthropic); o código do servidor não grava o texto da pergunta, só quantas perguntas cada visitante fez no dia, ligadas a um código derivado do IP (HMAC com segredo) e apagadas na primeira pergunta de um novo dia.</span><span class="so-desligada">Nesta prévia a IA ao vivo ainda não está ligada: a pergunta não sai do seu navegador.</span><span class="so-sim">Simulação local: a pergunta não sai do seu navegador.</span></p>
       </div>
       <div class="corpo">
         <div class="lado">
@@ -673,7 +673,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
           txt.innerHTML = t.html + (resto.length ? '<span class="citadas"><br>Cita:' + resto.map((x) => botaoCita(x.id, t.vistos)).join('') + '</span>' : '');
           txt.classList.remove('lapis');
           const rot = $('v-rot'); if (rot) rot.remove();
-          $('v-selo').innerHTML = '<p class="selo-linha"><span class="selo">Citação conferida</span><span>toda citação está entre os trechos que a busca trouxe</span></p>';
+          $('v-selo').innerHTML = '<p class="selo-linha"><span class="selo">Citação conferida</span><span>os artigos marcados na resposta estão entre os trechos que a busca trouxe; a frase em si não é conferida</span></p>';
           const meta = $('v-meta'); meta.hidden = false;
           meta.textContent = metaVivo(r) + ' · não conferida por pessoa: confira o artigo · toque num artigo para ler o texto da lei';
           marcar([['ok', 'passou pelo filtro'], ['ok', achou(st.hits.length)], ['ok', 'respondeu citando'], ['ok', 'citação conferida']], true);
