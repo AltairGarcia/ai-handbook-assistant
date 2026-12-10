@@ -1,0 +1,10 @@
+# Sonda LOCAL do Workers AI para medir a busca da v2 desta máquina. Nunca é publicada (sem deploy).
+# Usa o login que o wrangler já tem; a conta vem do ambiente, não do repositório:
+#   CLOUDFLARE_ACCOUNT_ID=<id da conta> npx wrangler@4.172.1 dev -c scripts/v2-sonda-workers-ai/wrangler.toml --port 8799
+# O binding [ai] acessa a Cloudflare mesmo em dev local (gasta neurônios da conta: centésimos por pergunta).
+name = "v2-busca-sonda"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[ai]
+binding = "AI"

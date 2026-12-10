@@ -29,3 +29,117 @@ Candidatas (embeddings bge-m3, sem prefixo de instrução; k = 3):
    desta máquina e não representa o Worker em produção.
 7. Âncora do harness: C1 tem de reproduzir 22/30 no top 3, hit@1 15/30, MRR 0,641 e B16 na posição 4. Se não reproduzir,
    a medição está errada e nada é escolhido.
+
+== RESULTADO (medido depois do commit da regra, 5864684) ==
+Rota Workers AI: `wrangler dev` LOCAL com binding [ai] (o binding é remoto) e o login OAuth que o wrangler já tinha (escopo ai write).
+Sem deploy, sem token novo. Sonda em scripts/v2-sonda-workers-ai (sem account_id no repositório).
+Comandos: node scripts/v2-vetores.js ollama ; node scripts/v2-vetores.js workers-ai ; node evals/v2-busca-eval.js --ao-vivo --posicoes
+Refazer sem rede (vetores e notas do reordenador salvos): node evals/v2-busca-eval.js --posicoes (mesmos números, conferido com diff).
+
+Corpus 133 trechos (versão 21f6c9a0ae9c); 30 com resposta + 10 sem; k=3; embeddings bge-m3; AO VIVO (latência medida)
+config                        provedor    top 3    hit@1  MRR    B16  B19  erros (posição)
+C1 palavra (BM25)             -           22/30    15     0.641  4    37   B03(-) B10(4) B13(7) B15(4) B16(4) B19(37) B20(4) B30(4)
+C2 significado                workers-ai  29/30    25     0.901  2    1    B03(5)
+C3 hibrido RRF 1:1            workers-ai  26/30    18     0.750  2    13   B03(17) B13(4) B19(13) B30(4)
+C4 hibrido RRF 1:2            workers-ai  28/30    22     0.833  2    6    B03(15) B19(6)
+C5 rerank (top 10 do C3)      workers-ai  23/30    20     0.754  1    13   B02(4) B03(17) B13(4) B17(4) B19(13) B26(5) B30(6)
+C2 significado                ollama      29/30    25     0.901  2    1    B03(5)
+C3 hibrido RRF 1:1            ollama      26/30    18     0.750  2    13   B03(17) B13(4) B19(13) B30(4)
+C4 hibrido RRF 1:2            ollama      28/30    22     0.833  2    6    B03(15) B19(6)
+C2 significado                MISTURA     29/30    25     0.901  2    1    B03(5)
+C3 hibrido RRF 1:1            MISTURA     26/30    18     0.750  2    13   B03(17) B13(4) B19(13) B30(4)
+MISTURA = corpus gerado pelo Ollama e pergunta pelo Workers AI (não é candidata; responde se dá para misturar).
+Âncora (C1 = 22/30, hit@1 15, MRR 0,641, B16 na 4ª): OK
+
+Latência de buscarV2 por pergunta, 40 perguntas, ms (p50 / p95). Desta máquina; Workers AI via `wrangler dev` local (ida e volta até a Cloudflare), NÃO é o Worker em produção. 1ª chamada fria descartada.
+config                        provedor    total           rede (provedor)   local
+C1 palavra (BM25)             -           0.2 / 0.3       0.0 / 0.0         0.2 / 0.3
+C2 significado                workers-ai  155.7 / 207.2   155.5 / 189.0     0.3 / 0.6
+C3 hibrido RRF 1:1            workers-ai  155.9 / 179.8   155.3 / 178.8     0.7 / 1.3
+C4 hibrido RRF 1:2            workers-ai  156.1 / 255.8   155.4 / 255.3     0.6 / 0.9
+C5 rerank (top 10 do C3)      workers-ai  506.2 / 1235.6  505.6 / 1234.8    0.7 / 1.1
+C2 significado                ollama      22.6 / 30.6     22.3 / 29.9       0.3 / 0.6
+C3 hibrido RRF 1:1            ollama      19.3 / 25.4     18.9 / 24.8       0.4 / 0.8
+C4 hibrido RRF 1:2            ollama      19.9 / 27.0     19.5 / 26.6       0.5 / 1.0
+
+Recusa por código, regra existente (porteiro + nota BM25 do 1º < 2,0), a mesma para todos os métodos: 1/10 das sem resposta (near_miss 0/7, off_topic 1/3: N10 out_of_scope); 0/30 das com resposta recusadas por engano.
+Pontos do 1º lugar (informativo, NÃO é limiar; um corte escolhido nestas 10 estaria ajustado ao teste):
+  C1 palavra (BM25)           -           30 com resposta 4.331..17.485   10 sem 0..11.457   sem resposta abaixo do menor das 30: 4/10
+  C2 significado              workers-ai  30 com resposta 0.4619..0.7462   10 sem 0.2841..0.5767   sem resposta abaixo do menor das 30: 2/10
+  C3 hibrido RRF 1:1          workers-ai  30 com resposta 0.03151..0.03279   10 sem 0.01639..0.03252   sem resposta abaixo do menor das 30: 1/10
+  C4 hibrido RRF 1:2          workers-ai  30 com resposta 0.04696..0.04918   10 sem 0.03279..0.04892   sem resposta abaixo do menor das 30: 1/10
+  C5 rerank (top 10 do C3)    workers-ai  30 com resposta 0.0234..0.9991   10 sem 0.0002..0.6728   sem resposta abaixo do menor das 30: 3/10
+  C2 significado              ollama      30 com resposta 0.4617..0.7463   10 sem 0.2837..0.5763   sem resposta abaixo do menor das 30: 2/10
+  C3 hibrido RRF 1:1          ollama      30 com resposta 0.03151..0.03279   10 sem 0.01639..0.03252   sem resposta abaixo do menor das 30: 2/10
+  C4 hibrido RRF 1:2          ollama      30 com resposta 0.04696..0.04918   10 sem 0.03279..0.04892   sem resposta abaixo do menor das 30: 1/10
+
+Cosseno Ollama x Workers AI, mesmo texto: 133 trechos média 0.99998, mínimo 0.99982 (piores: nr1-1.5.5.3 0.99982 (159 tokens), lgpd-art-41 0.99984 (226 tokens), clt-art-142 0.99986 (324 tokens)).
+  40 perguntas: média 0.99999, mínimo 0.99999.
+  Tokens por trecho: Ollama (prompt_eval_count) x Workers AI (input_tokens): 0 diferem; maior trecho 1017 / 1017 tokens (nada cortado: Ollama com num_ctx 8192 e truncate=false).
+  Reordenador bge-reranker-base: janela de 512 tokens (model card), não conferida no Workers AI; 7/133 trechos passam de 512 tokens (contagem bge-m3) e chegam cortados a ele.
+
+Regra: decide a linha workers-ai; melhor top 3 = 29/30; elegíveis (>= 28): C2, C4; a mais simples: C2 significado.
+
+Posição do artigo certo (lista inteira; - = não aparece):
+id   C1     C2w    C3w    C4w    C5w    C2o    C3o    C4o    C2mix  C3mix  
+B01  3      1      2      1      1      1      2      1      1      2      
+B02  1      1      1      1      4      1      1      1      1      1      
+B03  -      5      17     15     17     5      17     15     5      17     
+B04  1      1      1      1      2      1      1      1      1      1      
+B05  1      1      1      1      1      1      1      1      1      1      
+B06  1      1      1      1      1      1      1      1      1      1      
+B07  3      1      1      1      1      1      1      1      1      1      
+B08  1      1      1      1      1      1      1      1      1      1      
+B09  1      1      1      1      1      1      1      1      1      1      
+B10  4      1      2      2      2      1      2      2      1      2      
+B11  1      1      1      1      1      1      1      1      1      1      
+B12  1      1      1      1      1      1      1      1      1      1      
+B13  7      3      4      3      4      3      4      3      3      4      
+B14  1      1      1      1      1      1      1      1      1      1      
+B15  4      1      2      2      1      1      2      2      1      2      
+B16  4      2      2      2      1      2      2      2      2      2      
+B17  3      2      2      2      4      2      2      2      2      2      
+B18  1      1      1      1      1      1      1      1      1      1      
+B19  37     1      13     6      13     1      13     6      1      13     
+B20  4      1      2      1      1      1      2      1      1      2      
+B21  1      1      1      1      1      1      1      1      1      1      
+B22  1      1      1      1      1      1      1      1      1      1      
+B23  2      1      1      1      2      1      1      1      1      1      
+B24  2      1      1      1      1      1      1      1      1      1      
+B25  1      1      1      1      1      1      1      1      1      1      
+B26  2      1      2      1      5      1      2      1      1      2      
+B27  3      1      2      1      1      1      2      1      1      2      
+B28  1      1      1      1      1      1      1      1      1      1      
+B29  1      1      1      1      1      1      1      1      1      1      
+B30  4      2      4      2      6      2      4      2      2      4      
+(sufixo w = Workers AI, o = Ollama, mix = corpus Ollama + pergunta Workers AI)
+
+== ESCOLHA PELA REGRA ==
+C2 significado, bge-m3 do Workers AI, k=3:
+  buscarV2(pergunta, 3, { metodo: 'significado', vetorDaPergunta: adaptadorWorkersAI(env.AI) })  -> lê data/v2-vetores-workers-ai.json
+  29/30 com o artigo certo no top 3 (BM25 22/30), hit@1 25/30, MRR 0,901; B16 na 2ª posição, B19 na 1ª. Único erro: B03 (12x36, CLT art. 59-A) na 5ª.
+  C4 (híbrido 1:2, 28/30) ficou dentro da margem; a regra manda a mais simples, que é a C2.
+
+== LEITURA (fatos desta medição; não mudam a escolha) ==
+- Ollama e Workers AI dão a MESMA posição nas 30 perguntas e nas 3 configurações em que os dois existem (C2, C3, C4) (cosseno >= 0,9998, mesmos tokens).
+  A mistura (corpus Ollama + pergunta Workers AI) também não mudou nenhuma posição. O contrato continua pedindo o mesmo provedor, e
+  buscarV2 recusa a mistura quando os rótulos .provedor diferem.
+- O rerank piorou (23/30): perdeu B02, B17 e B26, que o C3 tinha no top 3. Hipótese não testada: o bge-reranker-base não foi feito para
+  português, e 7 dos 133 trechos passam da janela de 512 tokens dele.
+- O híbrido perde para o significado puro neste conjunto: o BM25 empurra B19 (vazamento, art. 48) para a 13ª (1:1) ou a 6ª (1:2).
+- Recusa por código: 1/10 em qualquer método (só N10), e 0/30 das com resposta recusadas por engano. A faixa de cosseno do 1º lugar se
+  sobrepõe (30 com resposta 0,4619..0,7462; 10 sem 0,2841..0,5767): um corte por cosseno sem recusar nenhuma das 30 pegaria no máximo
+  2/10, e ainda estaria ajustado a estas 10. Não foi criado.
+- Latência: o significado acrescenta uma ida ao Workers AI por pergunta (~156 ms p50 daqui, via wrangler dev, contra 0,2 ms do BM25).
+  O rerank faz duas idas (~506 ms p50, 1236 ms p95).
+- Limites: são 40 perguntas, já usadas na medição de 09/12, sem conjunto separado; 1 pergunta = ruído. O significado puro não tem a rede
+  do BM25 para termo exato (número de artigo, sigla), e estas 40 não testam isso: é um risco, não está medido.
+
+== PARA O DONO (não mexi) ==
+- evals/br-eval.js continua falhando no piso de 0,76 por desenho (commit 2e787d2).
+- README: a contagem de testes já estava velha (diz 76; antes desta mudança eram 78, agora são 89). Não editei.
+- Limiar de recusa por cosseno: não criado (ver faixas acima).
+- Se o provedor final for Azure OpenAI, estes números não valem (outro modelo): gerar data/v2-vetores-<provedor>.json com um adaptador
+  novo e medir de novo com evals/v2-busca-eval.js.
+- O Worker de produção ainda não importa busca-v2.js (que lê os arquivos com fs). Portar exige carregar o JSON de vetores (1,1 MB) no
+  bundle e passar o env.AI ao adaptador.
