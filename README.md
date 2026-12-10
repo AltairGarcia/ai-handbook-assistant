@@ -109,6 +109,8 @@ What this shows: keyword search breaks on vocabulary. "Vazamento" against "incid
 
 Run: `npm run eval:br` (retrieval and refusals by code, no model; in CI) · `node evals/br-eval.js --real` (one run through the model; results in `evals/results/2026-12-08-br-real-run.txt`).
 
+**Held-out set, pre-registered (Dec 9, 2026):** 50 new questions (39 with an answer, 11 without) written in everyday language by a session that had not seen any result, labelled by two independent sessions from the official text (identical labels in 48 of 50), with the rules fixed before labelling: `evals/heldout-2026-12-09/` and `evals/br-heldout-cases.json`. They share fewer words with the right article than the first set (median 0.20 vs 0.60, `node evals/br-overlap.js`), so keyword search will find them harder. Published here before any run of the system on them; each version runs on them once (`node evals/br-eval.js --real --cases evals/br-heldout-cases.json`), and the result file is committed on the day of the run, whatever the number.
+
 ### Live server (`live/`)
 
 New questions on the public page go to a small Cloudflare Worker: the guard in code, BM25 top 3, the same prompt and the same citation check as `br.js`. A test in `live/test/` (run by `npm test`, so in CI) checks that the Worker retrieves the same top 3 with the same scores and builds the same prompt as the repository for all 40 measured questions. The API key lives only in the Worker secret. A daily spend cap and a per-visitor daily limit are kept in a Durable Object; the visitor is an HMAC of the IP with a private secret, and older days are deleted. This folder is the deployed code without the `account_id`; `npx wrangler deploy` needs your own account and secrets.
