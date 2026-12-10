@@ -121,8 +121,9 @@ C2 significado, bge-m3 do Workers AI, k=3:
   C4 (híbrido 1:2, 28/30) ficou dentro da margem; a regra manda a mais simples, que é a C2.
 
 == LEITURA (fatos desta medição; não mudam a escolha) ==
-- Ollama e Workers AI dão a MESMA posição nas 30 perguntas e nas 3 configurações em que os dois existem (C2, C3, C4) (cosseno >= 0,9998, mesmos tokens).
-  A mistura (corpus Ollama + pergunta Workers AI) também não mudou nenhuma posição. O contrato continua pedindo o mesmo provedor, e
+- Ollama e Workers AI dão a MESMA posição do artigo certo nas 30 perguntas e nas 3 configurações em que os dois existem (C2, C3, C4)
+  (cosseno >= 0,9998, mesmos tokens). As listas inteiras não são idênticas: em C3, "pontos do 1º lugar" dá 1/10 no Workers AI e 2/10 no
+  Ollama. A mistura (corpus Ollama + pergunta Workers AI) também não mudou a posição do artigo certo. O contrato continua pedindo o mesmo provedor, e
   buscarV2 recusa a mistura quando os rótulos .provedor diferem.
 - O rerank piorou (23/30): perdeu B02, B17 e B26, que o C3 tinha no top 3. Hipótese não testada: o bge-reranker-base não foi feito para
   português, e 7 dos 133 trechos passam da janela de 512 tokens dele.
@@ -136,6 +137,9 @@ C2 significado, bge-m3 do Workers AI, k=3:
   do BM25 para termo exato (número de artigo, sigla), e estas 40 não testam isso: é um risco, não está medido.
 
 == PARA O DONO (não mexi) ==
+- ARMADILHA DE INTEGRAÇÃO: com `significado`, `pontos` é cosseno (máximo medido 0,7462). Se o servidor da v2 trocar o stub por buscarV2
+  e fizer o corte de recusa `pontos < 2,0` sobre esses hits, recusa as 30 com resposta. O "1/10 recusadas por código" acima só vale com
+  o porteiro calculando a nota BM25 à parte (retrieveBr), como em answerQuestionBr.
 - evals/br-eval.js continua falhando no piso de 0,76 por desenho (commit 2e787d2).
 - README: a contagem de testes já estava velha (diz 76; antes desta mudança eram 78, agora são 89). Não editei.
 - Limiar de recusa por cosseno: não criado (ver faixas acima).
@@ -143,3 +147,7 @@ C2 significado, bge-m3 do Workers AI, k=3:
   novo e medir de novo com evals/v2-busca-eval.js.
 - O Worker de produção ainda não importa busca-v2.js (que lê os arquivos com fs). Portar exige carregar o JSON de vetores (1,1 MB) no
   bundle e passar o env.AI ao adaptador.
+- A medição rodou a sonda a partir de uma cópia fora do repositório, com o account_id no wrangler.toml. O comando escrito em
+  scripts/v2-sonda-workers-ai/wrangler.toml (CLOUDFLARE_ACCOUNT_ID=... -c ...) não foi testado nessa forma. O binário do wrangler veio de
+  ~/dev/ai-handbook-live/node_modules (só foi executado; aquele worktree segue sem alteração), e as chamadas gastaram neurônios da conta
+  pessoal (centésimos por pergunta, segundo o meta das respostas).
