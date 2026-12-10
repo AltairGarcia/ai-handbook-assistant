@@ -112,7 +112,7 @@ test('pelo servidor: N10 sai barrado pelo BM25 sem busca; sem chave, as outras 3
 
   // sem chave: nada roda além do código (porteiro, corte BM25); nenhuma chamada ao Workers AI
   let ai = aiFalso();
-  let env = { AI: ai, ORIGENS: ORIGEM, TETO_USD_DIA: '1.00', MAX_POR_VISITANTE: '20', LIMITES: { idFromName: (n) => n, get: () => ({ estado: async () => ({ gasto: 0 }) }) } };
+  let env = { AI: ai, ORIGENS: ORIGEM, TETO_USD_DIA: '1.00', MAX_POR_VISITANTE: '15', LIMITES: { idFromName: (n) => n, get: () => ({ estado: async () => ({ gasto: 0 }) }) } };
   const semModelo = criarApp({ criarCliente: () => { throw new Error('o modelo não pode ser chamado'); } });
   const saude = await (await semModelo.fetch(new Request('https://v2.exemplo/v2/saude'), env, {})).json();
   assert.deepEqual(saude.busca, { metodo: 'significado', provedor: 'workers-ai' });
@@ -131,7 +131,7 @@ test('pelo servidor: N10 sai barrado pelo BM25 sem busca; sem chave, as outras 3
   const m = new Map();
   const regras = new RegrasLimites({ get: async (k) => m.get(k), put: async (o) => { for (const [k, v] of Object.entries(o)) m.set(k, v); }, list: async () => new Map(), delete: async () => {} });
   ai = aiFalso();
-  env = { ...env, AI: ai, MAX_POR_VISITANTE: '100', ANTHROPIC_API_KEY: 'chave-falsa', SAL_VISITANTE: 'sal-falso', LIMITES: { idFromName: (n) => n, get: () => regras } };
+  env = { ...env, AI: ai, TETO_USD_DIA: '10.00', MAX_POR_VISITANTE: '100', ANTHROPIC_API_KEY: 'chave-falsa', SAL_VISITANTE: 'sal-falso', LIMITES: { idFromName: (n) => n, get: () => regras } };
   const recusa = { type: 'message_delta', delta: { stop_reason: 'refusal' }, usage: { input_tokens: 900, output_tokens: 0 } };
   const comModelo = criarApp({ criarCliente: () => ({ beta: { messages: { stream: () => ({
     async *[Symbol.asyncIterator]() { yield { type: 'message_start', message: { model: 'claude-opus-5-5', usage: { input_tokens: 900, output_tokens: 1 } } }; yield recusa; },

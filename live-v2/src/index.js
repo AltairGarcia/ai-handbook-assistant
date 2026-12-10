@@ -17,7 +17,9 @@ export class LimitesV2 extends DurableObject {
   estado(d) { return this.regras.estado(d); }
 }
 
-// sem nova tentativa automática (maxRetries 0): uma pergunta = no máximo uma cobrança
+// sem nova tentativa automática (maxRetries 0): uma pergunta = no máximo uma cobrança.
+// timeout 25 s: no SDK ele vale até chegarem os cabeçalhos da resposta; o stream inteiro tem o próprio prazo em app.js
+// (PRAZO_MODELO_MS, 25 s, e 22 s depois que o visitante sai, dentro dos 30 s que o waitUntil dá).
 export default criarApp({
-  criarCliente: (env) => new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: 45_000, maxRetries: 0 }),
+  criarCliente: (env) => new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: 25_000, maxRetries: 0 }),
 });

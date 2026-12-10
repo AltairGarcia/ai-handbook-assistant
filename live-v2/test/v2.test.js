@@ -28,7 +28,7 @@ function ambiente(extra = {}) {
   const storage = armazenamentoFalso();
   const regras = new RegrasLimites(storage);
   const env = {
-    ORIGENS: 'https://altairgarcia.github.io', TETO_USD_DIA: '1.00', MAX_POR_VISITANTE: '20',
+    ORIGENS: 'https://altairgarcia.github.io', TETO_USD_DIA: '1.00', MAX_POR_VISITANTE: '15',
     ANTHROPIC_API_KEY: 'chave-falsa', SAL_VISITANTE: 'sal-falso',
     LIMITES: { idFromName: (n) => n, get: () => regras },
     ...extra,
@@ -223,10 +223,12 @@ test('limite: visitante, teto e sem chave saem só `limite` (antes da busca) sem
   assert.equal((await perguntar(app, env, Q, { ip: '198.51.100.9' })).eventos.at(-1).ev, 'final', 'outro visitante segue');
   assert.equal(cli.chamadas.length, 2);
 
-  // teto: a reserva do pior caso (US$ 0,0503) não cabe em US$ 0,02
-  assert.ok(RESERVA_MAX > 0.02);
+  // teto: com US$ 0,98 já gastos, a reserva do pior caso (US$ 0,0503) não cabe em US$ 1,00
+  assert.ok(0.98 + RESERVA_MAX > 1);
   cli = clienteFalso(ok);
-  ({ env } = ambiente({ TETO_USD_DIA: '0.02' }));
+  let storage;
+  ({ env, storage } = ambiente());
+  storage.m.set(`gasto:${hoje()}`, 0.98);
   const t = await perguntar(criarApp({ criarCliente: cli.criarCliente }), env, Q);
   assert.deepEqual(t.eventos, [{ ev: 'limite', data: { motivo: 'teto' } }]);
 

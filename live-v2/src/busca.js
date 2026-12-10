@@ -18,11 +18,26 @@ conferirVetores(VETORES);
 const SOBRANDO = Object.keys(VETORES.trechos).filter((id) => !SECS.some((s) => s.id === id));
 if (SOBRANDO.length) throw new Error(`vetores de trechos fora do corpus ${VERSAO_CORPUS}: ${SOBRANDO.join(', ')}`);
 
-export const BUSCA = {
-  metodo: 'significado',
-  provedor: 'workers-ai',
-  buscar: async (pergunta, k = 3, env) => buscarNoCorpus(pergunta, k, { metodo: 'significado', vetorDaPergunta: adaptadorWorkersAI(env?.AI), vetores: VETORES }),
-};
+// Prazo do Workers AI: se o vetor da pergunta não chega em 5 s, a busca desiste e cai para o BM25 (metodo 'palavra'),
+// para a pergunta não ficar parada atrás dele (o env.AI.run não tem como ser cancelado: a chamada fica sem ninguém esperando).
+export const PRAZO_AI_MS = 5000;
+const comPrazo = (vetorDaPergunta, ms) => Object.assign(async (texto) => {
+  let relogio;
+  try {
+    return await Promise.race([vetorDaPergunta(texto), new Promise((_, falhar) => { relogio = setTimeout(() => falhar(new Error(`Workers AI sem resposta em ${ms} ms`)), ms); })]);
+  } finally {
+    clearTimeout(relogio);
+  }
+}, { provedor: vetorDaPergunta.provedor, modelo: vetorDaPergunta.modelo });
+
+export function criarBusca({ prazoAiMs = PRAZO_AI_MS } = {}) {
+  return {
+    metodo: 'significado',
+    provedor: 'workers-ai',
+    buscar: async (pergunta, k = 3, env) => buscarNoCorpus(pergunta, k, { metodo: 'significado', vetorDaPergunta: comPrazo(adaptadorWorkersAI(env?.AI), prazoAiMs), vetores: VETORES }),
+  };
+}
+export const BUSCA = criarBusca();
 
 // Nome do contrato, com a busca em uso.
 export const buscarV2 = (pergunta, k = 3, env) => BUSCA.buscar(pergunta, k, env);
