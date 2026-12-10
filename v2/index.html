@@ -421,6 +421,8 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     sem_citacao: 'A resposta veio sem citar a lei; por isso não é mostrada.',
     longa_demais: 'A resposta passou do tamanho permitido; por isso não é mostrada.',
   };
+  // motivo ausente ou desconhecido: frase neutra, para não afirmar um motivo que o servidor não disse
+  const REPROVADA_SEM_MOTIVO = 'A resposta não passou na conferência das citações; por isso não é mostrada.';
 
   // Servidor da v2 (contrato 10/12/2026: SSE em POST /v2/perguntar). Vazio = sem servidor: a página usa a simulação local.
   const AO_VIVO_V2 = '';
@@ -662,7 +664,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
         }
         if (r.outcome === 'citation_failed') {
           marcar([['ok', 'passou pelo filtro'], ['ok', achou(st.hits.length)], ['aviso', 'respondeu'], ['bloq', 'citação reprovada']], true);
-          saida.innerHTML = '<p class="aviso-erro so">' + esc(REPROVADA[r.motivo] || REPROVADA.fora_da_busca) + '</p><p class="meta">' + esc(metaVivo(r)) + '</p>' + trechosHTML(st.hits, { aberto: true });
+          saida.innerHTML = '<p class="aviso-erro so">' + esc(REPROVADA[r.motivo] || REPROVADA_SEM_MOTIVO) + '</p><p class="meta">' + esc(metaVivo(r)) + '</p>' + trechosHTML(st.hits, { aberto: true });
           if (st.hits.length) folha(st.hits[0].id, qTokens, { rotulo: '1º trecho da busca' }); else folha(null, qTokens);
           return;
         }
@@ -726,6 +728,10 @@ footer .assina { font-size: 15px; color: var(--tinta); }
         falar(t); final('citation_failed', t, [{ id: h1.id, nome: h1.nome }], false, 'longa_demais');
       } else if (k === 'error') { falar('Simulação local, sem IA: a IA vai falhar no meio desta'); final('error', '', [], false); }
       else if (k === 'corte') falar('Simulação local, sem IA: a conexão vai cair no meio desta');
+      else if (k === 'lista') { // só por URL: a resposta não traz [id] no texto; a citação vem só em final.citacoes
+        const t = 'Simulação local, sem IA: este texto não marca a citação no meio da frase; ela vem só na lista do final.';
+        falar(t); final('grounded', t, [{ id: h1.id, nome: h1.nome }], true);
+      }
       else if (k === 'troca') { // só por URL: o final traz um texto diferente do rascunho, e é ele que fica
         falar('Simulação local, sem IA: rascunho que o final vai trocar.');
         final('grounded', 'Simulação local, sem IA: este é o texto do final, que substitui o rascunho [' + h1.id + '].', [{ id: h1.id, nome: h1.nome }], true);
