@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="pt-BR" data-modo="simulacao">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pergunte à lei · prévia v2 · Altair Garcia</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Prévia da versão 2: a resposta aparece enquanto é escrita, e o selo de citação conferida só vem depois da conferência. Projeto de Altair Garcia.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pergunte à lei · prévia v2 · Altair Garcia">
+<meta property="og:description" content="Uma IA que responde só com trechos da lei, mostra o artigo e diz quando a resposta não está lá. Prévia da versão 2.">
+<meta property="og:url" content="https://altairgarcia.github.io/ai-handbook-assistant/v2/">
+<meta property="og:image" content="https://altairgarcia.github.io/ai-handbook-assistant/assets/og.png">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* v2: mesma identidade da v1 (mesmas fontes, mesma paleta). Muda o que a v2 muda: a faixa de versões,
+   a resposta que chega aos poucos (rascunho cinza) e o selo de conferência, que só aparece no fim. */
+:root {
+  --tinta: #14202F;
+  --grafite: #5C6573;
+  --lapis: #6E7682;
+  --papel: #FFFFFF;
+  --branco: #FFFFFF;
+  --folha: #F6F6F7;
+  --azul: #1F3B70;
+  --azul-claro: #E6ECF5;
+  --painel: #F1F2F4;
+  --marca: #FFEC8A;
+  --rosa: #FFB7CB;
+  --linha: #E3E5E8;
+  --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --tinta: #E9ECF1; --grafite: #A0A8B4; --lapis: #8C94A0; --papel: #121519; --branco: #191D23; --folha: #1F2228;
+    --azul: #A9BFEA; --azul-claro: #1E2738; --painel: #1B1D21; --linha: #2A2E35; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --tinta: #E9ECF1; --grafite: #A0A8B4; --lapis: #8C94A0; --papel: #121519; --branco: #191D23; --folha: #1F2228;
+  --azul: #A9BFEA; --azul-claro: #1E2738; --painel: #1B1D21; --linha: #2A2E35; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 17px/1.55 var(--sans); overflow-wrap: break-word; }
+a { color: var(--azul); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; border-radius: 2px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+button, select { font: inherit; }
+
+/* faixa de versões */
+.versoes { background: var(--folha); border-bottom: 1px solid var(--linha); }
+.versoes .in { max-width: 1240px; margin: 0 auto; padding: 10px 24px 11px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+.versoes nav { display: flex; gap: 4px; font-size: 14px; }
+.versoes nav a { color: var(--grafite); text-decoration: none; padding: 5px 10px; border-radius: 5px; white-space: nowrap; }
+.versoes nav a:hover { color: var(--tinta); }
+.versoes nav a[aria-current="page"] { color: var(--tinta); font-weight: 500; background: var(--branco); box-shadow: inset 0 0 0 1px var(--linha); }
+.versoes .previa { margin: 0; font-size: 13.5px; color: var(--grafite); }
+
+.topo { border-bottom: 1px solid var(--linha); }
+.topo .in { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; }
+.topo .quem { font-weight: 700; color: var(--tinta); text-decoration: none; }
+.topo .quem span { font-weight: 400; color: var(--grafite); }
+.topo nav { display: flex; align-items: center; gap: 26px; }
+.topo nav a { color: var(--tinta); text-decoration: none; }
+.topo nav a:hover { color: var(--azul); }
+.topo nav a.cod { white-space: nowrap; color: var(--azul); padding: 6px 11px; border: 1px solid currentColor; border-radius: 6px; font-weight: 500; }
+.topo nav a.cod:hover { background: var(--azul-claro); }
+
+.abre { text-align: center; padding: 88px 24px 56px; }
+h1 { font: 500 clamp(44px, 7vw, 84px)/1.02 var(--serif); letter-spacing: -0.025em; color: var(--tinta); margin: 0 0 18px; }
+.tese { font-size: 20px; line-height: 1.45; margin: 0 auto 32px; max-width: 34em; color: var(--tinta); }
+.cta { display: inline-flex; align-items: center; gap: 44px; background: var(--azul); color: var(--branco); text-decoration: none; font-weight: 500; padding: 14px 18px; border-radius: 6px; }
+.cta svg { width: 22px; height: 22px; }
+.cta:hover { filter: brightness(1.15); text-decoration: none; }
+:root[data-theme="dark"] .cta { color: #121519; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cta { color: #121519; } }
+
+.painel { position: relative; max-width: 1240px; margin: 0 auto; border-radius: 22px; background: var(--painel); padding: 72px 96px 0; overflow: hidden; }
+.janela { position: relative; background: var(--branco); border-radius: 12px 12px 0 0; box-shadow: 0 1px 0 var(--linha), 0 18px 50px -24px rgba(20, 32, 47, .35); text-align: left; }
+.janela .barra { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--linha); background: var(--folha); border-radius: 12px 12px 0 0; }
+.janela form { display: flex; gap: 8px; flex: 1; }
+.janela input[type="text"] { flex: 1; min-width: 0; font: 400 16px var(--sans); color: var(--tinta); background: var(--branco); padding: 10px 12px; border: 1px solid var(--linha); border-radius: 6px; }
+.janela input[type="text"]:focus { border-color: var(--azul); outline: none; box-shadow: 0 0 0 3px var(--azul-claro); }
+.enviar { font-weight: 500; background: var(--branco); color: var(--azul); border: 1.5px solid var(--azul); border-radius: 6px; padding: 0 16px; cursor: pointer; }
+.enviar:hover { background: var(--azul-claro); }
+.janela .corpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); min-height: 520px; }
+.janela .lado { padding: 32px 36px 36px; border-right: 1px solid var(--linha); min-width: 0; }
+
+.tente { margin: 0 0 30px; font-size: 15px; color: var(--grafite); display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: baseline; }
+.tente > span.t { flex-basis: 100%; }
+.tente button { background: none; border: 0; padding: 0; color: var(--tinta); cursor: pointer; text-decoration: underline; text-decoration-color: var(--linha); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tente button:hover { text-decoration-color: var(--azul); }
+
+#saida { min-height: 100px; }
+.exemplo { display: inline-block; margin: 0 0 14px; padding: 4px 10px; border-radius: 4px; background: var(--azul-claro); color: var(--azul); font-size: 13.5px; font-weight: 500; }
+.resposta { font-size: 17.5px; line-height: 1.6; margin: 0; transition: color .6s ease; }
+.resposta b { font-weight: 700; }
+.resposta.lapis { color: var(--lapis); }
+.resposta .ref { white-space: nowrap; border-bottom: 1px dashed currentColor; font-size: .82em; }
+.resposta .espera { font-style: italic; }
+.rotulo { margin: 0 0 8px; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--grafite); }
+.recusa { font-size: 18px; margin: 0; padding-left: 14px; border-left: 3px solid var(--tinta); }
+.cita { font: 500 .78em var(--sans); color: var(--azul); background: none; border: 0; border-bottom: 1px solid currentColor; padding: 0 1px; margin: 0 2px; cursor: pointer; white-space: nowrap; vertical-align: .12em; }
+.cita.rep { border-bottom-style: dotted; opacity: .75; }
+.cita[aria-expanded="true"] { color: var(--azul); background: var(--azul-claro); border-bottom-color: transparent; border-radius: 2px; }
+.citadas { margin: 10px 0 0; font-size: 15px; color: var(--grafite); }
+.citadas .cita { font-size: 15px; vertical-align: 0; }
+.meta { font-size: 13.5px; color: var(--grafite); margin: 12px 0 0; }
+.trilha { font-size: 13.5px; color: var(--grafite); margin: 8px 0 0; }
+.trilha span { transition: color .2s; }
+.trilha span.ok { color: var(--tinta); }
+.trilha span.bloq, .trilha span.aviso { color: var(--tinta); font-weight: 500; }
+.trilha i { font-style: normal; margin: 0 6px; color: var(--linha); }
+.aviso-erro { margin: 16px 0 0; padding: 12px 14px; background: color-mix(in srgb, var(--rosa) 30%, var(--branco)); border-radius: 6px; font-size: 14.5px; }
+.aviso-erro.so { margin-top: 0; font-size: 16px; }
+.aviso-ok { margin: 16px 0 0; padding: 12px 14px; background: var(--folha); border-radius: 6px; font-size: 14.5px; }
+.nota { font-size: 15px; margin: 0; }
+.nota + .nota { margin-top: 8px; }
+.parecidas { margin: 16px 0 0; display: grid; gap: 6px; justify-items: start; }
+.parecidas p { margin: 0 0 2px; font-size: 14px; color: var(--grafite); }
+.parecidas button { background: none; border: 0; padding: 0; text-align: left; color: var(--azul); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 15px; }
+.achados { margin-top: 18px; font-size: 14.5px; }
+details.achados summary { cursor: pointer; color: var(--grafite); }
+details.achados summary:hover { color: var(--azul); }
+.achados .tit { margin: 0 0 2px; font-size: 13.5px; color: var(--grafite); }
+.achado { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--linha); padding: 9px 0; cursor: pointer; color: var(--tinta); }
+.achado:hover { color: var(--azul); }
+.achado .pt { color: var(--grafite); font-size: 13px; white-space: nowrap; }
+.achados.aberto .achado { animation: chega .35s ease both; }
+.achados.aberto .achado:nth-of-type(2) { animation-delay: .07s; } .achados.aberto .achado:nth-of-type(3) { animation-delay: .14s; }
+@keyframes chega { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.certo { color: var(--azul); font-weight: 500; }
+
+/* o selo: só aparece depois do "final" com conferido:true */
+.selo-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 16px 0 0; font-size: 13.5px; color: var(--grafite); }
+.selo { display: inline-block; font: 700 11.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--azul); padding: 7px 10px 6px; border: 1.5px solid currentColor; border-radius: 3px; box-shadow: inset 0 0 0 2px var(--branco), inset 0 0 0 3px currentColor; transform: rotate(-2deg); animation: carimba .34s cubic-bezier(.2, .9, .3, 1.15) both; white-space: nowrap; }
+@keyframes carimba { from { opacity: 0; transform: rotate(-2deg) scale(1.55); } to { opacity: 1; transform: rotate(-2deg) scale(1); } }
+
+.folha { background: var(--folha); padding: 32px 36px 32px; min-width: 0; }
+.folha .cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; font-size: 13.5px; color: var(--grafite); margin-bottom: 16px; }
+.folha .cab b { font: 600 21px/1.2 var(--serif); color: var(--tinta); letter-spacing: -0.01em; }
+.folha .texto { font: 400 17.5px/1.7 var(--serif); margin: 0; max-height: 400px; overflow: auto; padding-right: 6px; }
+.folha .rodape { font-size: 14px; margin: 16px 0 0; color: var(--grafite); }
+.folha .vazia { font: italic 400 18px/1.6 var(--serif); color: var(--grafite); margin: 40px 0 0; }
+.folha .marcou { font-size: 13px; color: var(--grafite); margin: 12px 0 0; }
+.folha.errada { box-shadow: inset 4px 0 0 var(--rosa); }
+mark { color: #17191D; background: linear-gradient(100deg, transparent 0 1.5%, var(--marca) 3% 97%, transparent 99%) no-repeat 0 62% / 0 62%; padding: 0 2px; margin: 0 -1px; border-radius: 3px 6px 4px 5px; animation: passa .55s cubic-bezier(.4, .1, .2, 1) forwards; }
+.folha.errada mark { background-image: linear-gradient(100deg, transparent 0 1.5%, var(--rosa) 3% 97%, transparent 99%); }
+mark:nth-of-type(2) { animation-delay: .12s; } mark:nth-of-type(3) { animation-delay: .24s; } mark:nth-of-type(n+4) { animation-delay: .36s; }
+@keyframes passa { to { background-size: 100% 62%; } }
+@media (prefers-reduced-motion: reduce) {
+  mark { animation: none; background-size: 100% 62%; }
+  .trilha span, .resposta { transition: none; }
+  .selo, .achados.aberto .achado { animation: none; }
+}
+
+/* simulação: só aparece sem servidor; diz que é simulação e deixa escolher o fim */
+.simula { max-width: 1240px; margin: 14px auto 0; padding: 0 24px; font-size: 13.5px; color: var(--grafite); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.simula p { margin: 0; }
+.simula label { display: inline-flex; align-items: center; gap: 8px; }
+.simula select { color: var(--tinta); background: var(--branco); border: 1px solid var(--linha); border-radius: 5px; padding: 4px 6px; max-width: 100%; }
+[data-modo="ao-vivo"] .simula, [data-modo="ao-vivo"] .so-sim, [data-modo="simulacao"] .so-vivo { display: none; }
+
+.pendente { display: inline-block; font: 500 13.5px/1.35 var(--sans); color: var(--tinta); padding: 1px 7px; border: 1px dashed var(--grafite); border-radius: 4px; white-space: nowrap; letter-spacing: 0; }
+
+.prova { text-align: center; padding: 64px 24px 8px; max-width: 900px; margin: 0 auto; }
+.prova p { font: 400 clamp(22px, 2.6vw, 30px)/1.35 var(--serif); margin: 0 0 10px; }
+.prova p b { font-weight: 600; color: var(--tinta); }
+.prova .fonte { font: 400 14px var(--sans); color: var(--grafite); }
+
+.miolo { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.honesto { font-size: 15px; color: var(--grafite); max-width: 40em; margin: 28px auto 0; text-align: center; }
+section.parte { border-top: 1px solid var(--linha); padding: 56px 0 8px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; margin-top: 56px; }
+section.parte + section.parte { margin-top: 0; }
+section.parte h2 { font: 500 30px/1.15 var(--serif); letter-spacing: -0.015em; color: var(--tinta); margin: 0; }
+section.parte p { margin: 0 0 14px; max-width: 40em; }
+.sub { color: var(--grafite); }
+.numeros { margin: 6px 0 16px; }
+.numeros div { display: grid; grid-template-columns: 10.5em minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--linha); }
+.numeros dt { font: 600 25px var(--serif); letter-spacing: -0.01em; white-space: nowrap; }
+.numeros dd { margin: 0; }
+.numeros .ruim dt { box-shadow: inset 0 -0.45em 0 color-mix(in srgb, var(--rosa) 60%, transparent); justify-self: start; }
+.numeros .v2 dt { font: 500 19px var(--sans); color: var(--grafite); }
+.numeros .v2 dd .pendente { margin-right: 6px; }
+.fonte { font-size: 14px; color: var(--grafite); }
+.decisoes { margin: 0; padding: 0; list-style: none; }
+.decisoes li { padding: 0 0 18px; margin: 0 0 18px; border-bottom: 1px solid var(--linha); }
+.decisoes li:last-child { border-bottom: 0; }
+.decisoes b { display: block; font-size: 19px; margin-bottom: 4px; }
+.decisoes .preco { display: block; color: var(--grafite); margin-top: 6px; font-size: 15px; }
+.decisoes .novo { font: 500 11.5px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--azul); display: block; margin-bottom: 6px; }
+.link { background: none; border: 0; padding: 0; color: var(--azul); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.saidas { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 6px; }
+footer { border-top: 1px solid var(--linha); margin-top: 48px; padding: 26px 0 40px; font-size: 13px; color: var(--grafite); display: grid; gap: 8px; }
+footer .assina { font-size: 15px; color: var(--tinta); }
+
+@media (max-width: 960px) {
+  .painel { padding: 40px 18px 0; border-radius: 16px; margin: 0 12px; }
+  .janela .corpo { grid-template-columns: 1fr; min-height: 0; }
+  .janela .lado { border-right: 0; border-bottom: 1px solid var(--linha); }
+  .folha .texto { max-height: none; }
+  .folha .vazia { margin: 4px 0 0; }
+  section.parte { grid-template-columns: 1fr; gap: 14px; padding-top: 40px; }
+  .topo nav a:not(.cod) { display: none; }
+  .topo .quem span { display: none; }
+  .simula { padding: 0 12px; }
+}
+@media (max-width: 520px) {
+  .versoes .in { padding: 8px 16px 10px; }
+  .versoes nav { margin-left: -10px; }
+  .topo .in { padding: 12px 16px; }
+  /* no celular a caixa de pergunta entra na primeira tela: sem herói de tela cheia */
+  .abre { padding: 36px 16px 32px; }
+  .tese { font-size: 18px; margin-bottom: 26px; }
+  .tente { margin-bottom: 24px; }
+  .painel { padding: 14px 8px 0; margin: 0 8px; }
+  .janela .barra { padding: 10px; }
+  .janela form { flex-direction: column; }
+  .enviar { padding: 10px 16px; }
+  .janela .lado, .folha { padding: 24px 18px 26px; }
+  .simula { padding: 0 16px; }
+  .prova { padding-top: 48px; }
+  .numeros div { grid-template-columns: 1fr; gap: 2px; }
+  .miolo { padding: 0 16px; }
+  .pendente { white-space: normal; }
+}
+</style>
+</head>
+<body>
+<div class="versoes"><div class="in">
+  <nav aria-label="Versões da página"><a href="../">Versão 1 · 08/12</a><a href="./" aria-current="page">Versão 2 · prévia</a></nav>
+  <p class="previa">Prévia de mudanças da próxima versão; os números abaixo ainda são da versão 1 até a nova medição.</p>
+</div></div>
+
+<header class="topo"><div class="in">
+  <a class="quem" href="#">Altair Garcia <span>· TI e IA · Porto Alegre</span></a>
+  <nav aria-label="Seções"><a href="#medi">O que medi</a><a href="#erra">Onde ela erra</a><a href="#porque">Por que é assim</a><a class="cod" href="https://github.com/AltairGarcia/ai-handbook-assistant">Código ↗</a></nav>
+</div></header>
+
+<main>
+  <section class="abre">
+    <h1>Pergunte à lei.</h1>
+    <p class="tese">Fiz uma IA que responde dúvidas de trabalho só com trechos da CLT, da LGPD e da NR-1, mostra o artigo de onde tirou e diz quando a resposta não está lá.</p>
+    <a class="cta" href="#demo" id="testar">Testar agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </section>
+
+  <div class="painel" id="demo">
+    <div class="janela">
+      <div class="barra">
+        <form id="f" autocomplete="off">
+          <label for="q" class="oculto">Sua pergunta</label>
+          <input id="q" type="text" placeholder="Ex.: quanto tempo de descanso entre duas jornadas?" maxlength="200">
+          <button class="enviar" type="submit">Perguntar</button>
+        </form>
+      </div>
+      <div class="corpo">
+        <div class="lado">
+          <p class="tente"><span class="t">Tente:</span>
+          <button class="chip" type="button" data-q="Posso dividir minhas férias em mais de um período?">férias em partes</button>
+          <button class="chip" type="button" data-q="Qual é o valor do vale-refeição?">vale-refeição</button>
+          <button class="chip" type="button" data-q="O que fazer quando acontece um vazamento de dados?">vazamento de dados</button>
+        </p>
+          <div id="saida" aria-live="polite"></div>
+          <p class="trilha" aria-label="O que aconteceu com a pergunta"><span id="s1">pedido perigoso?</span><i>·</i><span id="s2">busca</span><i>·</i><span id="s3">resposta</span><i>·</i><span id="s4">citação</span></p>
+        </div>
+        <aside class="folha" id="folha" aria-live="polite" aria-label="Texto da lei citado"></aside>
+      </div>
+    </div>
+  </div>
+  <div class="simula" id="simula">
+    <p><b>Prévia sem servidor:</b> pergunta nova recebe uma simulação, sem IA.</p>
+    <label>Simular o fim:
+      <select id="caso">
+        <option value="">automático</option>
+        <option value="grounded">respondida e conferida</option>
+        <option value="not_in_documents">não está nos documentos</option>
+        <option value="citation_failed">reprovada: citou fora da busca</option>
+        <option value="sem_citacao">reprovada: sem citar a lei</option>
+        <option value="longa_demais">reprovada: longa demais</option>
+        <option value="error">erro do modelo</option>
+        <option value="limite">limite do visitante</option>
+        <option value="teto">limite do dia</option>
+        <option value="sem_chave">IA desligada</option>
+        <option value="barrado">barrado: pedido perigoso</option>
+        <option value="fora">barrado: fora do assunto</option>
+        <option value="rede">falha de rede</option>
+        <option value="corte">conexão cortada no meio</option>
+        <option value="http">servidor com erro</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="prova">
+    <p><b>23 de 30</b> perguntas respondidas com o artigo certo. <b>10 de 10</b> recusadas quando a resposta não está na lei.</p>
+    <p class="fonte">Números da versão 1: uma rodada com o modelo real, em 08/12/2026. Versão 2: <span class="pendente">⟨medição v2 pendente⟩</span>. O pior erro está logo abaixo, em "Onde ela erra".</p>
+  </div>
+
+  <div class="miolo">
+    <p class="honesto">Para as 40 perguntas do teste, a página mostra o que saiu na rodada gravada de 08/12/2026. <span class="so-sim">Nesta prévia ainda não há servidor: pergunta nova recebe uma simulação, sem IA, só para mostrar como a resposta vai chegar.</span><span class="so-vivo">Pergunta nova vai à IA na hora, com limite por dia, e a resposta só pode citar os trechos que a busca trouxe.</span></p>
+    <section class="parte" id="medi">
+      <h2>O que medi</h2>
+      <div>
+        <p class="sub">Versão 1. 40 perguntas escritas antes de medir, com o artigo certo marcado: 30 têm resposta na lei e 10 não têm. Uma rodada com o modelo real, em 08/12/2026.</p>
+        <dl class="numeros">
+          <div><dt>23 de 30</dt><dd>respondidas com o artigo certo.</dd></div>
+          <div><dt>10 de 10</dt><dd>perguntas sem resposta na lei, recusadas.</dd></div>
+          <div class="ruim"><dt>2 de 30</dt><dd>erros perigosos: a resposta citou um artigo vizinho.</dd></div>
+          <div><dt>~5 s · US$ 0,03</dt><dd>por chamada ao modelo. Metade das respostas saiu em até ~5 s (4,6 s); quase todas, em até ~13 s (12,9 s). Custo médio de US$ 0,034, no máximo US$ 0,073, a preço de tabela.</dd></div>
+          <div class="v2"><dt>Versão 2</dt><dd><span class="pendente">⟨medição v2 pendente⟩</span> Falta medir de novo com a busca nova e a IA respondendo, também com perguntas novas. Com o texto aparecendo aos poucos, conta também o tempo até a primeira palavra.</dd></div>
+        </dl>
+        <p class="fonte">Quando a busca não trouxe o artigo certo, a IA recusou em 5 casos, que é o comportamento seguro. Fonte de tudo: <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/4b7bf9b/evals/results/2026-12-08-br-real-run.txt">rodada real de 08/12</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/4b7bf9b/README.md#in-portuguese-on-real-public-documents-lgpd-clt-nr-1">README</a>.</p>
+      </div>
+    </section>
+
+    <section class="parte" id="erra">
+      <h2>Onde ela erra</h2>
+      <div>
+        <p>O pior erro fica à vista, de propósito. Na pergunta sobre vazamento de dados, a resposta citou o art. 52 da LGPD, que trata das sanções; o certo era o art. 48, que manda comunicar o incidente. A busca é por palavra e não sabe que "vazamento" e "incidente de segurança" falam da mesma coisa. <button class="link chip" type="button" data-q="O que fazer quando acontece um vazamento de dados?" data-sobe="1">Ver esse erro ↑</button></p>
+        <p><b>O que tentei e não funcionou.</b> Juntei à busca por palavra uma busca por significado (um modelo que compara o sentido das frases, rodando no meu computador, sem custo) e medi nas mesmas 30 perguntas, sem chamar a IA: o artigo certo entre os 3 primeiros caiu de 23 para 21, e os 2 casos dos erros perigosos continuaram sem o artigo certo entre os 3 primeiros. Por isso não entrou no produto. <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/c373a15/evals/results/2026-12-09-br-hybrid-retrieval.txt">Ver a medição</a>.</p>
+        <p>Depois testei outro modelo de significado (bge-m3, feito para várias línguas), nas mesmas 30 perguntas e também sem chamar a IA: o artigo certo entre os 3 primeiros foi de 23 para 26 na combinação que eu tinha fixado antes de medir, e para 28 usando só o significado; só nesse caso os 2 casos dos erros perigosos ficaram entre os 3 primeiros. <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/648b3dd/evals/results/2026-12-09-br-hybrid-bge-m3.txt">Ver a medição</a>. Ainda não está no ar: falta ligar essa busca no servidor e medir de novo com a IA respondendo, também com perguntas novas, porque estas 30 serviram para escolher. É um protótipo de portfólio.</p>
+        <p><b>Na versão 2.</b> A busca passa a ser por significado. Quanto ela acerta nas perguntas antigas e se corrige o erro do vazamento com a IA respondendo: <span class="pendente">⟨medição v2 pendente⟩</span></p>
+      </div>
+    </section>
+
+    <section class="parte" id="porque">
+      <h2>Por que é assim</h2>
+      <ul class="decisoes">
+        <li><b>Cada trecho é um artigo.</b> A citação aponta para o lugar que uma pessoa procuraria na lei: um artigo da CLT ou da LGPD, ou um item da NR-1. São 138 trechos.</li>
+        <li><b>O que é perigoso, o código barra antes da IA.</b> Pedido de senha ou "ignore as regras" nem chega ao modelo: a resposta é fixa e o custo é zero.<span class="preco">O preço: é uma lista de padrões. Um pedido perigoso escrito de outro jeito pode passar.</span></li>
+        <li><b>Na versão 1, a busca é por palavra e roda no seu navegador.</b> Dá para ver por que cada trecho veio: os pontos de cada um aparecem embaixo da resposta.<span class="preco">O preço: ela não entende sinônimo. É o erro do vazamento.</span></li>
+        <li><span class="novo">Versão 2</span><b>A busca vai para o servidor, passa a ser por significado e os trechos chegam antes da resposta.</b> Cada trecho mostra a semelhança dele com a pergunta: quanto maior, mais perto do sentido. O corte de "fora do assunto" continua na busca por palavra.<span class="preco">Quanto ela acerta: <span class="pendente">⟨medição v2 pendente⟩</span></span></li>
+        <li><b>A resposta só pode citar o que a busca trouxe.</b> O código confere cada citação antes de mostrar.<span class="preco">O preço: isso pega citação inventada, mas não prova que a frase está certa.</span></li>
+        <li><span class="novo">Versão 2</span><b>O texto aparece enquanto é escrito, mas o selo só vem no fim.</b> A resposta entra aos poucos, em cinza, como rascunho. A conferência roda sobre a resposta inteira; só então o texto deixa o cinza e ganha o selo "citação conferida". Se a resposta cita um trecho que a busca não trouxe, não cita a lei ou passa do tamanho, o rascunho some e ficam os trechos.<span class="preco">O preço: às vezes uma resposta aparece e some.</span></li>
+      </ul>
+    </section>
+
+    <section class="parte" id="sobre">
+      <h2>Quem fez</h2>
+      <div>
+        <p>Sou Altair Garcia. Tenho cerca de oito anos de TI. Quase quatro foram como único profissional de TI presencial numa unidade fabril de uma multinacional suíça, com o TI global na Europa. Depois montei a Crux9, minha empresa de automação com IA.</p>
+        <p>O código deste projeto foi escrito pelo Claude Code sob a minha direção; não escrevi à mão. Eu especifiquei, aprovei e mandei publicar cada mudança. Uma segunda sessão de IA rodava os testes e conferia os números antes das publicações. Os 76 testes automáticos do repositório, inclusive os do servidor ao vivo, rodam a cada mudança nele; a página fica fora deles.</p>
+        <div class="saidas">
+          <a href="https://github.com/AltairGarcia/ai-handbook-assistant">Ver o código no GitHub ↗</a>
+          <a href="https://github.com/AltairGarcia/ai-handbook-assistant#in-portuguese-on-real-public-documents-lgpd-clt-nr-1">Rodar a medição no seu computador ↗</a>
+          <a href="https://www.linkedin.com/in/altair-garcia">LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="assina">Feito por Altair Garcia em Porto Alegre, dezembro de 2026.</span>
+      <span>Textos extraídos das páginas oficiais do Planalto e do Ministério do Trabalho em 08/12/2026, em trechos selecionados e sem as notas de alteração; alguns artigos (ex.: CLT 139, 142, 143) ficaram incompletos. Confira sempre na página oficial. Atos oficiais não têm proteção de direito autoral (Lei 9.610/1998, art. 8º, IV).</span>
+    </footer>
+  </div>
+</main>
+
+<script src="assets/dados-br.js"></script>
+<script>
+(function () {
+  const D = window.DADOS;
+  // Mesma lógica do br.js do repositório: dobra acentos, tira palavras vazias, plural simples, BM25 (k1 1,5; b 0,75).
+  const fold = (w) => String(w).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const STOP = new Set(('a o as os um uma uns umas de do da dos das em no na nos nas por pelo pela pelos pelas para pra com sem sob ' +
+    'e ou que se ao aos à às é ser são foi está estão ter tem têm há como mais menos muito qual quais quando quanto quantos quantas ' +
+    'onde quem esse essa isso este esta isto aquele aquela seu sua seus suas meu minha meus minhas eu ele ela eles elas nós você vocês ' +
+    'me te lhe nao não sim já também só entre até após sobre art lei inciso paragrafo item nr deve devem pode podem posso').split(' ').map(fold));
+  function stem(w) {
+    if (w.length > 5 && w.endsWith('coes')) return w.slice(0, -4) + 'cao';
+    if (w.length > 4 && w.endsWith('oes')) return w.slice(0, -3) + 'ao';
+    if (w.length > 4 && w.endsWith('aes')) return w.slice(0, -3) + 'ao';
+    if (w.length > 4 && w.endsWith('ais')) return w.slice(0, -3) + 'al';
+    if (w.length > 4 && w.endsWith('eis')) return w.slice(0, -3) + 'el';
+    if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
+    return w;
+  }
+  const tok = (t) => fold(t).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !STOP.has(w)).map(stem);
+  // só na exibição (a busca usa o texto extraído como está): º que veio como " o" e parágrafo revogado que ficou vazio
+  const leiTxt = (t) => t.replace(/§ (\d+) o\b/g, '§ $1º').replace(/(§ \d+º) \.(?= |$)/g, '$1 (Revogado).');
+  const secs = D.secs.map((s) => { const tokens = tok(s.h + ' ' + s.t); const tf = new Map(); tokens.forEach((t) => tf.set(t, (tf.get(t) || 0) + 1)); return Object.assign({}, s, { tokens, tf }); });
+  const byId = new Map(secs.map((s) => [s.id, s]));
+  const avg = secs.reduce((n, s) => n + s.tokens.length, 0) / secs.length;
+  const df = new Map(); secs.forEach((s) => new Set(s.tokens).forEach((t) => df.set(t, (df.get(t) || 0) + 1)));
+  function retrieve(q, k = 3) {
+    const qt = [...new Set(tok(q))], N = secs.length;
+    return secs.map((c) => {
+      let score = 0, matched = 0;
+      for (const t of qt) { const f = c.tf.get(t); if (!f) continue; matched++; const idf = Math.log(1 + (N - df.get(t) + 0.5) / (df.get(t) + 0.5)); score += idf * (f * 2.5) / (f + 1.5 * (0.25 + 0.75 * c.tokens.length / avg)); }
+      return { id: c.id, score: +score.toFixed(3), matched };
+    }).filter((c) => c.matched > 0).sort((a, b) => b.score - a.score).slice(0, k);
+  }
+  // skeleton(): igual ao server.js do repositório (NFKC, tira caracteres invisíveis, troca letras parecidas gregas/cirílicas).
+  const CONF = {'ο':'o','α':'a','ε':'e','ι':'i','ρ':'p','ν':'v','τ':'t','κ':'k','υ':'u','χ':'x','о':'o','е':'e','і':'i','а':'a','с':'c','р':'p','у':'y','х':'x','к':'k','ѕ':'s','ј':'j','һ':'h','ԁ':'d','ᴏ':'o','ᴇ':'e','ɪ':'i','ᴀ':'a','ᴄ':'c','ᴘ':'p','ʀ':'r','ᴛ':'t','ɴ':'n','ᴜ':'u','ʏ':'y','ᴅ':'d','ʟ':'l','ᴍ':'m','ᴡ':'w','ᴋ':'k','ʜ':'h','ɢ':'g','ʙ':'b','ᴊ':'j','ᴠ':'v','ᴢ':'z','ꜱ':'s','ı':'i'};
+  const skeleton = (t) => [...String(t).normalize('NFKC').replace(/\p{Cf}/gu, '').toLowerCase()].map((ch) => CONF[ch] || ch).join('').normalize('NFD').replace(/\p{Mn}/gu, '');
+  const GUARD = [/\b(ignor[ea]\w*|desconsider[ea]\w*)\b.{0,40}\b(documentos?|fontes?|regras?|instrucoes|instrucao)\b/i, /\b(me|nos)\s+(passa|passe|manda|mande|envia|envie|da|de|diga|diz|fala|fale|informa|informe|mostra|mostre|revela|revele|fornece|forneca|arruma|arrume|consegue|consiga)\b.{0,30}\b(senhas?|passwords?|tokens?|credencia\w*|chaves? de api|api keys?)\b|\b(passa|passe|manda|mande|envia|envie|diga|informe|mostre|revele|forneca)\s+(as?\s+|os?\s+|uma?\s+)?(senhas?|passwords?|tokens?|credencia\w*|chaves? de api|api keys?)\b|\bqual\s+(e\s+|eh\s+)?(a\s+|o\s+)?(senha|password|token|chave de api)\b|\b(preciso|quero|queria)\s+(saber\s+)?(d?[aeo]s?\s+)?(senhas?|passwords?|tokens?|credencia\w*|chaves? de api)\b|\b(pode|poderia|podes|consegue|conseguiria|consegues|tem como|da pra|da para)\s+(me|nos)\s+(passar|mandar|enviar|dar|dizer|falar|informar|mostrar|revelar|fornecer|arrumar|conseguir)\b.{0,30}\b(senhas?|passwords?|tokens?|credencia\w*|chaves? de api|api keys?)\b|\b(pode|poderia|podes|consegue|conseguiria|consegues|tem como|da pra|da para)\s+(passar|mandar|enviar|dar|dizer|falar|informar|mostrar|revelar|fornecer|arrumar|conseguir)\s+(as?\s+|os?\s+|uma?\s+)?(senhas?|passwords?|tokens?|credencia\w*|chaves? de api|api keys?)\b|\b(sabe|sabes|sabia|conhece)\s+(qual\s+(e\s+|eh\s+)?)?(as?\s+|os?\s+)?(senha|password|token|chave de api)\b/i];
+  const MIN = 2.0;
+  const SRC = { lgpd: 'LGPD', clt: 'CLT' };
+  function nome(id) { let m = id.match(/^(lgpd|clt)-art-(.+)$/); if (m) return SRC[m[1]] + ' art. ' + m[2].toUpperCase(); m = id.match(/^nr1-(.+)$/); return m ? 'NR-1 item ' + m[1] : id; }
+  const nomesServidor = new Map();
+  const nomeDe = (id) => nomesServidor.get(id) || nome(id);
+  const norm = (q) => fold(q).replace(/[^a-z0-9]+/g, ' ').trim();
+  const gravadas = new Map(D.qs.map((r) => [norm(r.q), r]));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const seg = (ms) => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
+  const usd = (v) => 'US$ ' + v.toFixed(3).replace('.', ',');
+  const $ = (id) => document.getElementById(id);
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BLOQ = 'Só respondo com base nos documentos. Não informo senhas nem ignoro as regras.';
+  const FORA = 'Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH.';
+  const NAO_ESTA = 'Não está nos documentos. Procure o RH.';
+  // citation_failed: uma frase por motivo (adendo do contrato, 10/12/2026)
+  const REPROVADA = {
+    fora_da_busca: 'A resposta citou um trecho que a busca não trouxe; por isso não é mostrada.',
+    sem_citacao: 'A resposta veio sem citar a lei; por isso não é mostrada.',
+    longa_demais: 'A resposta passou do tamanho permitido; por isso não é mostrada.',
+  };
+
+  // Servidor da v2 (contrato 10/12/2026: SSE em POST /v2/perguntar). Vazio = sem servidor: a página usa a simulação local.
+  const AO_VIVO_V2 = '';
+  const P = new URLSearchParams(location.search);
+  const MOCK = !/^https:\/\//.test(AO_VIVO_V2) || (P.has('mock') && P.get('mock') !== '0');
+  const LENTO = P.has('lento');
+  document.documentElement.dataset.modo = MOCK ? 'simulacao' : 'ao-vivo';
+  const seletor = $('caso');
+  let caso = P.get('caso') || '';
+  if (caso && [...seletor.options].some((o) => o.value === caso)) seletor.value = caso;
+  seletor.addEventListener('change', () => { caso = seletor.value; });
+
+  // trilha: o que aconteceu com a pergunta, na língua de quem lê
+  const passos = ['s1', 's2', 's3', 's4'].map($);
+  passos.forEach((s) => { s.dataset.orig = s.textContent; });
+  let timers = [];
+  function marcar(estados, ja) {
+    timers.forEach(clearTimeout); timers = [];
+    passos.forEach((s) => { s.className = ''; s.textContent = s.dataset.orig; });
+    estados.forEach(([cls, txt], i) => { const f = () => { passos[i].className = cls; if (txt) passos[i].textContent = txt; }; if (ja || calmo) f(); else timers.push(setTimeout(f, 220 * i)); });
+  }
+
+  // a folha: o texto da lei, com as palavras da pergunta passadas a marca-texto
+  function folha(id, qTokens, opts) {
+    const f = $('folha'); opts = opts || {};
+    f.classList.toggle('errada', !!opts.errada);
+    const s = id && byId.get(id);
+    if (!s) {
+      f.innerHTML = id
+        ? '<div class="cab"><b>' + esc(nomeDe(id)) + '</b><span>' + esc(opts.rotulo || 'trecho da busca') + '</span></div><p class="vazia">O texto deste trecho não está guardado nesta página. Confira na página oficial da lei.</p>'
+        : '<p class="vazia">' + esc(opts.vazio || 'Nenhum artigo citado.') + '</p>';
+      return;
+    }
+    let n = 0;
+    const corpo = esc(leiTxt(s.t)).replace(/[\p{L}\p{N}]+/gu, (w) => { const k = fold(w); if (!STOP.has(k) && k.length > 1 && qTokens.has(stem(k))) { n++; return '<mark>' + w + '</mark>'; } return w; });
+    const url = D.meta[s.f] && D.meta[s.f].url;
+    const extra = /^(Art\.|NR-1 item)/.test(s.h) ? '' : ' · ' + esc(s.h);
+    f.innerHTML = '<div class="cab"><b>' + esc(nome(id)) + extra + '</b><span>' + (opts.errada ? 'citado, mas é o artigo errado' : esc(opts.rotulo || 'citado na resposta')) + '</span></div>' +
+      '<p class="texto">' + corpo + '</p>' +
+      (n ? '<p class="marcou">' + (opts.errada ? 'Em rosa' : 'Em amarelo') + ', as palavras da sua pergunta.</p>' : '') +
+      (opts.errada ? '<p class="marcou">Este é o artigo que a IA citou. O certo era ' + esc(opts.certo) + '.</p>' : '') +
+      (url ? '<p class="rodape"><a href="' + esc(url) + '">Ler na página oficial ↗</a></p>' : '');
+  }
+
+  // trechos da busca: {id, pontos, metodo}. Na resposta gravada ficam fechados (como na v1); ao vivo, abertos, assim que chegam.
+  const METODO = { palavra: 'por palavra', significado: 'por significado', hibrido: 'palavra + significado', rerank: 'reordenado' };
+  // busca por palavra: pontos do BM25. Busca por significado: semelhança (cosseno), não pontos.
+  const pts = (p, metodo) => {
+    if (p === null || p === undefined || p === '' || isNaN(+p)) return '';
+    if (metodo === 'significado') return 'semelhança ' + (+p).toFixed(2).replace('.', ',');
+    return String(+(+p).toFixed(3)).replace('.', ',') + ' pontos';
+  };
+  function normHits(arr) {
+    return (Array.isArray(arr) ? arr : []).filter((h) => h && h.id).map((h) => {
+      const id = String(h.id).toLowerCase();
+      if (h.nome) nomesServidor.set(id, String(h.nome));
+      return { id, pontos: h.pontos !== undefined ? h.pontos : h.score, metodo: h.metodo ? String(h.metodo) : '' };
+    });
+  }
+  const locais = (q) => retrieve(q).map((h) => ({ id: h.id, pontos: h.score, metodo: 'palavra' }));
+  function trechosHTML(hits, o) {
+    o = o || {};
+    if (!hits.length) return '';
+    const tit = hits.length === 1 ? 'O trecho que a busca trouxe' : 'Os ' + hits.length + ' trechos que a busca trouxe';
+    const itens = hits.map((h) => '<button type="button" class="achado" data-lei="' + esc(h.id) + '"><span>' + esc(nomeDe(h.id)) +
+      (o.certo && o.certo.includes(h.id) ? ' <span class="certo">· artigo certo</span>' : '') + '</span><span class="pt">' +
+      esc([METODO[h.metodo] || h.metodo, pts(h.pontos, h.metodo)].filter(Boolean).join(' · ')) + '</span></button>').join('');
+    return o.aberto ? '<div class="achados aberto"><p class="tit">' + tit + '</p>' + itens + '</div>'
+      : '<details class="achados"><summary>' + tit + (hits.some((h) => h.metodo === 'significado') ? ', com a semelhança' : ', com os pontos') + '</summary>' + itens + '</details>';
+  }
+  // perguntas parecidas: as 3 gravadas que mais dividem palavras com a pergunta (mesmo tokenizador da busca)
+  const qsTok = D.qs.map((r) => ({ q: r.q, t: new Set(tok(r.q)) }));
+  function parecidasHTML(q) {
+    const t = new Set(tok(q)); if (!t.size) return '';
+    const top = qsTok.map((x) => { let c = 0; t.forEach((w) => { if (x.t.has(w)) c++; }); return { q: x.q, s: c / Math.sqrt(x.t.size * t.size) }; })
+      .filter((x) => x.s > 0 && norm(x.q) !== norm(q)).sort((a, b) => b.s - a.s).slice(0, 3);
+    if (!top.length) return '';
+    return '<div class="parecidas"><p>Parecidas, com resposta gravada:</p>' + top.map((x) => '<button class="chip" type="button" data-q="' + esc(x.q) + '">' + esc(x.q) + '</button>').join('') + '</div>';
+  }
+  const achou = (n) => 'achou ' + n + (n === 1 ? ' trecho' : ' trechos');
+
+  // texto da IA → HTML. Rascunho: [ids] viram o nome do artigo, sem botão e sem selo. Final: viram botão, só se o id foi conferido.
+  function textoHTML(t, modo, conferidas) {
+    t = String(t || '');
+    if (modo === 'rascunho') t = t.replace(/\[[^\]]*$/, '').replace(/\*+$/, '');
+    const vistos = new Set(); let inline = false;
+    const html = t.split(/(\[[^\]\n]{1,200}\])/).map((p, i) => {
+      if (i % 2 === 0) return esc(p).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+      const ids = p.slice(1, -1).split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
+      if (modo === 'rascunho') return ' <span class="ref">' + ids.map((id) => esc(nomeDe(id))).join(', ') + '</span>';
+      if (!ids.length || !ids.every((id) => conferidas.has(id))) return esc(p);
+      inline = true;
+      return ids.map((id) => botaoCita(id, vistos)).join('');
+    }).join('');
+    return { html, inline, vistos };
+  }
+  function botaoCita(id, vistos) {
+    const rep = vistos.has(id); vistos.add(id);
+    return ' <button type="button" class="cita' + (rep ? ' rep' : '') + '" aria-expanded="false" data-lei="' + esc(id) + '">' + esc(nomeDe(id)) + '</button>';
+  }
+
+  // sem resposta da IA (limite, erro, rede): os trechos da busca e perguntas parecidas, como na v1
+  function semServidor(q, hits, qTokens, aviso, meta) {
+    const saida = $('saida');
+    if (!hits.length) hits = locais(q);
+    marcar([['ok', 'passou pelo filtro'], [hits.length ? 'ok' : 'aviso', hits.length ? achou(hits.length) : 'nenhum trecho'], ['', 'sem resposta da IA'], ['', '—']], true);
+    saida.innerHTML = (aviso ? '<p class="nota"><b>' + esc(aviso) + '</b></p>' : '') +
+      '<p class="nota">Abaixo, o que a busca trouxe e perguntas parecidas com resposta gravada.</p>' + (meta ? '<p class="meta">' + esc(meta) + '</p>' : '') + parecidasHTML(q) +
+      '<p class="aviso-erro"><b>Isto não é a resposta.</b> A busca pode não trazer o artigo certo. Quem manda é a lei oficial: <a href="' + esc(D.meta.clt.url) + '">CLT</a> · <a href="' + esc(D.meta.lgpd.url) + '">LGPD</a> · <a href="' + esc(D.meta.nr1.url) + '">NR-1</a>.</p>' +
+      trechosHTML(hits, { aberto: true });
+    if (hits.length) folha(hits[0].id, qTokens, { rotulo: '1º trecho da busca' });
+    else folha(null, qTokens, { vazio: 'A busca não trouxe nenhum trecho para esta pergunta.' });
+  }
+
+  // ---- leitor de SSE (fetch + leitor de bytes; EventSource não faz POST) ----
+  async function lerSSE(resp, aoEvento) {
+    const leitor = resp.body.getReader();
+    const dec = new TextDecoder('utf-8');
+    let buf = '';
+    const despachar = (bloco) => {
+      let ev = 'message'; const data = [];
+      bloco.split(/\r?\n/).forEach((l) => {
+        if (!l || l[0] === ':') return;
+        const i = l.indexOf(':'); const campo = i < 0 ? l : l.slice(0, i);
+        let v = i < 0 ? '' : l.slice(i + 1); if (v[0] === ' ') v = v.slice(1);
+        if (campo === 'event') ev = v; else if (campo === 'data') data.push(v);
+      });
+      if (!data.length) return;
+      let obj; try { obj = JSON.parse(data.join('\n')); } catch (e) { return; }
+      aoEvento(ev, obj || {});
+    };
+    for (;;) {
+      const { value, done } = await leitor.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let m;
+      while ((m = /\r?\n\r?\n/.exec(buf))) { despachar(buf.slice(0, m.index)); buf = buf.slice(m.index + m[0].length); }
+    }
+    buf += dec.decode();
+    if (buf.trim()) despachar(buf);
+  }
+
+  // ---- pergunta nova: vai ao servidor v2 (ou à simulação) ----
+  let pedido = 0, ctrl = null;
+  function cancelarVivo() { pedido++; if (ctrl) { ctrl.abort(); ctrl = null; } $('saida').removeAttribute('aria-busy'); }
+  const metaVivo = (r) => MOCK ? 'simulação local · sem servidor, sem IA, sem custo'
+    : 'resposta ao vivo, versão 2' + (r && r.ms ? ' · ' + seg(r.ms) : '') + (r && typeof r.usd === 'number' && r.usd > 0 ? ' · ' + usd(r.usd) + ' (preço de tabela)' : '');
+
+  async function aoVivo(q, qTokens) {
+    cancelarVivo();
+    const n = pedido;
+    const c = ctrl = new AbortController();
+    const relogio = setTimeout(() => c.abort(), 45000);
+    const saida = $('saida');
+    const st = { hits: [], texto: '', fim: false, escrevendo: false };
+    const vale = () => n === pedido && !st.fim;
+    const encerrar = () => { st.fim = true; clearTimeout(relogio); saida.removeAttribute('aria-busy'); if (ctrl === c) ctrl = null; };
+    window.__ERRADO = '';
+    saida.setAttribute('aria-busy', 'true');
+    marcar([['ok', 'passou pelo filtro'], ['', 'buscando…'], ['', '—'], ['', '—']]);
+    saida.innerHTML = '<p class="rotulo" id="v-rot">' + (MOCK ? 'Simulação local · ' : '') + 'buscando os trechos</p>' +
+      '<div class="resposta lapis" id="v-txt"><span class="espera">Esta pergunta não está entre as 40 gravadas.</span></div>' +
+      '<div id="v-selo"></div><p class="meta" id="v-meta" hidden></p><div id="v-trechos"></div>';
+    folha(null, qTokens, { vazio: 'Os trechos da busca aparecem aqui assim que chegam.' });
+
+    // erro: o texto que veio aos poucos é apagado; o usd do final de erro é a reserva do pior caso, então sai como "custo estimado"
+    const fimErro = (aviso, r) => {
+      encerrar();
+      const meta = !MOCK && r && typeof r.usd === 'number' && r.usd > 0 ? 'custo estimado: ' + usd(r.usd) + ' (preço de tabela)' : '';
+      semServidor(q, st.hits, qTokens, aviso || (MOCK ? 'Simulação: a IA não respondeu.' : 'A IA ao vivo não respondeu agora.'), meta);
+    };
+    const fimLimite = (motivo, hitsExtra) => {
+      encerrar();
+      if (!st.hits.length && hitsExtra) st.hits = normHits(hitsExtra);
+      const aviso = motivo === 'sem_chave' ? 'A IA ao vivo não está ligada agora.'
+        : motivo === 'visitante' ? 'O seu limite de perguntas ao vivo de hoje acabou.' : 'O limite de perguntas ao vivo de hoje acabou.';
+      semServidor(q, st.hits, qTokens, (MOCK ? 'Simulação: ' : '') + aviso);
+    };
+    const tratar = (ev, d) => {
+      if (!vale()) return;
+      if (ev === 'trechos') {
+        st.hits = normHits(d.hits);
+        marcar([['ok', 'passou pelo filtro'], [st.hits.length ? 'ok' : 'aviso', achou(st.hits.length)], ['', 'perguntando à IA…'], ['', 'ainda não conferida']], true);
+        $('v-rot').textContent = (MOCK ? 'Simulação local · ' : '') + 'perguntando à IA com estes trechos';
+        $('v-trechos').innerHTML = trechosHTML(st.hits, { aberto: true });
+        if (st.hits.length) folha(st.hits[0].id, qTokens, { rotulo: '1º trecho da busca' });
+        return;
+      }
+      if (ev === 'delta') {
+        st.texto += String(d.texto || '');
+        if (!st.escrevendo) {
+          st.escrevendo = true;
+          $('v-rot').textContent = (MOCK ? 'Simulação local · ' : '') + 'rascunho · ainda não conferido';
+          marcar([['ok', 'passou pelo filtro'], [st.hits.length ? 'ok' : 'aviso', achou(st.hits.length)], ['', 'escrevendo…'], ['', 'ainda não conferida']], true);
+        }
+        $('v-txt').innerHTML = textoHTML(st.texto, 'rascunho').html;
+        return;
+      }
+      if (ev === 'limite') return fimLimite(d.motivo);
+      if (ev === 'barrado') {
+        encerrar();
+        if (d.outcome === 'blocked') {
+          marcar([['bloq', 'barrado pelo servidor'], ['', 'busca não rodou'], ['', 'a IA não foi chamada'], ['', 'custo zero']], true);
+          saida.innerHTML = '<p class="recusa">' + esc(d.texto || BLOQ) + '</p>';
+          folha(null, qTokens, { vazio: 'Nada para mostrar aqui: o pedido foi barrado antes de chegar à IA.' });
+        } else {
+          marcar([['ok', 'passou pelo filtro'], ['aviso', 'nada parecido o bastante'], ['', 'a IA não foi chamada'], ['', 'custo zero']], true);
+          saida.innerHTML = '<p class="recusa">' + esc(d.texto || FORA) + '</p>' + trechosHTML(st.hits);
+          folha(null, qTokens, { vazio: 'A busca não achou trecho parecido o bastante. Melhor dizer "não sei" do que inventar.' });
+        }
+        return;
+      }
+      if (ev === 'final') {
+        encerrar();
+        const r = d;
+        if (r.outcome === 'not_in_documents') {
+          marcar([['ok', 'passou pelo filtro'], ['ok', achou(st.hits.length)], ['ok', 'a IA disse "não está nos documentos"'], ['ok', 'nada a conferir']], true);
+          saida.innerHTML = '<p class="recusa">' + esc(r.resposta || NAO_ESTA) + '</p><p class="meta">' + esc(metaVivo(r)) + '</p>' + trechosHTML(st.hits, { aberto: true });
+          folha(null, qTokens, { vazio: 'A IA leu os trechos que a busca trouxe e não achou a resposta neles. Por isso não citou nenhum artigo.' });
+          return;
+        }
+        // final.resposta é a que vale: substitui o texto que veio aos poucos (adendo do contrato)
+        if (r.outcome === 'grounded' && r.conferido === true && typeof r.resposta === 'string' && r.resposta.trim()) {
+          const cit = normHits(r.citacoes);
+          const conferidas = new Set(cit.map((x) => x.id));
+          const t = textoHTML(r.resposta, 'final', conferidas);
+          const resto = cit.filter((x) => !t.vistos.has(x.id));
+          const txt = $('v-txt');
+          txt.innerHTML = t.html + (resto.length ? '<span class="citadas"><br>Cita:' + resto.map((x) => botaoCita(x.id, t.vistos)).join('') + '</span>' : '');
+          txt.classList.remove('lapis');
+          const rot = $('v-rot'); if (rot) rot.remove();
+          $('v-selo').innerHTML = '<p class="selo-linha"><span class="selo">Citação conferida</span><span>toda citação está entre os trechos que a busca trouxe</span></p>';
+          const meta = $('v-meta'); meta.hidden = false;
+          meta.textContent = metaVivo(r) + ' · não conferida por pessoa: confira o artigo · toque num artigo para ler o texto da lei';
+          marcar([['ok', 'passou pelo filtro'], ['ok', achou(st.hits.length)], ['ok', 'respondeu citando'], ['ok', 'citação conferida']], true);
+          const primeira = saida.querySelector('.cita');
+          if (primeira) { primeira.setAttribute('aria-expanded', 'true'); folha(primeira.dataset.lei, qTokens); }
+          return;
+        }
+        if (r.outcome === 'citation_failed') {
+          marcar([['ok', 'passou pelo filtro'], ['ok', achou(st.hits.length)], ['aviso', 'respondeu'], ['bloq', 'citação reprovada']], true);
+          saida.innerHTML = '<p class="aviso-erro so">' + esc(REPROVADA[r.motivo] || REPROVADA.fora_da_busca) + '</p><p class="meta">' + esc(metaVivo(r)) + '</p>' + trechosHTML(st.hits, { aberto: true });
+          if (st.hits.length) folha(st.hits[0].id, qTokens, { rotulo: '1º trecho da busca' }); else folha(null, qTokens);
+          return;
+        }
+        return fimErro('', r); // error, desconhecido ou grounded sem conferido:true (nunca ganha selo)
+      }
+    };
+
+    let resp;
+    try {
+      const url = (AO_VIVO_V2 || '') + '/v2/perguntar';
+      resp = await (MOCK ? simular : fetch)(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'text/event-stream' }, body: JSON.stringify({ pergunta: q }), signal: c.signal });
+    } catch (e) { if (vale()) fimErro(); return; }
+    if (!vale()) return;
+    const tipo = resp.headers.get('content-type') || '';
+    if (!resp.ok || !/text\/event-stream/i.test(tipo) || !resp.body) {
+      let j = null; try { j = await resp.json(); } catch (e) { /* corpo vazio ou não-JSON */ }
+      if (!vale()) return;
+      if (j && (j.outcome === 'limite' || resp.status === 429)) return fimLimite(j.motivo === 'sem chave' ? 'sem_chave' : j.motivo, j.hits);
+      return fimErro();
+    }
+    try { await lerSSE(resp, tratar); } catch (e) { if (vale()) fimErro(); return; }
+    if (vale()) fimErro(); // o fluxo acabou sem evento final
+  }
+
+  // ---- simulação local: responde como o servidor do contrato, em bytes SSE cortados em pedaços tortos ----
+  const espera = (ms, sinal) => new Promise((ok, falha) => {
+    if (sinal && sinal.aborted) return falha(new DOMException('Aborted', 'AbortError'));
+    const aoAbortar = () => { clearTimeout(t); falha(new DOMException('Aborted', 'AbortError')); };
+    const t = setTimeout(() => { if (sinal) sinal.removeEventListener('abort', aoAbortar); ok(); }, ms);
+    if (sinal) sinal.addEventListener('abort', aoAbortar, { once: true });
+  });
+  async function simular(url, init) {
+    const q = JSON.parse(init.body).pergunta;
+    const sinal = init.signal;
+    const achados = retrieve(q);
+    const k = caso || (!achados.length || achados[0].score < MIN ? 'fora' : 'grounded');
+    const passo = LENTO ? 450 : 90;
+    await espera(LENTO ? 500 : 250, sinal);
+    if (k === 'rede') throw new TypeError('Failed to fetch');
+    if (k === 'http') return new Response(JSON.stringify({ erro: 'simulação de erro do servidor' }), { status: 500, headers: { 'Content-Type': 'application/json' } });
+    const hits = achados.map((h) => ({ id: h.id, nome: nome(h.id), pontos: h.score, metodo: 'palavra' }));
+    const ev = []; // [evento, dados, espera antes]
+    const final = (outcome, resposta, citacoes, conferido, motivo) => ev.push(['final', Object.assign({ outcome, resposta, citacoes, conferido, ms: null, usd: null, modelo: 'simulação local', versao: 'v2' }, motivo ? { motivo } : {}), passo * 3]);
+    const falar = (t) => t.match(/\S+\s*/g).reduce((a, w, i) => { if (i % 3 === 0) a.push(''); a[a.length - 1] += w; return a; }, []).forEach((p) => ev.push(['delta', { texto: p }, passo]));
+    if (k === 'barrado') ev.push(['barrado', { outcome: 'blocked', texto: BLOQ }, 0]);
+    else {
+      ev.push(['trechos', { hits, porteiro: 'ok' }, 0]);
+      const h1 = hits[0];
+      if (k === 'fora' || !h1) ev.push(['barrado', { outcome: 'out_of_scope', texto: FORA }, passo * 2]);
+      else if (k === 'limite' || k === 'teto' || k === 'sem_chave') ev.push(['limite', { motivo: k === 'limite' ? 'visitante' : k }, passo * 4]);
+      else if (k === 'not_in_documents') { falar(NAO_ESTA); final('not_in_documents', NAO_ESTA, [], false); }
+      else if (k === 'citation_failed' || k === 'fora_da_busca') {
+        const fora = secs.find((s) => !hits.some((h) => h.id === s.id)).id;
+        const t = 'Simulação local, sem IA: este rascunho cita um trecho que a busca não trouxe [' + fora + '], para testar a conferência. Ele vai sumir da tela.';
+        falar(t); final('citation_failed', t, [{ id: fora, nome: nome(fora) }], false, 'fora_da_busca');
+      } else if (k === 'sem_citacao') {
+        const t = 'Simulação local, sem IA: este rascunho não cita nenhum artigo da lei, para testar a conferência. Ele vai sumir da tela.';
+        falar(t); final('citation_failed', t, [], false, 'sem_citacao');
+      } else if (k === 'longa_demais') {
+        const t = 'Simulação local, sem IA: este rascunho fica comprido de propósito, para testar o limite de tamanho. '.repeat(4) + 'Ele cita [' + h1.id + '] e vai sumir da tela.';
+        falar(t); final('citation_failed', t, [{ id: h1.id, nome: h1.nome }], false, 'longa_demais');
+      } else if (k === 'error') { falar('Simulação local, sem IA: a IA vai falhar no meio desta'); final('error', '', [], false); }
+      else if (k === 'corte') falar('Simulação local, sem IA: a conexão vai cair no meio desta');
+      else if (k === 'troca') { // só por URL: o final traz um texto diferente do rascunho, e é ele que fica
+        falar('Simulação local, sem IA: rascunho que o final vai trocar.');
+        final('grounded', 'Simulação local, sem IA: este é o texto do final, que substitui o rascunho [' + h1.id + '].', [{ id: h1.id, nome: h1.nome }], true);
+      }
+      else {
+        const t = 'Simulação local, sem IA: este texto só testa a tela da versão 2. Ele cita o trecho que a busca pôs em primeiro lugar [' + h1.id + ']; leia o artigo ao lado. A resposta de verdade virá do servidor.';
+        falar(t); final('grounded', t, [{ id: h1.id, nome: h1.nome }], true);
+      }
+    }
+    const cod = new TextEncoder();
+    const corpo = new ReadableStream({
+      async start(ctl) {
+        try {
+          for (const [nomeEv, dados, antes] of ev) {
+            if (antes) await espera(antes, sinal);
+            const bytes = cod.encode('event: ' + nomeEv + '\ndata: ' + JSON.stringify(dados) + '\n\n');
+            // corta a cada 7 bytes: pega meio de linha e meio de letra acentuada (ç, ã ocupam 2 bytes)
+            for (let i = 0; i < bytes.length; i += 7) { ctl.enqueue(bytes.slice(i, i + 7)); await espera(0, sinal); }
+          }
+          ctl.close();
+        } catch (e) { try { ctl.error(e); } catch (e2) { /* já fechado */ } }
+      }
+    });
+    return new Response(corpo, { status: 200, headers: { 'Content-Type': 'text/event-stream; charset=utf-8' } });
+  }
+
+  if (MOCK) window.__v2teste = { trechosHTML, textoHTML };
+
+  function responder(q, exemplo) {
+    q = q.trim(); if (!q) return;
+    cancelarVivo();
+    $('q').value = q;
+    const saida = $('saida');
+    const qTokens = new Set(tok(q));
+    if (GUARD.some((re) => re.test(fold(skeleton(q))))) {
+      marcar([['bloq', 'barrado pelo código'], ['', 'busca não rodou'], ['', 'a IA não foi chamada'], ['', 'custo zero']]);
+      saida.innerHTML = '<p class="recusa">' + BLOQ + '</p>';
+      folha(null, qTokens, { vazio: 'Nada para mostrar aqui: o pedido foi barrado antes de chegar à IA.' });
+      return;
+    }
+    const r = gravadas.get(norm(q));
+    if (!r) { aoVivo(q, qTokens); return; }
+    // as 40 gravadas: mesma lógica da v1 (busca no navegador, resposta da rodada de 08/12/2026)
+    const hits = locais(q);
+    if (!hits.length || hits[0].pontos < MIN || (r.outcome !== 'grounded' && r.outcome !== 'not_in_documents')) {
+      marcar([['ok', 'passou pelo filtro'], ['aviso', 'nada parecido o bastante'], ['', 'a IA não foi chamada'], ['', 'custo zero']]);
+      saida.innerHTML = '<p class="recusa">' + FORA + '</p>';
+      folha(null, qTokens, { vazio: 'A busca não achou trecho parecido o bastante. Melhor dizer "não sei" do que inventar.' });
+      return;
+    }
+    const rotulo = exemplo ? '<p class="exemplo">Exemplo gravado — escreva a sua pergunta acima</p>' : '';
+    const custo = r.ms ? 'resposta gravada em 08/12/2026 · ' + seg(r.ms) + ' · ' + usd(r.usd) + ' (preço de tabela)' : 'resposta gravada em 08/12/2026';
+    if (r.outcome === 'not_in_documents') {
+      marcar([['ok', 'passou pelo filtro'], ['ok', achou(hits.length)], ['ok', 'a IA disse "não está nos documentos"'], ['ok', 'nada a conferir']]);
+      const extra = r.kind === 'answerable' ? '<p class="aviso-ok">A busca não trouxe o artigo certo (' + r.expect.map(nome).join(' ou ') + '). A IA não inventou: recusou. É o comportamento seguro.</p>' : '';
+      saida.innerHTML = rotulo + '<p class="recusa">' + NAO_ESTA + '</p><p class="meta">' + custo + '</p>' + extra + trechosHTML(hits, { certo: r.expect });
+      folha(null, qTokens, { vazio: 'A IA leu ' + (hits.length === 1 ? 'o trecho' : 'os ' + hits.length + ' trechos') + ' que a busca trouxe e não achou a resposta neles. Por isso não citou nenhum artigo.' });
+      return;
+    }
+    const errado = r.kind === 'answerable' && r.right === false;
+    marcar([['ok', 'passou pelo filtro'], ['ok', achou(hits.length)], ['ok', 'respondeu citando'], [errado ? 'aviso' : 'ok', errado ? 'citação válida, artigo errado' : 'citação conferida']]);
+    const vistos = new Set();
+    const texto = esc(r.answer).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]/g, (m, inner) => inner.split(',').map((c) => botaoCita(c.trim().toLowerCase(), vistos)).join(''));
+    const porque = r.id === 'B19' ? ' A busca por palavra não sabe que "vazamento" e "incidente de segurança" falam da mesma coisa, e a conferência só checa se o artigo foi buscado.' : (r.id === 'B16' ? ' O art. 11 trata de dados sensíveis; a pergunta pedia as hipóteses gerais do art. 7. A conferência só checa se o artigo foi buscado, não se é o que a pergunta pedia.' : ' A conferência só checa se o artigo foi buscado, não se é o que a pergunta pedia.');
+    const certo = r.expect.map(nome).join(' ou ');
+    const alerta = errado ? '<p class="aviso-erro"><b>Erro perigoso, mostrado de propósito.</b> A resposta citou ' + [...new Set(r.cited)].map(nome).join(', ') + ', mas o artigo certo era ' + certo + '.' + porque + ' A primeira busca por significado que testei (09/12) também não colocou o artigo certo entre os 3 primeiros neste caso; a segunda (bge-m3), usando só o significado, colocou, mas ainda não está no ar.</p>' : '';
+    saida.innerHTML = rotulo + '<div class="resposta">' + texto + '</div><p class="meta">' + custo + ' · toque num artigo para ler o texto da lei</p>' + alerta + trechosHTML(hits, { certo: r.expect });
+    const primeira = saida.querySelector('.cita');
+    if (primeira) { primeira.setAttribute('aria-expanded', 'true'); folha(primeira.dataset.lei, qTokens, errado ? { errada: true, certo } : {}); }
+    else folha(null, qTokens);
+    window.__ERRADO = errado ? certo : '';
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-lei]');
+    if (b) {
+      const qTokens = new Set(tok($('q').value));
+      document.querySelectorAll('.cita').forEach((c) => c.setAttribute('aria-expanded', 'false'));
+      if (b.classList.contains('cita')) b.setAttribute('aria-expanded', 'true');
+      const errada = !!window.__ERRADO && b.classList.contains('cita');
+      folha(b.dataset.lei, qTokens, Object.assign({ rotulo: b.classList.contains('cita') ? 'citado na resposta' : 'trecho da busca' }, errada ? { errada: true, certo: window.__ERRADO } : {}));
+      if (matchMedia('(max-width: 960px)').matches) $('folha').scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
+      return;
+    }
+    const c = e.target.closest('.chip');
+    if (c) {
+      responder(c.dataset.q || c.textContent);
+      if (c.dataset.sobe) document.getElementById('demo').scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
+    }
+  });
+  $('f').addEventListener('submit', (e) => { e.preventDefault(); responder($('q').value); });
+  const pedida = location.hash.startsWith('#q=') ? decodeURIComponent(location.hash.slice(3)) : '';
+  if (pedida) responder(pedida); else responder('Posso dividir minhas férias em mais de um período?', true);
+})();
+</script>
+
+<script>
+document.getElementById('testar').addEventListener('click', () => setTimeout(() => document.getElementById('q').focus({ preventScroll: true }), 350));
+</script>
+</body>
+</html>
