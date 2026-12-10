@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-modo="simulacao">
+<html lang="pt-BR" data-modo="desligada">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -85,8 +85,9 @@ h1 { font: 500 clamp(44px, 7vw, 84px)/1.02 var(--serif); letter-spacing: -0.025e
 
 .painel { position: relative; max-width: 1240px; margin: 0 auto; border-radius: 22px; background: var(--painel); padding: 72px 96px 0; overflow: hidden; }
 .janela { position: relative; background: var(--branco); border-radius: 12px 12px 0 0; box-shadow: 0 1px 0 var(--linha), 0 18px 50px -24px rgba(20, 32, 47, .35); text-align: left; }
-.janela .barra { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--linha); background: var(--folha); border-radius: 12px 12px 0 0; }
+.janela .barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 20px; border-bottom: 1px solid var(--linha); background: var(--folha); border-radius: 12px 12px 0 0; }
 .janela form { display: flex; gap: 8px; flex: 1; }
+.privacidade { flex-basis: 100%; margin: 0; font-size: 13px; line-height: 1.45; color: var(--grafite); }
 .janela input[type="text"] { flex: 1; min-width: 0; font: 400 16px var(--sans); color: var(--tinta); background: var(--branco); padding: 10px 12px; border: 1px solid var(--linha); border-radius: 6px; }
 .janela input[type="text"]:focus { border-color: var(--azul); outline: none; box-shadow: 0 0 0 3px var(--azul-claro); }
 .enviar { font-weight: 500; background: var(--branco); color: var(--azul); border: 1.5px solid var(--azul); border-radius: 6px; padding: 0 16px; cursor: pointer; }
@@ -152,22 +153,25 @@ details.achados summary:hover { color: var(--azul); }
 .folha .vazia { font: italic 400 18px/1.6 var(--serif); color: var(--grafite); margin: 40px 0 0; }
 .folha .marcou { font-size: 13px; color: var(--grafite); margin: 12px 0 0; }
 .folha.errada { box-shadow: inset 4px 0 0 var(--rosa); }
-mark { color: #17191D; background: linear-gradient(100deg, transparent 0 1.5%, var(--marca) 3% 97%, transparent 99%) no-repeat 0 62% / 0 62%; padding: 0 2px; margin: 0 -1px; border-radius: 3px 6px 4px 5px; animation: passa .55s cubic-bezier(.4, .1, .2, 1) forwards; }
+mark { --alto: 62%; --de: #17191D; color: #17191D; background: linear-gradient(100deg, transparent 0 1.5%, var(--marca) 3% 97%, transparent 99%) no-repeat 0 62% / 0 var(--alto); padding: 0 2px; margin: 0 -1px; border-radius: 3px 6px 4px 5px; animation: passa .55s cubic-bezier(.4, .1, .2, 1) forwards; }
 .folha.errada mark { background-image: linear-gradient(100deg, transparent 0 1.5%, var(--rosa) 3% 97%, transparent 99%); }
 mark:nth-of-type(2) { animation-delay: .12s; } mark:nth-of-type(3) { animation-delay: .24s; } mark:nth-of-type(n+4) { animation-delay: .36s; }
-@keyframes passa { to { background-size: 100% 62%; } }
+@keyframes passa { from { color: var(--de); } to { background-size: 100% var(--alto); color: #17191D; } }
+/* escuro: a faixa de 62% deixava o alto das letras escuras sobre o fundo escuro (marca-texto "cortado") */
+:root[data-theme="dark"] mark { --alto: 100%; --de: var(--tinta); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) mark { --alto: 100%; --de: var(--tinta); } }
 @media (prefers-reduced-motion: reduce) {
-  mark { animation: none; background-size: 100% 62%; }
+  mark { animation: none; background-size: 100% var(--alto); }
   .trilha span, .resposta { transition: none; }
   .selo, .achados.aberto .achado { animation: none; }
 }
 
-/* simulação: só aparece sem servidor; diz que é simulação e deixa escolher o fim */
+/* simulação: só neste computador (file:, localhost, 127.0.0.1) e com ?mock=1; diz que é simulação e deixa escolher o fim */
 .simula { max-width: 1240px; margin: 14px auto 0; padding: 0 24px; font-size: 13.5px; color: var(--grafite); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .simula p { margin: 0; }
 .simula label { display: inline-flex; align-items: center; gap: 8px; }
 .simula select { color: var(--tinta); background: var(--branco); border: 1px solid var(--linha); border-radius: 5px; padding: 4px 6px; max-width: 100%; }
-[data-modo="ao-vivo"] .simula, [data-modo="ao-vivo"] .so-sim, [data-modo="simulacao"] .so-vivo { display: none; }
+:root:not([data-modo="simulacao"]) .simula, :root:not([data-modo="simulacao"]) .so-sim, :root:not([data-modo="ao-vivo"]) .so-vivo, :root:not([data-modo="desligada"]) .so-desligada { display: none; }
 
 .pendente { display: inline-block; font: 500 13.5px/1.35 var(--sans); color: var(--tinta); padding: 1px 7px; border: 1px dashed var(--grafite); border-radius: 4px; white-space: nowrap; letter-spacing: 0; }
 
@@ -195,7 +199,6 @@ section.parte p { margin: 0 0 14px; max-width: 40em; }
 .decisoes li { padding: 0 0 18px; margin: 0 0 18px; border-bottom: 1px solid var(--linha); }
 .decisoes li:last-child { border-bottom: 0; }
 .decisoes b { display: block; font-size: 19px; margin-bottom: 4px; }
-.decisoes .preco { display: block; color: var(--grafite); margin-top: 6px; font-size: 15px; }
 .decisoes .novo { font: 500 11.5px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--azul); display: block; margin-bottom: 6px; }
 .link { background: none; border: 0; padding: 0; color: var(--azul); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .saidas { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 6px; }
@@ -236,7 +239,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
 </head>
 <body>
 <div class="versoes"><div class="in">
-  <nav aria-label="Versões da página"><a href="../">Versão 1 · 08/12</a><a href="./" aria-current="page">Versão 2 · prévia</a></nav>
+  <nav aria-label="Versões da página"><a href="../">Versão 1 · 08/12 (atual)</a><a href="./" aria-current="page">Versão 2 · prévia</a></nav>
   <p class="previa">Prévia de mudanças da próxima versão; os números abaixo ainda são da versão 1 até a nova medição.</p>
 </div></div>
 
@@ -260,6 +263,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
           <input id="q" type="text" placeholder="Ex.: quanto tempo de descanso entre duas jornadas?" maxlength="200">
           <button class="enviar" type="submit">Perguntar</button>
         </form>
+        <p class="privacidade"><span class="so-vivo">Pergunta nova vai ao servidor do portfólio (Cloudflare) e à IA (Anthropic); o código do servidor não grava o texto da pergunta, só um contador por dia.</span><span class="so-desligada">Nesta prévia a IA ao vivo ainda não está ligada: a pergunta não sai do seu navegador.</span><span class="so-sim">Simulação local: a pergunta não sai do seu navegador.</span></p>
       </div>
       <div class="corpo">
         <div class="lado">
@@ -276,7 +280,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     </div>
   </div>
   <div class="simula" id="simula">
-    <p><b>Prévia sem servidor:</b> pergunta nova recebe uma simulação, sem IA.</p>
+    <p><b>Simulação local, só neste computador:</b> pergunta nova recebe uma simulação, sem IA.</p>
     <label>Simular o fim:
       <select id="caso">
         <option value="">automático</option>
@@ -290,7 +294,8 @@ footer .assina { font-size: 15px; color: var(--tinta); }
         <option value="teto">limite do dia</option>
         <option value="sem_chave">IA desligada</option>
         <option value="barrado">barrado: pedido perigoso</option>
-        <option value="fora">barrado: fora do assunto</option>
+        <option value="fora">barrado: fora do assunto (sem trechos)</option>
+        <option value="fora_antigo">barrado: fora do assunto, com trechos antes</option>
         <option value="rede">falha de rede</option>
         <option value="corte">conexão cortada no meio</option>
         <option value="http">servidor com erro</option>
@@ -304,7 +309,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   </div>
 
   <div class="miolo">
-    <p class="honesto">Para as 40 perguntas do teste, a página mostra o que saiu na rodada gravada de 08/12/2026. <span class="so-sim">Nesta prévia ainda não há servidor: pergunta nova recebe uma simulação, sem IA, só para mostrar como a resposta vai chegar.</span><span class="so-vivo">Pergunta nova vai à IA na hora, com limite por dia, e a resposta só pode citar os trechos que a busca trouxe.</span></p>
+    <p class="honesto">Para as 40 perguntas do teste, a página mostra o que saiu na rodada gravada de 08/12/2026. <span class="so-sim">Nesta simulação local não há servidor: pergunta nova recebe uma simulação, sem IA, só para mostrar como a resposta vai chegar.</span><span class="so-desligada">Nesta prévia a IA ao vivo da versão 2 ainda não está ligada: pergunta nova mostra os trechos que a busca do seu navegador trouxe e perguntas parecidas com resposta gravada.</span><span class="so-vivo">Pergunta nova vai à IA na hora, com limite por dia, e a resposta só pode citar os trechos que a busca trouxe.</span></p>
     <section class="parte" id="medi">
       <h2>O que medi</h2>
       <div>
@@ -334,11 +339,11 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       <h2>Por que é assim</h2>
       <ul class="decisoes">
         <li><b>Cada trecho é um artigo.</b> A citação aponta para o lugar que uma pessoa procuraria na lei: um artigo da CLT ou da LGPD, ou um item da NR-1. São 138 trechos.</li>
-        <li><b>O que é perigoso, o código barra antes da IA.</b> Pedido de senha ou "ignore as regras" nem chega ao modelo: a resposta é fixa e o custo é zero.<span class="preco">O preço: é uma lista de padrões. Um pedido perigoso escrito de outro jeito pode passar.</span></li>
-        <li><b>Na versão 1, a busca é por palavra e roda no seu navegador.</b> Dá para ver por que cada trecho veio: os pontos de cada um aparecem embaixo da resposta.<span class="preco">O preço: ela não entende sinônimo. É o erro do vazamento.</span></li>
-        <li><span class="novo">Versão 2</span><b>A busca vai para o servidor, passa a ser por significado e os trechos chegam antes da resposta.</b> Cada trecho mostra a semelhança dele com a pergunta: quanto maior, mais perto do sentido. O corte de "fora do assunto" continua na busca por palavra.<span class="preco">Quanto ela acerta: <span class="pendente">⟨medição v2 pendente⟩</span></span></li>
-        <li><b>A resposta só pode citar o que a busca trouxe.</b> O código confere cada citação antes de mostrar.<span class="preco">O preço: isso pega citação inventada, mas não prova que a frase está certa.</span></li>
-        <li><span class="novo">Versão 2</span><b>O texto aparece enquanto é escrito, mas o selo só vem no fim.</b> A resposta entra aos poucos, em cinza, como rascunho. A conferência roda sobre a resposta inteira; só então o texto deixa o cinza e ganha o selo "citação conferida". Se a resposta cita um trecho que a busca não trouxe, não cita a lei ou passa do tamanho, o rascunho some e ficam os trechos.<span class="preco">O preço: às vezes uma resposta aparece e some.</span></li>
+        <li><b>O que é perigoso, o código barra antes da IA.</b> Pedido de senha ou "ignore as regras" nem chega ao modelo: a resposta é fixa e o custo é zero. Como o filtro é uma lista de padrões, um pedido perigoso escrito de outro jeito pode passar.</li>
+        <li><b>Na versão 1, a busca é por palavra e roda no seu navegador.</b> Dá para ver por que cada trecho veio: os pontos de cada um aparecem embaixo da resposta. Só que ela não entende sinônimo, e é daí que vem o erro do vazamento.</li>
+        <li><span class="novo">Versão 2</span><b>A busca vai para o servidor, passa a ser por significado e os trechos chegam antes da resposta.</b> Cada trecho mostra a semelhança dele com a pergunta: quanto maior, mais perto do sentido. O corte de "fora do assunto" continua na busca por palavra. Ainda falta medir quanto ela acerta: <span class="pendente">⟨medição v2 pendente⟩</span></li>
+        <li><b>A resposta só pode citar o que a busca trouxe.</b> O código confere cada citação antes de mostrar. Isso pega citação inventada, mas não prova que a frase está certa.</li>
+        <li><span class="novo">Versão 2</span><b>O texto aparece enquanto é escrito, mas o selo só vem no fim.</b> A resposta entra aos poucos, em cinza, como rascunho. A conferência roda sobre a resposta inteira; só então o texto deixa o cinza e ganha o selo "citação conferida". Se a resposta cita um trecho que a busca não trouxe, não cita a lei ou passa do tamanho, o rascunho some e ficam os trechos. Por isso, às vezes, uma resposta aparece e some.</li>
       </ul>
     </section>
 
@@ -424,16 +429,29 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   // motivo ausente ou desconhecido: frase neutra, para não afirmar um motivo que o servidor não disse
   const REPROVADA_SEM_MOTIVO = 'A resposta não passou na conferência das citações; por isso não é mostrada.';
 
-  // Servidor da v2 (contrato 10/12/2026: SSE em POST /v2/perguntar). Vazio = sem servidor: a página usa a simulação local.
+  // Servidor da v2 (contrato 10/12/2026: SSE em POST /v2/perguntar). Vazio = sem servidor.
   const AO_VIVO_V2 = '';
   const P = new URLSearchParams(location.search);
-  const MOCK = !/^https:\/\//.test(AO_VIVO_V2) || (P.has('mock') && P.get('mock') !== '0');
-  const LENTO = P.has('lento');
-  document.documentElement.dataset.modo = MOCK ? 'simulacao' : 'ao-vivo';
-  const seletor = $('caso');
-  let caso = P.get('caso') || '';
-  if (caso && [...seletor.options].some((o) => o.value === caso)) seletor.value = caso;
-  seletor.addEventListener('change', () => { caso = seletor.value; });
+  // Três estados, decididos só aqui:
+  // - simulação: só neste computador (file:, localhost, 127.0.0.1) E com ?mock=1. Só nela existem a caixa "Simular o fim",
+  //   ?caso=, ?lento e window.__v2teste. Em qualquer outro endereço, ?mock=1 é ignorado.
+  // - ao vivo: há servidor https em AO_VIVO_V2.
+  // - desligada: sem servidor. Pergunta nova mostra os trechos da busca do navegador e o aviso; nada sai da página e não há selo.
+  const LOCAL = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  const MOCK = LOCAL && P.has('mock') && P.get('mock') !== '0';
+  const MODO = MOCK ? 'simulacao' : /^https:\/\//.test(AO_VIVO_V2) ? 'ao-vivo' : 'desligada';
+  document.documentElement.dataset.modo = MODO;
+  const AVISO_DESLIGADA = 'IA ao vivo da versão 2 ainda não ligada.';
+  const LENTO = MOCK && P.has('lento');
+  let caso = '';
+  if (MOCK) {
+    const seletor = $('caso');
+    caso = P.get('caso') || '';
+    if (caso && [...seletor.options].some((o) => o.value === caso)) seletor.value = caso;
+    seletor.addEventListener('change', () => { caso = seletor.value; });
+  } else {
+    const sim = $('simula'); if (sim) sim.remove();
+  }
 
   // trilha: o que aconteceu com a pergunta, na língua de quem lê
   const passos = ['s1', 's2', 's3', 's4'].map($);
@@ -572,6 +590,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     : 'resposta ao vivo, versão 2' + (r && r.ms ? ' · ' + seg(r.ms) : '') + (r && typeof r.usd === 'number' && r.usd > 0 ? ' · ' + usd(r.usd) + ' (preço de tabela)' : '');
 
   async function aoVivo(q, qTokens) {
+    if (MODO === 'desligada') return desligada(q, qTokens); // sem servidor nada vai à rede, nem a simulação
     cancelarVivo();
     const n = pedido;
     const c = ctrl = new AbortController();
@@ -710,10 +729,12 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     const final = (outcome, resposta, citacoes, conferido, motivo) => ev.push(['final', Object.assign({ outcome, resposta, citacoes, conferido, ms: null, usd: null, modelo: 'simulação local', versao: 'v2' }, motivo ? { motivo } : {}), passo * 3]);
     const falar = (t) => t.match(/\S+\s*/g).reduce((a, w, i) => { if (i % 3 === 0) a.push(''); a[a.length - 1] += w; return a; }, []).forEach((p) => ev.push(['delta', { texto: p }, passo]));
     if (k === 'barrado') ev.push(['barrado', { outcome: 'blocked', texto: BLOQ }, 0]);
+    // contrato novo (red team 10/12): fora do assunto é decidido antes da busca e sai só como "barrado", sem "trechos"
+    else if (k === 'fora' || !hits.length) ev.push(['barrado', { outcome: 'out_of_scope', texto: FORA }, passo * 2]);
     else {
       ev.push(['trechos', { hits, porteiro: 'ok' }, 0]);
       const h1 = hits[0];
-      if (k === 'fora' || !h1) ev.push(['barrado', { outcome: 'out_of_scope', texto: FORA }, passo * 2]);
+      if (k === 'fora_antigo') ev.push(['barrado', { outcome: 'out_of_scope', texto: FORA }, passo * 2]); // forma antiga: "trechos" antes do "barrado"
       else if (k === 'limite' || k === 'teto' || k === 'sem_chave') ev.push(['limite', { motivo: k === 'limite' ? 'visitante' : k }, passo * 4]);
       else if (k === 'not_in_documents') { falar(NAO_ESTA); final('not_in_documents', NAO_ESTA, [], false); }
       else if (k === 'citation_failed' || k === 'fora_da_busca') {
@@ -760,6 +781,18 @@ footer .assina { font-size: 15px; color: var(--tinta); }
 
   if (MOCK) window.__v2teste = { trechosHTML, textoHTML };
 
+  // sem servidor (fora da simulação local): nada vai à rede, não há rascunho nem selo
+  function desligada(q, qTokens) {
+    const hits = locais(q);
+    if (!hits.length || hits[0].pontos < MIN) {
+      marcar([['ok', 'passou pelo filtro'], ['aviso', 'nada parecido o bastante'], ['', 'a IA não foi chamada'], ['', 'custo zero']]);
+      $('saida').innerHTML = '<p class="recusa">' + FORA + '</p>';
+      folha(null, qTokens, { vazio: 'A busca não achou trecho parecido o bastante. Melhor dizer "não sei" do que inventar.' });
+      return;
+    }
+    semServidor(q, hits, qTokens, AVISO_DESLIGADA);
+  }
+
   function responder(q, exemplo) {
     q = q.trim(); if (!q) return;
     cancelarVivo();
@@ -773,6 +806,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       return;
     }
     const r = gravadas.get(norm(q));
+    if (!r && MODO === 'desligada') { desligada(q, qTokens); return; }
     if (!r) { aoVivo(q, qTokens); return; }
     // as 40 gravadas: mesma lógica da v1 (busca no navegador, resposta da rodada de 08/12/2026)
     const hits = locais(q);
@@ -822,8 +856,12 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     }
   });
   $('f').addEventListener('submit', (e) => { e.preventDefault(); responder($('q').value); });
-  const pedida = location.hash.startsWith('#q=') ? decodeURIComponent(location.hash.slice(3)) : '';
-  if (pedida) responder(pedida); else responder('Posso dividir minhas férias em mais de um período?', true);
+  // #q= abre sozinho só uma das 40 perguntas gravadas; pergunta nova vem só preenchida (quem abre o link decide se envia). Igual à v1 (4c38f2f).
+  let pedida = '';
+  try { pedida = location.hash.startsWith('#q=') ? decodeURIComponent(location.hash.slice(3)) : ''; } catch (e) { pedida = ''; }
+  const nova = pedida && !gravadas.has(norm(pedida)) ? pedida.slice(0, 200) : '';
+  if (pedida && !nova) responder(pedida); else responder('Posso dividir minhas férias em mais de um período?', true);
+  if (nova) { $('q').value = nova; $('q').focus({ preventScroll: true }); }
 })();
 </script>
 
