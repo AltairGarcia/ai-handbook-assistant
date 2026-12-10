@@ -23,10 +23,9 @@ function score(idx) {
   const n = cases.answerable.length;
   return { recall: hit / n, hit1: top1 / n, mrr: rr / n, hits: hit, n, misses, chunks: idx.chunks.length };
 }
-// Regression floor, not a quality target. Fixed at the Dec 8, 2026 measurement (recall 0.77, MRR 0.65; a guessed 0.90/0.75 set
-// before measuring failed). Re-fixed on Dec 9 after the corpus rebuild (superseded wording, lost sentences and notes removed,
-// 138 -> 133 sections): recall 22/30 = 0.733, MRR 0.641. The old floor of 0.76 was measured on a corpus with those errors.
-export const THRESHOLD_BR = { recall: 0.73, mrr: 0.64 };
+// Regression floor fixed at the measurement of Dec 8, 2026 (after fixing a corpus cleanup bug that had dropped CLT
+// art. 143), not a quality target. A guessed 0.90/0.75 set before measuring failed; the floor protects the real numbers.
+export const THRESHOLD_BR = { recall: 0.76, mrr: 0.64 };
 
 const rows = [['sections (one per article / NR item)', score(CORPUS_BR)], ['fixed 60 words', score(loadCorpusBrFixed(60))], ['fixed 120 words', score(loadCorpusBrFixed(120))]];
 console.log(`Portuguese corpus: ${CORPUS_BR.chunks.length} sections (LGPD, CLT excerpts, NR-1 excerpts), version ${CORPUS_BR.version}`);
