@@ -50,8 +50,8 @@ test('corpus text is clean: no amendment notes, no loose ordinal "o", no heading
   assert.ok(!text('clt-art-58').includes('Parágrafo incluído'));
 });
 
-test('live/src/corpus.js is the same corpus as docs/corpus-br (regenerate with scripts/corpus-br/gen-live-corpus.mjs)', async () => {
-  const { SECS } = await import('../live/src/corpus.js');
+test('live-v2/src/corpus.js is the same corpus as docs/corpus-br (regenerate with scripts/corpus-br/gen-live-corpus.mjs); live/ is the frozen v1', async () => {
+  const { SECS } = await import('../live-v2/src/corpus.js');
   assert.deepEqual(SECS, CORPUS_BR.chunks.map((c) => ({ id: c.id, h: c.heading, t: c.text })));
 });
 
