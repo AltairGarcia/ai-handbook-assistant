@@ -2,9 +2,16 @@
 // Mesmo fluxo e mesmas proteções da v1: porteiro em código → busca top 3 → modelo só com esses trechos → a resposta só pode citar o que a busca trouxe.
 // O que muda: a resposta sai aos poucos (SSE) e o modelo devolve saída estruturada {sem_resposta, resposta, citacoes}.
 // Este arquivo não importa o SDK nem o runtime da Cloudflare: o cliente do modelo entra por criarCliente, para testar com um SDK falso.
-import { guardBr, askPromptBr, NOT_IN_BR, OUT_OF_SCOPE_BR, BLOCKED_BR } from './br.js';
-import { buscarV2, foraDoEscopo, textoDoTrecho, BUSCA } from './busca.js';
+import { guardBr, askPromptBr, retrieveBr, MIN_SCORE_BR, NOT_IN_BR, OUT_OF_SCOPE_BR, BLOCKED_BR } from './br.js';
+import { BUSCA, textoDoTrecho } from './busca.js';
 import { SCHEMA, SYSTEM_V2, respostaVisivel, lerSaidaFinal, conferirV2 } from './saida.js';
+
+// Corte de "fora do assunto": SEMPRE pelo BM25 (limiar 2,0 da v1, na escala do BM25), separado dos trechos mostrados.
+// Assim a busca escolhida pode ser outra (no método significado, `pontos` é cosseno, máx. ~0,75) sem mexer no corte.
+export const foraDoAssunto = (pergunta) => {
+  const topo = retrieveBr(pergunta, 1)[0];
+  return !topo || topo.score < MIN_SCORE_BR;
+};
 
 export const VERSAO = 'v2';
 export const MODEL = 'claude-opus-5-5';
@@ -62,12 +69,13 @@ async function hashVisitante(ip, d, sal) {
 
 // Eventos, nesta ordem: trechos → barrado | limite | (delta… → final). barrado e limite encerram.
 // Pedido barrado pelo porteiro: só `barrado` (não há busca, então não há trechos).
-async function responder({ pergunta, req, env, limites, teto, maxVis, enviar, criarCliente, buscar, fora, agora }) {
+async function responder({ pergunta, req, env, limites, teto, maxVis, enviar, criarCliente, busca, fora, agora }) {
   if (guardBr(pergunta)) return enviar('barrado', { outcome: 'blocked', texto: BLOCKED_BR });
 
-  const hits = await buscar(pergunta, 3);
+  // trechos = os da busca escolhida, com os campos do contrato (pontos e metodo como ela devolveu)
+  const hits = (await busca.buscar(pergunta, 3, env)).map(({ id, nome, pontos, metodo }) => ({ id, nome, pontos, metodo }));
   await enviar('trechos', { hits, porteiro: 'ok' });
-  if (fora(hits)) return enviar('barrado', { outcome: 'out_of_scope', texto: OUT_OF_SCOPE_BR });
+  if (!hits.length || fora(pergunta)) return enviar('barrado', { outcome: 'out_of_scope', texto: OUT_OF_SCOPE_BR });
 
   // limites antes de gastar: sem chave ou sem sal não há como cobrar nem contar o visitante
   if (!env.ANTHROPIC_API_KEY || !env.SAL_VISITANTE) return enviar('limite', { motivo: 'sem_chave' });
@@ -123,7 +131,8 @@ async function responder({ pergunta, req, env, limites, teto, maxVis, enviar, cr
   await enviar('final', { outcome: fim.outcome, resposta: fim.resposta, citacoes: fim.citacoes, conferido: fim.conferido, ms: agora() - t0, usd: +usd.toFixed(4), modelo: fim.modelo, versao: VERSAO });
 }
 
-export function criarApp({ criarCliente, buscar = buscarV2, fora = foraDoEscopo, agora = Date.now }) {
+// busca: o objeto de busca.js ({metodo, provedor, buscar}); trocar a busca é trocar esse objeto, nada aqui muda.
+export function criarApp({ criarCliente, busca = BUSCA, fora = foraDoAssunto, agora = Date.now }) {
   return {
     async fetch(req, env, ctx) {
       const url = new URL(req.url);
@@ -136,7 +145,7 @@ export function criarApp({ criarCliente, buscar = buscarV2, fora = foraDoEscopo,
 
       if (url.pathname === '/v2/saude' && req.method === 'GET') {
         const { gasto } = await limites.estado(dia());
-        return json({ ok: true, versao: VERSAO, modelo: MODEL, chave: Boolean(env.ANTHROPIC_API_KEY), sal: Boolean(env.SAL_VISITANTE), teto_usd_dia: teto, disponivel_hoje: gasto + 0.12 <= teto, busca: { ...BUSCA } }, 200, c.headers);
+        return json({ ok: true, versao: VERSAO, modelo: MODEL, chave: Boolean(env.ANTHROPIC_API_KEY), sal: Boolean(env.SAL_VISITANTE), teto_usd_dia: teto, disponivel_hoje: gasto + 0.12 <= teto, busca: { metodo: busca.metodo, provedor: busca.provedor } }, 200, c.headers);
       }
       if (url.pathname !== '/v2/perguntar' || req.method !== 'POST') return json({ erro: 'não encontrado' }, 404, c.headers);
       if (!c.ok) return json({ erro: 'origem não permitida' }, 403, c.headers);
@@ -162,7 +171,7 @@ export function criarApp({ criarCliente, buscar = buscarV2, fora = foraDoEscopo,
           return false;
         }
       };
-      const trabalho = responder({ pergunta, req, env, limites, teto, maxVis, enviar, criarCliente, buscar, fora, agora })
+      const trabalho = responder({ pergunta, req, env, limites, teto, maxVis, enviar, criarCliente, busca, fora, agora })
         // falha fora do modelo (busca, contadores): a página ainda recebe um final. A reserva, quando existe, é acertada no finally do modelo.
         .catch(() => { if (!encerrou) return enviar('final', { outcome: 'error', resposta: '', citacoes: [], conferido: false, ms: 0, usd: 0, modelo: MODEL, versao: VERSAO }); })
         .finally(() => escritor.close().catch(() => {}));

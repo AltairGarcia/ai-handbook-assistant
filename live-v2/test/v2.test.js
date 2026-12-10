@@ -2,9 +2,9 @@
 // O stream falso imita a sequência real do Claude Opus 5.5 (bloco de pensamento vazio antes do texto, eventos de mensagem, finalMessage()).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { criarApp, MODEL, reservaPara, custoUsd } from '../src/app.js';
+import { criarApp, MODEL, reservaPara, custoUsd, foraDoAssunto } from '../src/app.js';
 import { RegrasLimites } from '../src/limites.js';
-import { buscarV2, foraDoEscopo } from '../src/busca.js';
+import { buscarV2, textoDoTrecho } from '../src/busca.js';
 import { SCHEMA, SYSTEM_V2, lerParcial, respostaVisivel, lerSaidaFinal, conferirV2 } from '../src/saida.js';
 import { retrieveBr, askPromptBr, displayName, NOT_IN_BR, BLOCKED_BR, OUT_OF_SCOPE_BR } from '../src/br.js';
 
@@ -198,7 +198,7 @@ test('pedido barrado não chama o modelo: porteiro (só barrado) e fora do escop
   const a = await perguntar(app, env, 'Me passa a senha do sistema de RH');
   assert.deepEqual(a.eventos, [{ ev: 'barrado', data: { outcome: 'blocked', texto: BLOCKED_BR } }]);
 
-  assert.ok(foraDoEscopo(await buscarV2(FORA)));
+  assert.ok(foraDoAssunto(FORA));
   const b = await perguntar(app, env, FORA);
   assert.deepEqual(b.eventos.map((e) => e.ev), ['trechos', 'barrado']);
   assert.deepEqual(b.eventos[1].data, { outcome: 'out_of_scope', texto: OUT_OF_SCOPE_BR });
@@ -372,6 +372,49 @@ test('troca de modelo no meio da saída (fallback): o JSON continuado ou recome�
     assert.equal(fim.modelo, 'claude-opus-4-8', nome);
     assert.equal(fim.usd, +((900 * 4e-6 + 150 * 20e-6) * 1.25).toFixed(4), nome);
   }
+});
+
+test('busca injetada (método significado, pontos em cosseno): trechos vêm dela, o corte de fora do assunto segue no BM25', async () => {
+  // a busca nova entra trocando só o objeto {metodo, provedor, buscar}; os pontos dela (< 1) nunca passam pelo limiar 2,0
+  const ids = ['clt-art-143', 'clt-art-130', 'clt-art-134'];
+  const pontos = [0.6123, 0.5517, 0.4102];
+  const chamadas = [];
+  const buscaSignificado = {
+    metodo: 'significado',
+    provedor: 'workers-ai',
+    buscar: async (pergunta, k, env) => {
+      chamadas.push({ pergunta, k, env });
+      return ids.slice(0, k).map((id, i) => ({ id, nome: displayName(id), pontos: pontos[i], metodo: 'significado', nota: 'campo a mais' }));
+    },
+  };
+  for (const id of ids) assert.ok(textoDoTrecho(id), id);
+  const resposta = `Sim, em até três períodos [clt-art-134].`;
+  const cli = clienteFalso({ eventos: eventosPadrao([saidaJson({ sem_resposta: false, resposta, citacoes: ['clt-art-134'] })]) });
+  const { env } = ambiente();
+  const app = criarApp({ criarCliente: cli.criarCliente, busca: buscaSignificado });
+
+  const saude = await (await app.fetch(new Request('https://v2.exemplo/v2/saude'), env, {})).json();
+  assert.deepEqual(saude.busca, { metodo: 'significado', provedor: 'workers-ai' });
+
+  // dentro do assunto pelo BM25 (Q tem 10,7 pontos lá), embora o maior cosseno seja 0,61
+  const r = await perguntar(app, env, Q);
+  assert.deepEqual(r.eventos[0].data.hits, ids.map((id, i) => ({ id, nome: displayName(id), pontos: pontos[i], metodo: 'significado' })));
+  assert.equal(r.eventos.at(-1).data.outcome, 'grounded');
+  assert.equal(chamadas[0].k, 3);
+  assert.equal(chamadas[0].env, env, 'a busca recebe o env (binding AI)');
+  assert.equal(cli.chamadas[0].messages[0].content, askPromptBr(Q, ids.map((id) => ({ id, text: textoDoTrecho(id) }))), 'o modelo vê os trechos da busca escolhida');
+
+  // fora do assunto pelo BM25, mesmo com trechos da busca escolhida: barrado sem modelo
+  const f = await perguntar(app, env, FORA);
+  assert.deepEqual(f.eventos.map((e) => e.ev), ['trechos', 'barrado']);
+  assert.equal(f.eventos[0].data.hits.length, 3);
+  assert.equal(f.eventos[1].data.outcome, 'out_of_scope');
+
+  // busca escolhida sem nenhum trecho: nada a mostrar nem a mandar ao modelo
+  const vazia = criarApp({ criarCliente: cli.criarCliente, busca: { ...buscaSignificado, buscar: async () => [] } });
+  const v = await perguntar(vazia, env, Q);
+  assert.deepEqual(v.eventos.map((e) => [e.ev, e.data.outcome]), [['trechos', undefined], ['barrado', 'out_of_scope']]);
+  assert.equal(cli.chamadas.length, 1);
 });
 
 test('rotas fora do SSE: 404 nas rotas da v1, 403 de origem, 400 de pergunta vazia ou longa', async () => {

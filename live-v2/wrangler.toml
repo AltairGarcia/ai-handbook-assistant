@@ -10,6 +10,10 @@ ORIGENS = "https://altairgarcia.github.io,http://localhost:8788"
 TETO_USD_DIA = "1.00"
 MAX_POR_VISITANTE = "20"
 
+# Busca nova (método significado, bge-m3 do Workers AI): junto com a troca de BUSCA em src/busca.js, ligar o binding:
+# [ai]
+# binding = "AI"
+
 # Durable Object próprio da v2: contadores separados dos da v1.
 [[durable_objects.bindings]]
 name = "LIMITES"
