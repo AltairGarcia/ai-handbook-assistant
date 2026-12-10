@@ -473,8 +473,12 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     }
   });
   $('f').addEventListener('submit', (e) => { e.preventDefault(); responder($('q').value); });
-  const pedida = location.hash.startsWith('#q=') ? decodeURIComponent(location.hash.slice(3)) : '';
-  responder(pedida || 'Posso dividir minhas férias em mais de um período?');
+  // #q= abre sozinho só uma das 40 perguntas gravadas; pergunta nova vem só preenchida (quem abre o link decide se envia).
+  let pedida = '';
+  try { pedida = location.hash.startsWith('#q=') ? decodeURIComponent(location.hash.slice(3)) : ''; } catch (e) { pedida = ''; }
+  const nova = pedida && !gravadas.has(norm(pedida)) ? pedida.slice(0, 200) : '';
+  responder(nova ? 'Posso dividir minhas férias em mais de um período?' : (pedida || 'Posso dividir minhas férias em mais de um período?'));
+  if (nova) { $('q').value = nova; $('q').focus({ preventScroll: true }); }
 })();
 </script>
 
