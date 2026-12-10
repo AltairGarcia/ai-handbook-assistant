@@ -1,13 +1,22 @@
-// Paridade com o repositório público: mesmas 40 perguntas da medição → mesmos 3 trechos e mesmos pontos.
+// Paridade com o repositório público: mesmas 40 perguntas da medição → mesmos 3 trechos e mesmos pontos,
+// no corpus corrigido da raiz (docs/corpus-br, 133 trechos), que é o que src/corpus.js carrega.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { retrieveBr, guardBr, checkAnswerBr, askPromptBr } from '../src/br.js';
+import { SECS, VERSAO_CORPUS } from '../src/corpus.js';
 
 // No repositório público, a raiz fica duas pastas acima (live-v2/test → raiz). Sem a raiz, o teste FALHA em vez de pular.
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+test('src/corpus.js é o corpus corrigido da raiz: mesmos 133 trechos, mesma versão (regerar com scripts/corpus-br/gen-live-corpus.mjs)', async () => {
+  const repo = await import(path.join(REPO, 'br.js'));
+  assert.equal(repo.CORPUS_BR.chunks.length, 133);
+  assert.deepEqual(SECS, repo.CORPUS_BR.chunks.map((c) => ({ id: c.id, h: c.heading, t: c.text })));
+  assert.equal(VERSAO_CORPUS, repo.CORPUS_BR.version);
+});
 
 test('mesma busca do repositório nas 40 perguntas', async () => {
   const repo = await import(path.join(REPO, 'br.js'));

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { criarApp, MODEL, reservaPara, custoUsd, foraDoAssunto } from '../src/app.js';
 import { RegrasLimites } from '../src/limites.js';
 import { buscarV2, textoDoTrecho } from '../src/busca.js';
-import { SCHEMA, SYSTEM_V2, lerParcial, respostaVisivel, lerSaidaFinal, conferirV2 } from '../src/saida.js';
+import { SCHEMA, SYSTEM_V2, lerParcial, respostaVisivel, lerSaidaFinal, conferirV2, MOTIVOS } from '../src/saida.js';
 import { retrieveBr, askPromptBr, displayName, NOT_IN_BR, BLOCKED_BR, OUT_OF_SCOPE_BR } from '../src/br.js';
 
 const ORIGEM = 'https://altairgarcia.github.io';
@@ -136,7 +136,7 @@ test('saúde: GET /v2/saude devolve os campos do contrato', async () => {
   assert.equal(s.modelo, 'claude-opus-5-5');
   assert.equal(s.teto_usd_dia, 1);
   assert.equal(s.disponivel_hoje, true);
-  assert.deepEqual(s.busca, { metodo: 'palavra', provedor: 'nenhum' });
+  assert.deepEqual(s.busca, { metodo: 'significado', provedor: 'workers-ai' });
 });
 
 test('ordem dos eventos: trechos → delta… → final, e o pedido ao modelo é o do contrato', async () => {
@@ -238,15 +238,16 @@ test('limite: visitante, teto e sem chave terminam em `limite` sem chamar o mode
   assert.equal(cli.chamadas.length, 0);
 });
 
-test('citação fora dos trechos → citation_failed DEPOIS dos deltas, sem texto e sem conferido', async () => {
+test('citação fora dos trechos → citation_failed DEPOIS dos deltas, sem texto e sem conferido, com o motivo do contrato', async () => {
   const ids = await idsDe(Q);
   const casos = [
-    ['id na lista que a busca não trouxe', { resposta: 'Sim, em até três períodos [clt-art-58].', citacoes: ['clt-art-58'] }],
-    ['id no texto que a busca não trouxe', { resposta: `Sim [${ids[0]}], e o aviso é de 30 dias [clt-art-58].`, citacoes: [ids[0]] }],
-    ['resposta sem nenhuma citação', { resposta: 'Sim, em até três períodos.', citacoes: [] }],
+    ['id na lista que a busca não trouxe', { resposta: 'Sim, em até três períodos [clt-art-58].', citacoes: ['clt-art-58'] }, 'fora_da_busca'],
+    ['id no texto que a busca não trouxe', { resposta: `Sim [${ids[0]}], e o aviso é de 30 dias [clt-art-58].`, citacoes: [ids[0]] }, 'fora_da_busca'],
+    ['resposta sem nenhuma citação', { resposta: 'Sim, em até três períodos.', citacoes: [] }, 'sem_citacao'],
+    ['resposta acima de 1500 caracteres', { resposta: `Sim [${ids[0]}]. ` + 'a'.repeat(1500), citacoes: [ids[0]] }, 'longa_demais'],
   ];
   assert.ok(!ids.includes('clt-art-58'));
-  for (const [nome, o] of casos) {
+  for (const [nome, o, motivo] of casos) {
     const cli = clienteFalso({ eventos: eventosPadrao(pedacos(saidaJson({ sem_resposta: false, ...o }), 5)) });
     const { env } = ambiente();
     const { eventos } = await perguntar(criarApp({ criarCliente: cli.criarCliente }), env, Q);
@@ -255,6 +256,9 @@ test('citação fora dos trechos → citation_failed DEPOIS dos deltas, sem text
     assert.equal(nomes.at(-1), 'final', nome);
     assert.ok(nomes.lastIndexOf('delta') < nomes.indexOf('final'), nome);
     assert.deepEqual(eventos.at(-1).data, { ...eventos.at(-1).data, outcome: 'citation_failed', conferido: false, resposta: '', citacoes: [] }, nome);
+    assert.deepEqual(Object.keys(eventos.at(-1).data).sort(), [...CHAVES_FINAL, 'motivo'].sort(), nome);
+    assert.equal(eventos.at(-1).data.motivo, motivo, nome);
+    assert.ok(eventos.filter((e) => e.ev === 'delta').map((e) => e.data.texto).join('').length <= 1500, nome);
   }
 });
 
@@ -437,7 +441,11 @@ test('conferência e leitura final, em unidade', () => {
   assert.deepEqual(ok.citacoes.map((c) => c.id), ['clt-art-134', 'clt-art-130']);
   assert.equal(conferirV2({ sem_resposta: false, resposta: 'Não está nos documentos — procure o RH.', citacoes: [] }, ids).outcome, 'not_in_documents');
   assert.equal(conferirV2({ sem_resposta: false, resposta: '   ', citacoes: [] }, ids).outcome, 'not_in_documents');
-  assert.equal(conferirV2({ sem_resposta: false, resposta: 'x'.repeat(1501) + ' [clt-art-134]', citacoes: ['clt-art-134'] }, ids).motivo, 'too long');
+  assert.equal(conferirV2({ sem_resposta: false, resposta: 'x'.repeat(1501) + ' [clt-art-134]', citacoes: ['clt-art-134'] }, ids).motivo, 'longa_demais');
+  assert.equal(conferirV2({ sem_resposta: false, resposta: 'Sim.', citacoes: [] }, ids).motivo, 'sem_citacao');
+  assert.equal(conferirV2({ sem_resposta: false, resposta: 'Sim [clt-art-58].', citacoes: ['clt-art-58'] }, ids).motivo, 'fora_da_busca');
+  assert.deepEqual(MOTIVOS, ['fora_da_busca', 'sem_citacao', 'longa_demais']);
+  assert.equal(ok.motivo, undefined, 'grounded sem motivo');
   assert.equal(lerSaidaFinal('{"sem_resposta":false,"resposta":"a","citacoes":"x"}'), null, 'formato errado');
   assert.equal(lerSaidaFinal('{"sem_resposta":false,"resposta":"a"'), null, 'cortado');
   assert.equal(custoUsd({ model: MODEL, usage: { input_tokens: 1000, output_tokens: 100 } }), 1000 * 4e-6 + 100 * 20e-6);

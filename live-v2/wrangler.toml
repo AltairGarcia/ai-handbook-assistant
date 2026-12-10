@@ -10,9 +10,10 @@ ORIGENS = "https://altairgarcia.github.io,http://localhost:8788"
 TETO_USD_DIA = "1.00"
 MAX_POR_VISITANTE = "20"
 
-# Busca nova (método significado, bge-m3 do Workers AI): junto com a troca de BUSCA em src/busca.js, ligar o binding:
-# [ai]
-# binding = "AI"
+# Busca da v2 (método significado, bge-m3 do Workers AI, src/busca.js): o vetor da pergunta vem deste binding.
+# Os vetores do corpus vão no código (src/vetores.js). Sem o binding, a busca cai para o BM25 (metodo 'palavra').
+[ai]
+binding = "AI"
 
 # Durable Object próprio da v2: contadores separados dos da v1.
 [[durable_objects.bindings]]

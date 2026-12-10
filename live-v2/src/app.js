@@ -119,7 +119,7 @@ async function responder({ pergunta, req, env, limites, teto, maxVis, enviar, cr
       const saida = lerSaidaFinal(texto, marcas);   // JSON cortado (max_tokens) ou fora do formato → fica error
       if (saida) {
         const v = conferirV2(saida, hits.map((h) => h.id));
-        fim = { ...fim, outcome: v.outcome, resposta: v.resposta, citacoes: v.citacoes, conferido: v.conferido };
+        fim = { ...fim, outcome: v.outcome, resposta: v.resposta, citacoes: v.citacoes, conferido: v.conferido, motivo: v.motivo };
       }
     }
   } catch {
@@ -128,7 +128,9 @@ async function responder({ pergunta, req, env, limites, teto, maxVis, enviar, cr
   } finally {
     await limites.registrar(d, usd, reservaUsd);
   }
-  await enviar('final', { outcome: fim.outcome, resposta: fim.resposta, citacoes: fim.citacoes, conferido: fim.conferido, ms: agora() - t0, usd: +usd.toFixed(4), modelo: fim.modelo, versao: VERSAO });
+  // `motivo` só em citation_failed (adendo do contrato): fora_da_busca | sem_citacao | longa_demais
+  await enviar('final', { outcome: fim.outcome, resposta: fim.resposta, citacoes: fim.citacoes, conferido: fim.conferido, ms: agora() - t0, usd: +usd.toFixed(4), modelo: fim.modelo, versao: VERSAO,
+    ...(fim.outcome === 'citation_failed' ? { motivo: fim.motivo } : {}) });
 }
 
 // busca: o objeto de busca.js ({metodo, provedor, buscar}); trocar a busca é trocar esse objeto, nada aqui muda.
