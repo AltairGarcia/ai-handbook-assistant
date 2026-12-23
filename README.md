@@ -31,13 +31,13 @@ As mesmas 50 perguntas, no mesmo dia, com [regras publicadas antes](evals/heldou
 | Rodada 2 | 30 | 2 | 10 | | |
 | Rodada 3 | 30 | 2 | 10 | | |
 | Claude Sonnet 5.6 | 30 | 1 | 11 | 2,8 s | US$ 0,0069 |
-| Claude Haiku 5.5 | 30 | 1 | 11 | 1,5 s | US$ 0,0003 |
+| Claude Haiku 5.5 | 30 | 1 | 11 | 1,5 s | US$ 0,00034 |
 
 - **Constância:** as 39 com resposta terminaram igual nas três rodadas. O que mudou foi uma das 11 sem resposta: perguntada sobre o limite de horas por semana, ela recusou na primeira e, nas outras duas, disse que os trechos não trazem o limite, mas seguiu com regras vizinhas e ganhou o selo.
 - **Outros modelos:** os três acertam as mesmas 30. O artigo certo só estava entre os 3 trechos em 31 das 39, então quem limita o acerto aqui é a busca, não o modelo.
 - **O que isto não diz:** se as frases do modelo barato são tão boas. A conta olha o artigo citado, não o texto. Por isso o modelo no ar não mudou.
 
-Rodou com o código [`498ed75`](https://github.com/AltairGarcia/ai-handbook-assistant/tree/498ed75); um teste mostra que o pedido à IA continua o mesmo. Nos outros modelos, sem o modelo reserva. Custo pela [tabela oficial](https://platform.claude.com/docs/en/about-claude/pricing) de 23/12/2026, com os tokens de cada resposta. Dados: [constância](evals/results/2026-12-23-constancia.txt), [modelos](evals/results/2026-12-23-modelos.txt). No arquivo dos modelos, o campo `usd` usa o preço do modelo do ar; vale o campo `tokens`.
+Rodou com o código [`498ed75`](https://github.com/AltairGarcia/ai-handbook-assistant/tree/498ed75); um teste mostra que o pedido à IA continua o mesmo. Nos outros modelos, sem o modelo reserva. Custo pela [tabela oficial](https://platform.claude.com/docs/en/about-claude/pricing) de 23/12/2026, com os tokens de cada resposta. Dados: [constância](evals/results/2026-12-23-constancia.txt), [modelos](evals/results/2026-12-23-modelos.txt). No arquivo dos modelos, o campo `usd` usa o preço do modelo do ar mais 25%; vale o campo `tokens`.
 
 ## O caminho de uma pergunta
 

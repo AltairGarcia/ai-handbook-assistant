@@ -3,7 +3,7 @@
 O que foi decidido, por quê e o que mudaria a decisão. Mais recente primeiro.
 
 ## 10. Não trocar ainda para o modelo mais barato · 23/12/2026
-- **Medido:** nas 50 perguntas novas, Claude Opus 5.5 (no ar), Sonnet 5.6 e Haiku 5.5 acertaram o artigo nas mesmas 30 de 39. O Haiku custou cerca de 40 vezes menos e levou perto da metade do tempo.
+- **Medido:** nas 50 perguntas novas, Claude Opus 5.5 (no ar), Sonnet 5.6 e Haiku 5.5 acertaram o artigo nas mesmas 30 de 39. O Haiku custou cerca de 35 vezes menos e levou perto da metade do tempo.
 - **Decisão:** manter o modelo no ar.
 - **Por quê:** a conta olha só o artigo citado. Não sei se as frases do modelo barato são tão boas. E as regras, publicadas antes, dizem que estas perguntas não servem para escolher.
 - **O que aprendi:** o artigo certo só estava entre os 3 trechos em 31 das 39. Para acertar mais, o caminho é a busca, não um modelo mais caro.
