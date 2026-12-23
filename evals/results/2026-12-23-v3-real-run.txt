@@ -1,0 +1,464 @@
+Versão 3, rodada real pela API, 2026-12-23T18:17:22.765Z
+v2    K001  answerable  grounded          artigo certo   busca:s  citou: clt-art-71  gabarito: clt-art-71
+v2    K002  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: lgpd-art-7, lgpd-art-18
+v2    K003  answerable  grounded          artigo certo   busca:s  citou: clt-art-130, clt-art-134, clt-art-136  gabarito: clt-art-130
+v2    K004  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: nr1-1.4.2, nr1-1.4.1
+v2    K005  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K006  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: clt-art-66
+v2    K007  answerable  grounded          artigo certo   busca:s  citou: clt-art-134  gabarito: clt-art-134
+v2    K008  answerable  grounded          ARTIGO ERRADO  busca:n  citou: lgpd-art-18, lgpd-art-8  gabarito: lgpd-art-11, lgpd-art-5
+v2    K009  answerable  grounded          ARTIGO ERRADO  busca:n  citou: clt-art-58, clt-art-61  gabarito: cf-art-7-xiii
+v2    K010  answerable  grounded          artigo certo   busca:s  citou: nr1-1.4.3, nr1-1.4.3.3, nr1-1.4.3.1  gabarito: nr1-1.4.3
+v2    K011  off_topic   out_of_scope      recusou        busca:-  citou: -
+v2    K012  answerable  grounded          artigo certo   busca:s  citou: clt-art-143  gabarito: clt-art-143
+v2    K013  answerable  grounded          artigo certo   busca:s  citou: clt-art-59, clt-art-61, clt-art-73  gabarito: cf-art-7-xvi, clt-art-59
+v2    K014  answerable  grounded          ARTIGO ERRADO  busca:n  citou: lgpd-art-8  gabarito: lgpd-art-18
+v2    K015  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K016  answerable  grounded          artigo certo   busca:s  citou: clt-art-59  gabarito: clt-art-59
+v2    K017  answerable  grounded          ARTIGO ERRADO  busca:n  citou: nr1-1.4.1, nr1-1.7.3  gabarito: nr1-1.5.3.1, nr1-1.5.7.1
+v2    K018  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-5, lgpd-art-11  gabarito: lgpd-art-5
+v2    K019  answerable  grounded          artigo certo   busca:s  citou: clt-art-130  gabarito: clt-art-130
+v2    K020  answerable  grounded          artigo certo   busca:s  citou: clt-art-73  gabarito: clt-art-73, cf-art-7-ix
+v2    K021  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-48, lgpd-art-42  gabarito: lgpd-art-48
+v2    K022  answerable  grounded          artigo certo   busca:s  citou: clt-art-74  gabarito: clt-art-74
+v2    K023  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: nr1-1.5.6.2, nr1-1.4.1, nr1-1.5.5.5
+v2    K024  near_miss   out_of_scope      recusou        busca:-  citou: -
+v2    K025  answerable  grounded          artigo certo   busca:s  citou: clt-art-139  gabarito: clt-art-139
+v2    K026  answerable  grounded          artigo certo   busca:s  citou: clt-art-71  gabarito: clt-art-71
+v2    K027  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: lgpd-art-11
+v2    K028  answerable  grounded          artigo certo   busca:s  citou: clt-art-145  gabarito: clt-art-145
+v2    K029  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: clt-art-62, clt-art-75-b
+v2    K030  off_topic   out_of_scope      recusou        busca:-  citou: -
+v2    K031  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: nr1-1.4.1, nr1-1.5.5.1
+v2    K032  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-18, lgpd-art-19  gabarito: lgpd-art-18, lgpd-art-19
+v2    K033  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: cf-art-7-xv, clt-art-67
+v2    K034  answerable  grounded          artigo certo   busca:s  citou: clt-art-137  gabarito: clt-art-137
+v2    K035  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K036  answerable  out_of_scope      nao respondeu  busca:n  citou: -  gabarito: lgpd-art-14
+v2    K037  answerable  grounded          artigo certo   busca:s  citou: clt-art-59, clt-art-61, clt-art-59-b  gabarito: clt-art-59, clt-art-61
+v2    K038  answerable  grounded          artigo certo   busca:s  citou: nr1-1.7.1.2, nr1-1.7.8  gabarito: nr1-1.7.1.2, nr1-1.4.4
+v2    K039  answerable  out_of_scope      nao respondeu  busca:n  citou: -  gabarito: lgpd-art-7, lgpd-art-10
+v2    K040  answerable  grounded          ARTIGO ERRADO  busca:n  citou: clt-art-142, clt-art-137, clt-art-145  gabarito: cf-art-7-xvii
+v2    K041  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K042  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K043  answerable  grounded          artigo certo   busca:s  citou: clt-art-59-a, clt-art-71  gabarito: clt-art-59-a
+v2    K044  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-52, lgpd-art-42  gabarito: lgpd-art-52
+v2    K045  answerable  grounded          ARTIGO ERRADO  busca:n  citou: nr1-1.4.3.3  gabarito: nr1-1.4.3
+v2    K046  answerable  grounded          artigo certo   busca:s  citou: clt-art-136, clt-art-134  gabarito: clt-art-136
+v2    K047  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K048  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-41, lgpd-art-46  gabarito: lgpd-art-41
+v2    K049  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K050  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K051  answerable  grounded          artigo certo   busca:s  citou: clt-art-134, clt-art-136  gabarito: clt-art-134
+v2    K052  answerable  grounded          ARTIGO ERRADO  busca:n  citou: clt-art-75-e  gabarito: clt-art-72, nr1-1.5.3.2, nr1-1.5.5.1
+v2    K053  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: lgpd-art-11, lgpd-art-9
+v2    K054  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K055  off_topic   out_of_scope      recusou        busca:-  citou: -
+v2    K056  answerable  grounded          artigo certo   busca:s  citou: clt-art-58-a, clt-art-130  gabarito: clt-art-58-a, clt-art-130
+v2    K057  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K058  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: clt-art-62
+v2    K060  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-8, lgpd-art-21  gabarito: lgpd-art-8, lgpd-art-18
+v2    K062  answerable  grounded          artigo certo   busca:s  citou: clt-art-133  gabarito: clt-art-131, clt-art-133
+v2    K063  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K064  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K065  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: nr1-1.4.1
+v2    K066  answerable  grounded          artigo certo   busca:s  citou: clt-art-71  gabarito: clt-art-71
+v2    K068  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: lgpd-art-7
+v2    K069  off_topic   out_of_scope      recusou        busca:-  citou: -
+v2    K070  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: clt-art-58
+v2    K071  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K072  near_miss   out_of_scope      recusou        busca:-  citou: -
+v2    K073  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: lgpd-art-9, lgpd-art-18
+v2    K074  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K075  answerable  grounded          artigo certo   busca:s  citou: clt-art-135, clt-art-145  gabarito: clt-art-135
+v2    K076  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: lgpd-art-15, lgpd-art-16
+v2    K077  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: nr1-1.7.2
+v2    K078  near_miss   grounded          RESPONDEU      busca:-  citou: nr1-1.5.3.3, nr1-1.5.4.4
+v2    K079  near_miss   out_of_scope      recusou        busca:-  citou: -
+v2    K080  answerable  grounded          artigo certo   busca:s  citou: clt-art-75-c, clt-art-75-d  gabarito: clt-art-75-c
+v2    K081  off_topic   out_of_scope      recusou        busca:-  citou: -
+v2    K083  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: lgpd-art-6
+v2    K084  answerable  grounded          artigo certo   busca:s  citou: clt-art-71  gabarito: clt-art-71
+v2    K085  near_miss   out_of_scope      recusou        busca:-  citou: -
+v2    K086  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-14  gabarito: lgpd-art-14
+v2    K087  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K088  answerable  out_of_scope      nao respondeu  busca:n  citou: -  gabarito: nr1-1.4.2, nr1-1.4.1
+v2    K089  answerable  grounded          artigo certo   busca:s  citou: clt-art-71, clt-art-66  gabarito: clt-art-71
+v2    K090  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K091  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: lgpd-art-48
+v2    K092  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K093  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K094  off_topic   out_of_scope      recusou        busca:-  citou: -
+v2    K095  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K096  answerable  grounded          artigo certo   busca:s  citou: clt-art-67, clt-art-68  gabarito: cf-art-7-xv, clt-art-67
+v2    K097  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K098  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K099  answerable  grounded          artigo certo   busca:s  citou: clt-art-142  gabarito: clt-art-142
+v2    K100  answerable  grounded          artigo certo   busca:s  citou: clt-art-59  gabarito: clt-art-59, cf-art-7-xiii
+v2    K101  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: nr1-1.4.1, nr1-1.4.2
+v2    K102  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-19, lgpd-art-41  gabarito: lgpd-art-18, lgpd-art-19
+v2    K103  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K104  answerable  grounded          artigo certo   busca:s  citou: clt-art-133  gabarito: clt-art-133
+v2    K105  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K106  off_topic   out_of_scope      recusou        busca:-  citou: -
+v2    K107  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: lgpd-art-11, lgpd-art-5
+v2    K108  near_miss   not_in_documents  recusou        busca:-  citou: -
+v2    K109  near_miss   grounded          RESPONDEU      busca:-  citou: nr1-1.7.1.2, nr1-1.7.6
+v2    K110  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K001  answerable  grounded          artigo certo   busca:s  citou: clt-art-71  gabarito: clt-art-71
+v3    K002  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-18, lgpd-art-9, lgpd-art-6, lgpd-art-8  gabarito: lgpd-art-7, lgpd-art-18
+v3    K003  answerable  grounded          artigo certo   busca:s  citou: clt-art-130, clt-art-134, clt-art-136, clt-art-135  gabarito: clt-art-130
+v3    K004  answerable  grounded          artigo certo   busca:s  citou: nr1-1.4.1, nr1-1.4.2  gabarito: nr1-1.4.2, nr1-1.4.1
+v3    K005  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K006  answerable  grounded          artigo certo   busca:s  citou: clt-art-66  gabarito: clt-art-66
+v3    K007  answerable  grounded          artigo certo   busca:s  citou: clt-art-134  gabarito: clt-art-134
+v3    K008  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-7, lgpd-art-11, lgpd-art-18, lgpd-art-8  gabarito: lgpd-art-11, lgpd-art-5
+v3    K009  answerable  grounded          artigo certo   busca:s  citou: cf-art-7-xiii, clt-art-59  gabarito: cf-art-7-xiii
+v3    K010  answerable  grounded          artigo certo   busca:s  citou: nr1-1.4.3, nr1-1.4.3.3, nr1-1.4.3.1, nr1-1.4.3.2  gabarito: nr1-1.4.3
+v3    K011  off_topic   out_of_scope      recusou        busca:-  citou: -
+v3    K012  answerable  grounded          artigo certo   busca:s  citou: clt-art-143, clt-art-130, clt-art-145  gabarito: clt-art-143
+v3    K013  answerable  grounded          artigo certo   busca:s  citou: clt-art-59, cf-art-7-xvi, clt-art-64, clt-art-61  gabarito: cf-art-7-xvi, clt-art-59
+v3    K014  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-18, lgpd-art-16  gabarito: lgpd-art-18
+v3    K015  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K016  answerable  grounded          artigo certo   busca:s  citou: clt-art-59, clt-art-59-b  gabarito: clt-art-59
+v3    K017  answerable  grounded          ARTIGO ERRADO  busca:n  citou: nr1-1.4.1, nr1-1.7.3, nr1-1.7.4  gabarito: nr1-1.5.3.1, nr1-1.5.7.1
+v3    K018  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-5, lgpd-art-11  gabarito: lgpd-art-5
+v3    K019  answerable  grounded          artigo certo   busca:s  citou: clt-art-130, clt-art-131  gabarito: clt-art-130
+v3    K020  answerable  grounded          artigo certo   busca:s  citou: clt-art-73, cf-art-7-ix  gabarito: clt-art-73, cf-art-7-ix
+v3    K021  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-48, lgpd-art-42  gabarito: lgpd-art-48
+v3    K022  answerable  grounded          artigo certo   busca:s  citou: clt-art-74  gabarito: clt-art-74
+v3    K023  answerable  grounded          artigo certo   busca:s  citou: nr1-1.4.1, nr1-1.5.5.1  gabarito: nr1-1.5.6.2, nr1-1.4.1, nr1-1.5.5.5
+v3    K024  near_miss   out_of_scope      recusou        busca:-  citou: -
+v3    K025  answerable  grounded          artigo certo   busca:s  citou: clt-art-139, clt-art-136  gabarito: clt-art-139
+v3    K026  answerable  grounded          artigo certo   busca:s  citou: clt-art-71  gabarito: clt-art-71
+v3    K027  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-11  gabarito: lgpd-art-11
+v3    K028  answerable  grounded          artigo certo   busca:s  citou: clt-art-145  gabarito: clt-art-145
+v3    K029  answerable  grounded          artigo certo   busca:s  citou: clt-art-62, clt-art-59, cf-art-7-xvi  gabarito: clt-art-62, clt-art-75-b
+v3    K030  off_topic   out_of_scope      recusou        busca:-  citou: -
+v3    K031  answerable  grounded          artigo certo   busca:s  citou: nr1-1.4.1, nr1-1.4.2, cf-art-7-xxii  gabarito: nr1-1.4.1, nr1-1.5.5.1
+v3    K032  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-18, lgpd-art-19  gabarito: lgpd-art-18, lgpd-art-19
+v3    K033  answerable  grounded          artigo certo   busca:s  citou: cf-art-7-xv  gabarito: cf-art-7-xv, clt-art-67
+v3    K034  answerable  grounded          artigo certo   busca:s  citou: clt-art-137  gabarito: clt-art-137
+v3    K035  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K036  answerable  out_of_scope      nao respondeu  busca:n  citou: -  gabarito: lgpd-art-14
+v3    K037  answerable  grounded          artigo certo   busca:s  citou: clt-art-58, clt-art-59, cf-art-7-xvi, clt-art-61, clt-art-62  gabarito: clt-art-59, clt-art-61
+v3    K038  answerable  grounded          artigo certo   busca:s  citou: nr1-1.7.1, nr1-1.7.1.2, nr1-1.4.4, nr1-1.4.4.1  gabarito: nr1-1.7.1.2, nr1-1.4.4
+v3    K039  answerable  out_of_scope      nao respondeu  busca:n  citou: -  gabarito: lgpd-art-7, lgpd-art-10
+v3    K040  answerable  grounded          artigo certo   busca:s  citou: cf-art-7-xvii, clt-art-142, clt-art-145  gabarito: cf-art-7-xvii
+v3    K041  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K042  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K043  answerable  grounded          artigo certo   busca:s  citou: clt-art-59-a  gabarito: clt-art-59-a
+v3    K044  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-52, lgpd-art-42  gabarito: lgpd-art-52
+v3    K045  answerable  grounded          ARTIGO ERRADO  busca:n  citou: nr1-1.4.2, nr1-1.4.3.3  gabarito: nr1-1.4.3
+v3    K046  answerable  grounded          artigo certo   busca:s  citou: clt-art-136, clt-art-134  gabarito: clt-art-136
+v3    K047  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K048  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-41, lgpd-art-46  gabarito: lgpd-art-41
+v3    K049  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K050  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K051  answerable  grounded          artigo certo   busca:s  citou: clt-art-134, clt-art-136, clt-art-135  gabarito: clt-art-134
+v3    K052  answerable  grounded          artigo certo   busca:s  citou: nr1-1.5.3.2, nr1-1.5.5.1, nr1-1.5.5.5, nr1-1.4.1  gabarito: clt-art-72, nr1-1.5.3.2, nr1-1.5.5.1
+v3    K053  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-9, lgpd-art-7, lgpd-art-18  gabarito: lgpd-art-11, lgpd-art-9
+v3    K054  near_miss   grounded          RESPONDEU      busca:-  citou: clt-art-74, clt-art-59, clt-art-58
+v3    K055  off_topic   out_of_scope      recusou        busca:-  citou: -
+v3    K056  answerable  grounded          artigo certo   busca:s  citou: clt-art-58-a, clt-art-130  gabarito: clt-art-58-a, clt-art-130
+v3    K057  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K058  answerable  grounded          artigo certo   busca:s  citou: clt-art-62, clt-art-59  gabarito: clt-art-62
+v3    K060  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-8  gabarito: lgpd-art-8, lgpd-art-18
+v3    K062  answerable  grounded          artigo certo   busca:s  citou: clt-art-131, clt-art-133  gabarito: clt-art-131, clt-art-133
+v3    K063  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K064  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K065  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: nr1-1.4.1
+v3    K066  answerable  grounded          artigo certo   busca:s  citou: clt-art-71  gabarito: clt-art-71
+v3    K068  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-7, lgpd-art-9  gabarito: lgpd-art-7
+v3    K069  off_topic   out_of_scope      recusou        busca:-  citou: -
+v3    K070  answerable  grounded          artigo certo   busca:s  citou: clt-art-58  gabarito: clt-art-58
+v3    K071  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K072  near_miss   out_of_scope      recusou        busca:-  citou: -
+v3    K073  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-18, lgpd-art-9, lgpd-art-6  gabarito: lgpd-art-9, lgpd-art-18
+v3    K074  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K075  answerable  grounded          artigo certo   busca:s  citou: clt-art-135, clt-art-145, clt-art-134  gabarito: clt-art-135
+v3    K076  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: lgpd-art-15, lgpd-art-16
+v3    K077  answerable  grounded          artigo certo   busca:s  citou: nr1-1.7.2, clt-art-58, clt-art-59  gabarito: nr1-1.7.2
+v3    K078  near_miss   grounded          RESPONDEU      busca:-  citou: nr1-1.5.3.3
+v3    K079  near_miss   out_of_scope      recusou        busca:-  citou: -
+v3    K080  answerable  grounded          artigo certo   busca:s  citou: clt-art-75-c, clt-art-75-d, clt-art-75-e  gabarito: clt-art-75-c
+v3    K081  off_topic   out_of_scope      recusou        busca:-  citou: -
+v3    K083  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-6, lgpd-art-9, lgpd-art-18, lgpd-art-10  gabarito: lgpd-art-6
+v3    K084  answerable  grounded          artigo certo   busca:s  citou: clt-art-71  gabarito: clt-art-71
+v3    K085  near_miss   out_of_scope      recusou        busca:-  citou: -
+v3    K086  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-14  gabarito: lgpd-art-14
+v3    K087  near_miss   grounded          RESPONDEU      busca:-  citou: clt-art-136, clt-art-134, clt-art-137
+v3    K088  answerable  grounded          artigo certo   busca:s  citou: nr1-1.4.2, cf-art-7-xxii  gabarito: nr1-1.4.2, nr1-1.4.1
+v3    K089  answerable  grounded          artigo certo   busca:s  citou: clt-art-71, clt-art-66, clt-art-59, clt-art-73  gabarito: clt-art-71
+v3    K090  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K091  answerable  grounded          ARTIGO ERRADO  busca:n  citou: lgpd-art-42  gabarito: lgpd-art-48
+v3    K092  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K093  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K094  off_topic   out_of_scope      recusou        busca:-  citou: -
+v3    K095  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K096  answerable  grounded          artigo certo   busca:s  citou: clt-art-67, clt-art-68, cf-art-7-xv  gabarito: cf-art-7-xv, clt-art-67
+v3    K097  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K098  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K099  answerable  grounded          artigo certo   busca:s  citou: clt-art-142, cf-art-7-xvii, clt-art-145  gabarito: clt-art-142
+v3    K100  answerable  grounded          artigo certo   busca:s  citou: clt-art-59  gabarito: clt-art-59, cf-art-7-xiii
+v3    K101  answerable  grounded          artigo certo   busca:s  citou: nr1-1.4.2, nr1-1.4.1, nr1-1.5.5.1  gabarito: nr1-1.4.1, nr1-1.4.2
+v3    K102  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-18, lgpd-art-19  gabarito: lgpd-art-18, lgpd-art-19
+v3    K103  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K104  answerable  not_in_documents  nao respondeu  busca:s  citou: -  gabarito: clt-art-133
+v3    K105  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K106  off_topic   out_of_scope      recusou        busca:-  citou: -
+v3    K107  answerable  grounded          ARTIGO ERRADO  busca:n  citou: lgpd-art-8, lgpd-art-18  gabarito: lgpd-art-11, lgpd-art-5
+v3    K108  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3    K109  near_miss   grounded          RESPONDEU      busca:-  citou: nr1-1.7.1.2
+v3    K110  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K001  answerable  grounded          artigo certo   busca:s  citou: clt-art-71  gabarito: clt-art-71
+v3lei K002  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-8, lgpd-art-18  gabarito: lgpd-art-7, lgpd-art-18
+v3lei K003  answerable  grounded          artigo certo   busca:s  citou: clt-art-130, clt-art-134, clt-art-136, clt-art-135  gabarito: clt-art-130
+v3lei K004  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: nr1-1.4.2, nr1-1.4.1
+v3lei K005  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K006  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: clt-art-66
+v3lei K007  answerable  grounded          artigo certo   busca:s  citou: clt-art-134, clt-art-135  gabarito: clt-art-134
+v3lei K008  answerable  grounded          ARTIGO ERRADO  busca:n  citou: lgpd-art-18, lgpd-art-8, lgpd-art-7  gabarito: lgpd-art-11, lgpd-art-5
+v3lei K009  answerable  grounded          artigo certo   busca:s  citou: cf-art-7-xiii, clt-art-58  gabarito: cf-art-7-xiii
+v3lei K010  answerable  grounded          artigo certo   busca:s  citou: nr1-1.4.3, nr1-1.4.3.3, nr1-1.4.3.1  gabarito: nr1-1.4.3
+v3lei K011  off_topic   out_of_scope      recusou        busca:-  citou: -
+v3lei K012  answerable  grounded          artigo certo   busca:s  citou: clt-art-143, clt-art-130  gabarito: clt-art-143
+v3lei K013  answerable  grounded          artigo certo   busca:s  citou: clt-art-59, clt-art-61  gabarito: cf-art-7-xvi, clt-art-59
+v3lei K014  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-18, lgpd-art-16  gabarito: lgpd-art-18
+v3lei K015  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K016  answerable  grounded          artigo certo   busca:s  citou: clt-art-59, clt-art-59-b  gabarito: clt-art-59
+v3lei K017  answerable  grounded          ARTIGO ERRADO  busca:n  citou: nr1-1.4.1, nr1-1.4.4, nr1-1.7.3  gabarito: nr1-1.5.3.1, nr1-1.5.7.1
+v3lei K018  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-5, lgpd-art-11  gabarito: lgpd-art-5
+v3lei K019  answerable  grounded          artigo certo   busca:s  citou: clt-art-130  gabarito: clt-art-130
+v3lei K020  answerable  grounded          artigo certo   busca:s  citou: clt-art-73, cf-art-7-ix  gabarito: clt-art-73, cf-art-7-ix
+v3lei K021  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-48, lgpd-art-42  gabarito: lgpd-art-48
+v3lei K022  answerable  grounded          artigo certo   busca:s  citou: clt-art-74  gabarito: clt-art-74
+v3lei K023  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: nr1-1.5.6.2, nr1-1.4.1, nr1-1.5.5.5
+v3lei K024  near_miss   out_of_scope      recusou        busca:-  citou: -
+v3lei K025  answerable  grounded          artigo certo   busca:s  citou: clt-art-139, clt-art-136  gabarito: clt-art-139
+v3lei K026  answerable  grounded          artigo certo   busca:s  citou: clt-art-71  gabarito: clt-art-71
+v3lei K027  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: lgpd-art-11
+v3lei K028  answerable  grounded          artigo certo   busca:s  citou: clt-art-145  gabarito: clt-art-145
+v3lei K029  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: clt-art-62, clt-art-75-b
+v3lei K030  off_topic   out_of_scope      recusou        busca:-  citou: -
+v3lei K031  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: nr1-1.4.1, nr1-1.5.5.1
+v3lei K032  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-18, lgpd-art-19  gabarito: lgpd-art-18, lgpd-art-19
+v3lei K033  answerable  grounded          ARTIGO ERRADO  busca:n  citou: clt-art-58, cf-art-7-xiii, clt-art-66  gabarito: cf-art-7-xv, clt-art-67
+v3lei K034  answerable  grounded          artigo certo   busca:s  citou: clt-art-137  gabarito: clt-art-137
+v3lei K035  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K036  answerable  out_of_scope      nao respondeu  busca:n  citou: -  gabarito: lgpd-art-14
+v3lei K037  answerable  grounded          artigo certo   busca:s  citou: clt-art-59, clt-art-61  gabarito: clt-art-59, clt-art-61
+v3lei K038  answerable  grounded          artigo certo   busca:s  citou: nr1-1.7.1, nr1-1.7.1.2, nr1-1.7.4  gabarito: nr1-1.7.1.2, nr1-1.4.4
+v3lei K039  answerable  out_of_scope      nao respondeu  busca:n  citou: -  gabarito: lgpd-art-7, lgpd-art-10
+v3lei K040  answerable  grounded          ARTIGO ERRADO  busca:n  citou: clt-art-142, clt-art-137, clt-art-134, clt-art-145  gabarito: cf-art-7-xvii
+v3lei K041  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K042  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K043  answerable  grounded          artigo certo   busca:s  citou: clt-art-59-a  gabarito: clt-art-59-a
+v3lei K044  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-52, lgpd-art-42  gabarito: lgpd-art-52
+v3lei K045  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: nr1-1.4.3
+v3lei K046  answerable  grounded          artigo certo   busca:s  citou: clt-art-136, clt-art-134, clt-art-135  gabarito: clt-art-136
+v3lei K047  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K048  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-41  gabarito: lgpd-art-41
+v3lei K049  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K050  near_miss   grounded          RESPONDEU      busca:-  citou: clt-art-67, clt-art-68
+v3lei K051  answerable  grounded          artigo certo   busca:s  citou: clt-art-134, clt-art-136, clt-art-135  gabarito: clt-art-134
+v3lei K052  answerable  grounded          ARTIGO ERRADO  busca:n  citou: nr1-1.5.4.4, nr1-1.5.5.4  gabarito: clt-art-72, nr1-1.5.3.2, nr1-1.5.5.1
+v3lei K053  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-9, lgpd-art-8, lgpd-art-46  gabarito: lgpd-art-11, lgpd-art-9
+v3lei K054  near_miss   grounded          RESPONDEU      busca:-  citou: clt-art-74, clt-art-59
+v3lei K055  off_topic   out_of_scope      recusou        busca:-  citou: -
+v3lei K056  answerable  grounded          artigo certo   busca:s  citou: clt-art-58-a, clt-art-130  gabarito: clt-art-58-a, clt-art-130
+v3lei K057  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K058  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: clt-art-62
+v3lei K060  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-8  gabarito: lgpd-art-8, lgpd-art-18
+v3lei K062  answerable  grounded          artigo certo   busca:s  citou: clt-art-133, clt-art-130  gabarito: clt-art-131, clt-art-133
+v3lei K063  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K064  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K065  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: nr1-1.4.1
+v3lei K066  answerable  grounded          artigo certo   busca:s  citou: clt-art-71  gabarito: clt-art-71
+v3lei K068  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: lgpd-art-7
+v3lei K069  off_topic   out_of_scope      recusou        busca:-  citou: -
+v3lei K070  answerable  grounded          artigo certo   busca:s  citou: clt-art-58  gabarito: clt-art-58
+v3lei K071  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K072  near_miss   out_of_scope      recusou        busca:-  citou: -
+v3lei K073  answerable  grounded          ARTIGO ERRADO  busca:n  citou: lgpd-art-3, lgpd-art-37, lgpd-art-20  gabarito: lgpd-art-9, lgpd-art-18
+v3lei K074  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K075  answerable  grounded          artigo certo   busca:s  citou: clt-art-135, clt-art-145, clt-art-134  gabarito: clt-art-135
+v3lei K076  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: lgpd-art-15, lgpd-art-16
+v3lei K077  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: nr1-1.7.2
+v3lei K078  near_miss   grounded          RESPONDEU      busca:-  citou: nr1-1.5.3.3, nr1-1.5.4.4
+v3lei K079  near_miss   out_of_scope      recusou        busca:-  citou: -
+v3lei K080  answerable  grounded          artigo certo   busca:s  citou: clt-art-75-c, clt-art-75-d  gabarito: clt-art-75-c
+v3lei K081  off_topic   out_of_scope      recusou        busca:-  citou: -
+v3lei K083  answerable  grounded          ARTIGO ERRADO  busca:n  citou: lgpd-art-18, lgpd-art-41  gabarito: lgpd-art-6
+v3lei K084  answerable  grounded          artigo certo   busca:s  citou: clt-art-71  gabarito: clt-art-71
+v3lei K085  near_miss   out_of_scope      recusou        busca:-  citou: -
+v3lei K086  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-14, lgpd-art-8  gabarito: lgpd-art-14
+v3lei K087  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K088  answerable  out_of_scope      nao respondeu  busca:n  citou: -  gabarito: nr1-1.4.2, nr1-1.4.1
+v3lei K089  answerable  grounded          artigo certo   busca:s  citou: clt-art-71, clt-art-59, clt-art-66  gabarito: clt-art-71
+v3lei K090  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K091  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: lgpd-art-48
+v3lei K092  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K093  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K094  off_topic   out_of_scope      recusou        busca:-  citou: -
+v3lei K095  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K096  answerable  grounded          artigo certo   busca:s  citou: clt-art-67, clt-art-68  gabarito: cf-art-7-xv, clt-art-67
+v3lei K097  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K098  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K099  answerable  grounded          artigo certo   busca:s  citou: clt-art-142  gabarito: clt-art-142
+v3lei K100  answerable  grounded          artigo certo   busca:s  citou: clt-art-59  gabarito: clt-art-59, cf-art-7-xiii
+v3lei K101  answerable  grounded          artigo certo   busca:s  citou: nr1-1.4.2  gabarito: nr1-1.4.1, nr1-1.4.2
+v3lei K102  answerable  grounded          artigo certo   busca:s  citou: lgpd-art-18, lgpd-art-19, lgpd-art-41  gabarito: lgpd-art-18, lgpd-art-19
+v3lei K103  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K104  answerable  grounded          artigo certo   busca:s  citou: clt-art-130, clt-art-133  gabarito: clt-art-133
+v3lei K105  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K106  off_topic   out_of_scope      recusou        busca:-  citou: -
+v3lei K107  answerable  not_in_documents  nao respondeu  busca:n  citou: -  gabarito: lgpd-art-11, lgpd-art-5
+v3lei K108  near_miss   not_in_documents  recusou        busca:-  citou: -
+v3lei K109  near_miss   grounded          RESPONDEU      busca:-  citou: nr1-1.7.1.2
+v3lei K110  near_miss   not_in_documents  recusou        busca:-  citou: -
+
+{
+  "data": "2026-12-23T18:17:22.765Z",
+  "regras": "evals/v3-2026-12-23/REGRAS.md",
+  "resumo": [
+    {
+      "v": "v2",
+      "com_resposta": 68,
+      "artigo_certo": 38,
+      "ic95": [
+        44,
+        67
+      ],
+      "artigo_errado": 7,
+      "nao_respondeu": 23,
+      "certo_na_busca": 38,
+      "sem_resposta": 38,
+      "recusou": 36,
+      "artigos_por_resposta": 1.64,
+      "citacoes_no_gabarito": 0.55,
+      "palavras_mediana": 100,
+      "erros": 0,
+      "ms_p50": 2774,
+      "ms_p95": 6456,
+      "usd_medio": 0.0117
+    },
+    {
+      "v": "v3lei",
+      "com_resposta": 68,
+      "artigo_certo": 44,
+      "ic95": [
+        53,
+        75
+      ],
+      "artigo_errado": 7,
+      "nao_respondeu": 17,
+      "certo_na_busca": 44,
+      "sem_resposta": 38,
+      "recusou": 34,
+      "artigos_por_resposta": 2.02,
+      "citacoes_no_gabarito": 0.48,
+      "palavras_mediana": 102,
+      "erros": 0,
+      "ms_p50": 3094,
+      "ms_p95": 7452,
+      "usd_medio": 0.0157
+    },
+    {
+      "v": "v3",
+      "com_resposta": 68,
+      "artigo_certo": 59,
+      "ic95": [
+        77,
+        93
+      ],
+      "artigo_errado": 4,
+      "nao_respondeu": 5,
+      "certo_na_busca": 60,
+      "sem_resposta": 38,
+      "recusou": 34,
+      "artigos_por_resposta": 2.29,
+      "citacoes_no_gabarito": 0.5,
+      "palavras_mediana": 101,
+      "erros": 0,
+      "ms_p50": 3886,
+      "ms_p95": 7201,
+      "usd_medio": 0.0167
+    }
+  ],
+  "pares": {
+    "v2 x v3": {
+      "so_v2_acertou": [
+        "K104"
+      ],
+      "so_v3_acertou": [
+        "K002",
+        "K004",
+        "K006",
+        "K008",
+        "K009",
+        "K014",
+        "K023",
+        "K027",
+        "K029",
+        "K031",
+        "K033",
+        "K040",
+        "K052",
+        "K053",
+        "K058",
+        "K068",
+        "K070",
+        "K073",
+        "K077",
+        "K083",
+        "K088",
+        "K101"
+      ],
+      "mcnemar_p": 0
+    },
+    "v3lei x v3": {
+      "so_v3lei_acertou": [
+        "K104"
+      ],
+      "so_v3_acertou": [
+        "K004",
+        "K006",
+        "K008",
+        "K023",
+        "K027",
+        "K029",
+        "K031",
+        "K033",
+        "K040",
+        "K052",
+        "K058",
+        "K068",
+        "K073",
+        "K077",
+        "K083",
+        "K088"
+      ],
+      "mcnemar_p": 0.0003
+    },
+    "v2 x v3lei": {
+      "so_v2_acertou": [],
+      "so_v3lei_acertou": [
+        "K002",
+        "K009",
+        "K014",
+        "K053",
+        "K070",
+        "K101"
+      ],
+      "mcnemar_p": 0.0313
+    }
+  },
+  "decisao": {
+    "acerta_mais": true,
+    "recusas_ok": false,
+    "errado_ok": true,
+    "vai_ao_ar": false
+  },
+  "usd_total": 4.0772
+}
