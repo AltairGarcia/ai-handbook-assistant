@@ -60,7 +60,7 @@ O que as somas não mostram: resposta errada com citação válida conta como re
 
 ## Rodar
 
-Precisa de Node 22.
+Precisa de Node 22.15 ou mais novo.
 
 ```bash
 npm test                          # todos os testes do repositório, sem chamar a IA
