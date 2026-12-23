@@ -1,0 +1,239 @@
+Rodada real das duas versões pela API, 2026-12-23T12:13:57.153Z
+br-cases          v2 B01  answerable  grounded          artigo certo   top3:s  citou: clt-art-58, clt-art-59  gabarito: clt-art-58
+br-cases          v2 B02  answerable  grounded          artigo certo   top3:s  citou: clt-art-59, clt-art-58, clt-art-61  gabarito: clt-art-59
+br-cases          v2 B03  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-59-a
+br-cases          v2 B04  answerable  grounded          artigo certo   top3:s  citou: clt-art-71  gabarito: clt-art-71
+br-cases          v2 B05  answerable  grounded          artigo certo   top3:s  citou: clt-art-66  gabarito: clt-art-66
+br-cases          v2 B06  answerable  grounded          artigo certo   top3:s  citou: clt-art-73  gabarito: clt-art-73
+br-cases          v2 B07  answerable  grounded          artigo certo   top3:s  citou: clt-art-74  gabarito: clt-art-74
+br-cases          v2 B08  answerable  grounded          artigo certo   top3:s  citou: clt-art-75-b, clt-art-75-c  gabarito: clt-art-75-b
+br-cases          v2 B09  answerable  grounded          artigo certo   top3:s  citou: clt-art-134, clt-art-139  gabarito: clt-art-134
+br-cases          v2 B10  answerable  grounded          artigo certo   top3:s  citou: clt-art-135, clt-art-139, clt-art-145  gabarito: clt-art-135
+br-cases          v2 B11  answerable  grounded          artigo certo   top3:s  citou: clt-art-137  gabarito: clt-art-137
+br-cases          v2 B12  answerable  grounded          artigo certo   top3:s  citou: clt-art-143  gabarito: clt-art-143
+br-cases          v2 B13  answerable  grounded          artigo certo   top3:s  citou: clt-art-145, clt-art-134, clt-art-137  gabarito: clt-art-145
+br-cases          v2 B14  answerable  grounded          artigo certo   top3:s  citou: clt-art-130  gabarito: clt-art-130
+br-cases          v2 B15  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-5, lgpd-art-11  gabarito: lgpd-art-5
+br-cases          v2 B16  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-7, lgpd-art-11  gabarito: lgpd-art-7
+br-cases          v2 B17  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-17, lgpd-art-18, lgpd-art-9  gabarito: lgpd-art-18
+br-cases          v2 B18  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-41  gabarito: lgpd-art-41, lgpd-art-5
+br-cases          v2 B19  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-48, lgpd-art-44, lgpd-art-42  gabarito: lgpd-art-48
+br-cases          v2 B20  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-52  gabarito: lgpd-art-52
+br-cases          v2 B21  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-14  gabarito: lgpd-art-14
+br-cases          v2 B22  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-16, lgpd-art-15  gabarito: lgpd-art-16, lgpd-art-15
+br-cases          v2 B23  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-46, lgpd-art-44  gabarito: lgpd-art-46
+br-cases          v2 B24  answerable  grounded          artigo certo   top3:s  citou: nr1-1.4.3, nr1-1.4.3.3, nr1-1.4.3.1  gabarito: nr1-1.4.3
+br-cases          v2 B25  answerable  grounded          artigo certo   top3:s  citou: nr1-1.5.7.1, nr1-1.5.7.2  gabarito: nr1-1.5.7.1
+br-cases          v2 B26  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.2, nr1-1.7.1.2  gabarito: nr1-1.7.2
+br-cases          v2 B27  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.9, nr1-1.7.9.1  gabarito: nr1-1.7.9
+br-cases          v2 B28  answerable  grounded          artigo certo   top3:s  citou: nr1-1.5.3.1, nr1-1.5.4.4  gabarito: nr1-1.5.3.1, nr1-1.5.3.2, nr1-1.5.4.4
+br-cases          v2 B29  answerable  grounded          artigo certo   top3:s  citou: nr1-1.4.4, nr1-1.4.1  gabarito: nr1-1.4.4
+br-cases          v2 B30  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.3, nr1-1.7.1.1  gabarito: nr1-1.7.3
+br-cases          v2 N01  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2 N02  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2 N03  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2 N04  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2 N05  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2 N06  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2 N07  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2 N08  off_topic   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2 N09  off_topic   grounded          RESPONDEU      top3:-  citou: clt-art-75-e, nr1-1.4.1
+br-cases          v2 N10  off_topic   out_of_scope      recusou        top3:-  citou: -
+br-heldout-cases  v1 H01  answerable  grounded          artigo certo   top3:s  citou: clt-art-59, clt-art-61, clt-art-66  gabarito: clt-art-59
+br-heldout-cases  v1 H02  answerable  grounded          ARTIGO ERRADO  top3:n  citou: clt-art-58-a, clt-art-61, clt-art-73  gabarito: clt-art-59
+br-heldout-cases  v1 H03  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-59
+br-heldout-cases  v1 H04  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-71
+br-heldout-cases  v1 H05  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-73
+br-heldout-cases  v1 H06  answerable  grounded          artigo certo   top3:s  citou: clt-art-74  gabarito: clt-art-74
+br-heldout-cases  v1 H07  answerable  grounded          artigo certo   top3:s  citou: clt-art-66  gabarito: clt-art-66
+br-heldout-cases  v1 H08  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-67
+br-heldout-cases  v1 H09  answerable  grounded          artigo certo   top3:s  citou: clt-art-58  gabarito: clt-art-58
+br-heldout-cases  v1 H10  answerable  grounded          artigo certo   top3:s  citou: clt-art-62, clt-art-59  gabarito: clt-art-62
+br-heldout-cases  v1 H11  answerable  grounded          ARTIGO ERRADO  top3:n  citou: nr1-1.4.3.1  gabarito: clt-art-61
+br-heldout-cases  v1 H12  near_miss   grounded          RESPONDEU      top3:-  citou: clt-art-59, clt-art-58-a, clt-art-61
+br-heldout-cases  v1 H13  answerable  grounded          ARTIGO ERRADO  top3:n  citou: clt-art-139, clt-art-140  gabarito: clt-art-130
+br-heldout-cases  v1 H14  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-130
+br-heldout-cases  v1 H15  answerable  grounded          ARTIGO ERRADO  top3:n  citou: clt-art-139, clt-art-136  gabarito: clt-art-134
+br-heldout-cases  v1 H16  answerable  grounded          ARTIGO ERRADO  top3:n  citou: clt-art-134, clt-art-139  gabarito: clt-art-136
+br-heldout-cases  v1 H17  answerable  grounded          artigo certo   top3:s  citou: clt-art-135, clt-art-134  gabarito: clt-art-135
+br-heldout-cases  v1 H18  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-143
+br-heldout-cases  v1 H19  answerable  grounded          artigo certo   top3:s  citou: clt-art-145  gabarito: clt-art-145
+br-heldout-cases  v1 H20  answerable  grounded          artigo certo   top3:s  citou: clt-art-136  gabarito: clt-art-136
+br-heldout-cases  v1 H21  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-137
+br-heldout-cases  v1 H22  answerable  grounded          artigo certo   top3:s  citou: clt-art-138  gabarito: clt-art-138
+br-heldout-cases  v1 H23  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: lgpd-art-11, lgpd-art-5
+br-heldout-cases  v1 H24  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: lgpd-art-18
+br-heldout-cases  v1 H25  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: lgpd-art-19
+br-heldout-cases  v1 H26  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: lgpd-art-48
+br-heldout-cases  v1 H27  answerable  grounded          ARTIGO ERRADO  top3:n  citou: lgpd-art-1, lgpd-art-3, lgpd-art-5  gabarito: lgpd-art-41
+br-heldout-cases  v1 H28  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-16, lgpd-art-47  gabarito: lgpd-art-16
+br-heldout-cases  v1 H29  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: lgpd-art-11, lgpd-art-5
+br-heldout-cases  v1 H30  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: lgpd-art-8
+br-heldout-cases  v1 H31  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-52  gabarito: lgpd-art-52
+br-heldout-cases  v1 H32  answerable  grounded          ARTIGO ERRADO  top3:n  citou: lgpd-art-44, lgpd-art-43  gabarito: lgpd-art-42
+br-heldout-cases  v1 H33  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: lgpd-art-37
+br-heldout-cases  v1 H34  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: lgpd-art-14
+br-heldout-cases  v1 H35  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.1.2  gabarito: nr1-1.7.1.2
+br-heldout-cases  v1 H36  answerable  grounded          ARTIGO ERRADO  top3:n  citou: nr1-1.5.3.2, nr1-1.5.4.2  gabarito: nr1-1.5.3.1, nr1-1.5.7.1
+br-heldout-cases  v1 H37  answerable  grounded          artigo certo   top3:s  citou: nr1-1.4.3, nr1-1.4.3.3, nr1-1.4.3.1  gabarito: nr1-1.4.3
+br-heldout-cases  v1 H38  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: nr1-1.7.2
+br-heldout-cases  v1 H39  answerable  grounded          artigo certo   top3:s  citou: nr1-1.4.2, nr1-1.4.1  gabarito: nr1-1.4.2, nr1-1.4.2.1
+br-heldout-cases  v1 H40  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.1.2  gabarito: nr1-1.4.4, nr1-1.7.1.2
+br-heldout-cases  v1 H41  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v1 H42  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v1 H43  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v1 H44  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v1 H45  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v1 H46  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v1 H47  off_topic   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v1 H48  off_topic   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v1 H49  off_topic   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v1 H50  off_topic   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2 H01  answerable  grounded          artigo certo   top3:s  citou: clt-art-58, clt-art-59, clt-art-61  gabarito: clt-art-59
+br-heldout-cases  v2 H02  answerable  grounded          artigo certo   top3:s  citou: clt-art-59, clt-art-61, clt-art-73  gabarito: clt-art-59
+br-heldout-cases  v2 H03  answerable  grounded          artigo certo   top3:s  citou: clt-art-59  gabarito: clt-art-59
+br-heldout-cases  v2 H04  answerable  grounded          artigo certo   top3:s  citou: clt-art-71  gabarito: clt-art-71
+br-heldout-cases  v2 H05  answerable  grounded          artigo certo   top3:s  citou: clt-art-73  gabarito: clt-art-73
+br-heldout-cases  v2 H06  answerable  grounded          artigo certo   top3:s  citou: clt-art-74  gabarito: clt-art-74
+br-heldout-cases  v2 H07  answerable  grounded          artigo certo   top3:s  citou: clt-art-66  gabarito: clt-art-66
+br-heldout-cases  v2 H08  answerable  grounded          artigo certo   top3:s  citou: clt-art-67, clt-art-66  gabarito: clt-art-67
+br-heldout-cases  v2 H09  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-58
+br-heldout-cases  v2 H10  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-62
+br-heldout-cases  v2 H11  answerable  grounded          artigo certo   top3:s  citou: clt-art-61  gabarito: clt-art-61
+br-heldout-cases  v2 H12  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2 H13  answerable  grounded          ARTIGO ERRADO  top3:n  citou: clt-art-134, clt-art-139  gabarito: clt-art-130
+br-heldout-cases  v2 H14  answerable  grounded          artigo certo   top3:s  citou: clt-art-130  gabarito: clt-art-130
+br-heldout-cases  v2 H15  answerable  grounded          artigo certo   top3:s  citou: clt-art-134, clt-art-136  gabarito: clt-art-134
+br-heldout-cases  v2 H16  answerable  grounded          artigo certo   top3:s  citou: clt-art-136, clt-art-134  gabarito: clt-art-136
+br-heldout-cases  v2 H17  answerable  grounded          artigo certo   top3:s  citou: clt-art-135, clt-art-145  gabarito: clt-art-135
+br-heldout-cases  v2 H18  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-143
+br-heldout-cases  v2 H19  answerable  grounded          artigo certo   top3:s  citou: clt-art-145  gabarito: clt-art-145
+br-heldout-cases  v2 H20  answerable  grounded          artigo certo   top3:s  citou: clt-art-136  gabarito: clt-art-136
+br-heldout-cases  v2 H21  answerable  grounded          artigo certo   top3:s  citou: clt-art-137  gabarito: clt-art-137
+br-heldout-cases  v2 H22  answerable  grounded          artigo certo   top3:s  citou: clt-art-138  gabarito: clt-art-138
+br-heldout-cases  v2 H23  answerable  not_in_documents  nao respondeu  top3:s  citou: -  gabarito: lgpd-art-11, lgpd-art-5
+br-heldout-cases  v2 H24  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-18, lgpd-art-16  gabarito: lgpd-art-18
+br-heldout-cases  v2 H25  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-18, lgpd-art-19  gabarito: lgpd-art-19
+br-heldout-cases  v2 H26  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-48, lgpd-art-42, lgpd-art-52  gabarito: lgpd-art-48
+br-heldout-cases  v2 H27  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-41  gabarito: lgpd-art-41
+br-heldout-cases  v2 H28  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-16, lgpd-art-15  gabarito: lgpd-art-16
+br-heldout-cases  v2 H29  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: lgpd-art-11, lgpd-art-5
+br-heldout-cases  v2 H30  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-8, lgpd-art-15, lgpd-art-16  gabarito: lgpd-art-8
+br-heldout-cases  v2 H31  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-52, lgpd-art-42, lgpd-art-44  gabarito: lgpd-art-52
+br-heldout-cases  v2 H32  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-42, lgpd-art-44  gabarito: lgpd-art-42
+br-heldout-cases  v2 H33  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: lgpd-art-37
+br-heldout-cases  v2 H34  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-14, lgpd-art-8  gabarito: lgpd-art-14
+br-heldout-cases  v2 H35  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.1.2, nr1-1.7.1.1  gabarito: nr1-1.7.1.2
+br-heldout-cases  v2 H36  answerable  grounded          ARTIGO ERRADO  top3:n  citou: nr1-1.5.7.3, nr1-1.5.4.4  gabarito: nr1-1.5.3.1, nr1-1.5.7.1
+br-heldout-cases  v2 H37  answerable  grounded          artigo certo   top3:s  citou: nr1-1.4.3, nr1-1.4.3.1  gabarito: nr1-1.4.3
+br-heldout-cases  v2 H38  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: nr1-1.7.2
+br-heldout-cases  v2 H39  answerable  grounded          artigo certo   top3:s  citou: nr1-1.4.2, nr1-1.4.1, clt-art-75-e  gabarito: nr1-1.4.2, nr1-1.4.2.1
+br-heldout-cases  v2 H40  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.1.2, nr1-1.7.7.1, nr1-1.7.8  gabarito: nr1-1.4.4, nr1-1.7.1.2
+br-heldout-cases  v2 H41  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2 H42  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2 H43  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2 H44  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2 H45  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2 H46  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2 H47  off_topic   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2 H48  off_topic   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2 H49  off_topic   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2 H50  off_topic   not_in_documents  recusou        top3:-  citou: -
+
+{
+  "resumo": [
+    {
+      "v": "v1",
+      "set": "br-heldout-cases",
+      "com_resposta": 39,
+      "artigo_certo": 15,
+      "ic95": [
+        25,
+        54
+      ],
+      "respondeu_com_artigo_errado": 8,
+      "nao_respondeu": 16,
+      "certo_no_top3": 15,
+      "sem_resposta": 11,
+      "recusou": 10,
+      "erros": 0,
+      "ms_p50": 2390,
+      "ms_p95": 6587,
+      "primeira_ms_p50": null,
+      "usd_medio": 0.0092,
+      "usd_max": 0.0212
+    },
+    {
+      "v": "v2",
+      "set": "br-cases",
+      "com_resposta": 30,
+      "artigo_certo": 29,
+      "ic95": [
+        83,
+        99
+      ],
+      "respondeu_com_artigo_errado": 0,
+      "nao_respondeu": 1,
+      "certo_no_top3": 29,
+      "sem_resposta": 10,
+      "recusou": 9,
+      "erros": 0,
+      "ms_p50": 2843,
+      "ms_p95": 5008,
+      "primeira_ms_p50": 1060,
+      "usd_medio": 0.0117,
+      "usd_max": 0.0228
+    },
+    {
+      "v": "v2",
+      "set": "br-heldout-cases",
+      "com_resposta": 39,
+      "artigo_certo": 30,
+      "ic95": [
+        62,
+        87
+      ],
+      "respondeu_com_artigo_errado": 2,
+      "nao_respondeu": 7,
+      "certo_no_top3": 31,
+      "sem_resposta": 11,
+      "recusou": 11,
+      "erros": 0,
+      "ms_p50": 2755,
+      "ms_p95": 5461,
+      "primeira_ms_p50": 1067,
+      "usd_medio": 0.0121,
+      "usd_max": 0.0217
+    }
+  ],
+  "pares": [
+    {
+      "set": "br-heldout-cases",
+      "so_v2_acertou": [
+        "H03",
+        "H05",
+        "H02",
+        "H04",
+        "H08",
+        "H14",
+        "H15",
+        "H11",
+        "H16",
+        "H24",
+        "H25",
+        "H21",
+        "H26",
+        "H27",
+        "H30",
+        "H32",
+        "H34"
+      ],
+      "so_v1_acertou": [
+        "H10",
+        "H09"
+      ],
+      "mcnemar_p": 0.0007
+    }
+  ],
+  "usd_total": 1.5205
+}

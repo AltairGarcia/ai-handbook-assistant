@@ -113,6 +113,18 @@ Run: `npm run eval:br` (retrieval and refusals by code, no model; in CI) · `nod
 
 ### Version 2 (`live-v2/`, this branch)
 
+**Result on the 50 held-out questions (Dec 23, 2026, one run, both versions through the API, rules published first):**
+
+| | v1 (keyword) | v2 (meaning) |
+|---|---|---|
+| Right article, 39 questions with an answer | 15 (95% CI 25-54%) | **30 (95% CI 62-87%)** |
+| Answered with the wrong article | 8 | 2 |
+| Declined although the answer was in the law | 16 | 7 |
+| Declined, 11 questions without an answer | 10 | 11 |
+| Right article in the top 3 | 15 | 31 |
+
+Paired by question: only v2 was right in 17, only v1 in 2 (exact McNemar, p = 0.0007). The versions differ in search, law text, prompt and output format, so this compares the whole versions, not the search alone. On the 40 old questions, which helped choose the search, v2 got 29 of 30 right and declined 9 of 10: asked for a poem about safety, it wrote one from the law. Latency p50 2.8 s, p95 5.5 s on the new questions, without the time to embed the question; US$ 0.012 per call. Not measured: whether each sentence is supported by the cited text. Files: `evals/results/2026-12-23-v1-v2-real-run.txt` and `.json`.
+
 This branch holds the server behind the [v2 page](https://altairgarcia.github.io/ai-handbook-assistant/v2/). `main` stays as version 1. What changes from v1:
 
 - **Search by meaning** (bge-m3 on Workers AI, `live-v2/src/busca.js`) instead of keywords. Keyword search stays as the fallback and as the off-topic cut.
