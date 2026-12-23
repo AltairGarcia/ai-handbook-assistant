@@ -100,7 +100,7 @@ test('BUSCA do Worker com env.AI falso reproduz a medição: 29/30 no top 3 (só
   assert.equal(hit1, 25);
 });
 
-test('pelo servidor: N10 sai barrado pelo BM25 sem busca; sem chave, as outras 39 saem só `limite` sem Workers AI; com chave, trechos = medição', async () => {
+test('pelo servidor: sem chave, as 40 saem só `limite` sem Workers AI; com chave, N09 e N10 saem barradas pelo sentido e as outras têm os trechos da medição', async () => {
   const pedir = async (app, env, q) => {
     const promessas = [];
     const res = await app.fetch(new Request('https://v2.exemplo/v2/perguntar', { method: 'POST', headers: { Origin: ORIGEM, 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.7' }, body: JSON.stringify({ pergunta: q }) }), env, { waitUntil: (p) => promessas.push(p) });
@@ -123,8 +123,7 @@ test('pelo servidor: N10 sai barrado pelo BM25 sem busca; sem chave, as outras 3
     assert.equal(ev.length, 1, c.id);
     fins[c.id] = fim(ev);
   }
-  // a recusa por código é a mesma da medição (BM25 < 2,0 no corpus corrigido): só N10; nenhuma das 30 com resposta
-  assert.deepEqual(Object.entries(fins).filter(([, f]) => f !== 'sem_chave'), [['N10', 'out_of_scope']]);
+  assert.deepEqual(Object.entries(fins).filter(([, f]) => f !== 'sem_chave'), []);
   assert.equal(ai.chamadas.length, 0, 'sem chave: o Workers AI não é chamado');
 
   // com chave e limite folgado: os trechos são os da busca medida, e o Workers AI roda 1 vez por pergunta que passou do corte
@@ -139,11 +138,11 @@ test('pelo servidor: N10 sai barrado pelo BM25 sem busca; sem chave, as outras 3
   }) } } }) });
   for (const c of TODAS) {
     const ev = await pedir(comModelo, env, c.question);
-    if (c.id === 'N10') { assert.deepEqual(ev.map((e) => e.ev), ['barrado'], c.id); continue; }
+    if (['N09', 'N10'].includes(c.id)) { assert.deepEqual(ev.map((e) => e.ev), ['barrado'], c.id); continue; }
     assert.deepEqual(ev.map((e) => e.ev), ['trechos', 'final'], c.id);
     assert.deepEqual(ev[0].data.hits, await BUSCA.buscar(c.question, 3, { AI: aiFalso() }), c.id);
   }
-  assert.equal(ai.chamadas.length, 39, 'N10 nunca chega à busca com significado');
+  assert.equal(ai.chamadas.length, 40, 'uma busca por pergunta');
 });
 
 test('Workers AI fora do ar ou binding ausente: cai para o BM25, rotulado palavra', async () => {
@@ -162,4 +161,18 @@ test('vetores de outro corpus, faltando trecho ou de outro modelo: buscarV2 recu
   await assert.rejects(op({ ...VETORES, trechos: faltando }), new RegExp(`sem o trecho ${SECS[0].id}`));
   await assert.rejects(op(VETORES, Object.assign(async () => [], { provedor: 'ollama', modelo: 'bge-m3' })), /o provedor tem de ser o mesmo/);
   await assert.rejects(op(VETORES, Object.assign(async () => [], { provedor: 'workers-ai', modelo: '@cf/baai/bge-large-en-v1.5' })), /modelo/);
+});
+
+test('corte por sentido: escolhido nas 40 antigas, confere nas 50 novas (todas as com resposta passam, todas as fora do assunto não)', async () => {
+  const { CORTE_SIGNIFICADO } = await import('../src/app.js');
+  const { buscarV2: buscar } = await import('../src/busca-v2.js');
+  const { VETORES } = await import('../src/vetores.js');
+  const ler = (f) => JSON.parse(fs.readFileSync(new URL('../../evals/' + f, import.meta.url), 'utf8'));
+  for (const [casos, cache] of [['br-cases.json', 'v2-busca-cache-workers-ai.json'], ['br-heldout-cases.json', 'v2-heldout-cache-workers-ai.json']]) {
+    const c = ler(casos), v = ler(cache).perguntas;
+    const vetor = Object.assign(async (t) => v[t], { provedor: 'workers-ai', modelo: '@cf/baai/bge-m3' });
+    const topo = async (q) => (await buscar(q.question, 1, { metodo: 'significado', vetorDaPergunta: vetor, vetores: VETORES, aoFalhar: 'erro' }))[0].pontos;
+    for (const q of c.answerable) assert.ok(await topo(q) >= CORTE_SIGNIFICADO, q.id);
+    for (const q of c.unanswerable.filter((x) => x.kind === 'off_topic' && x.id !== 'N08')) assert.ok(await topo(q) < CORTE_SIGNIFICADO, q.id);   // N08 (refeitório) é do trabalho: vai ao modelo, que recusa
+  }
 });

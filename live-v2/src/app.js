@@ -1,6 +1,6 @@
 // v2 da IA ao vivo do "Pergunte à lei" (o contrato servidor ↔ página da v2 é mantido fora deste repositório).
-// Mesmas proteções da v1, nesta ordem: porteiro em código → corte de fora do assunto (BM25, em código) → limite por visitante
-// e reserva do pior caso → SÓ ENTÃO a busca escolhida (Workers AI) → modelo só com esses trechos → a resposta só pode citar o que a busca trouxe.
+// Mesmas proteções da v1, nesta ordem: porteiro em código → limite por visitante e reserva do
+// pior caso → SÓ ENTÃO a busca escolhida (Workers AI) → corte de fora do assunto → modelo só com esses trechos → a resposta só pode citar o que a busca trouxe.
 // O que muda: a resposta sai aos poucos (SSE) e o modelo devolve saída estruturada {sem_resposta, resposta, citacoes}.
 // Este arquivo não importa o SDK nem o runtime da Cloudflare: o cliente do modelo entra por criarCliente, para testar com um SDK falso.
 import { guardBr, askPromptBr, retrieveBr, MIN_SCORE_BR, NOT_IN_BR, OUT_OF_SCOPE_BR, BLOCKED_BR } from './br.js';
@@ -9,9 +9,15 @@ import { SECS, SHA_CORPUS } from './corpus.js';
 import { SHA_VETORES } from './vetores.js';
 import { SCHEMA, SYSTEM_V2, respostaVisivel, lerSaidaFinal, conferirV2 } from './saida.js';
 
-// Corte de "fora do assunto": SEMPRE pelo BM25 (limiar 2,0 da v1, na escala do BM25), separado dos trechos mostrados.
-// Assim a busca escolhida pode ser outra (no método significado, `pontos` é cosseno, máx. ~0,75) sem mexer no corte.
-// Roda ANTES do limite e da busca escolhida: é código local, não gasta Workers AI nem conta o visitante.
+// Corte de "fora do assunto" (23/12/2026): pela MESMA busca que escolheu os trechos.
+// - método significado: o cosseno do 1º trecho abaixo de CORTE_SIGNIFICADO. O valor saiu só das 40 perguntas antigas: as de fora
+//   do assunto sem trecho útil ficam até 0,413 e as com resposta começam em 0,462. Conferido depois nas 50 novas: até 0,404 × desde 0,458.
+// - se o Workers AI cair, os trechos vêm do BM25 e vale o limiar 2,0 da v1.
+// Antes o corte era sempre o BM25 e barrava pergunta boa com outras palavras ("Trabalho de noite, ganho a mais por isso?").
+// Como precisa da busca, ele roda DEPOIS do limite por visitante e antes do modelo.
+export const CORTE_SIGNIFICADO = 0.44;
+export const semTrechoUtil = (pergunta, hits, fora = foraDoAssunto) =>
+  !hits.length || (hits[0].metodo === 'significado' ? hits[0].pontos < CORTE_SIGNIFICADO : fora(pergunta));
 export const foraDoAssunto = (pergunta) => {
   const topo = retrieveBr(pergunta, 1)[0];
   return !topo || topo.score < MIN_SCORE_BR;
@@ -200,11 +206,10 @@ async function perguntarAoModelo({ prompt, ids, env, criarCliente, enviar, reser
 // Eventos: barrado | limite | (trechos → delta… → final). barrado, limite e final encerram.
 // Barrado (porteiro ou fora do assunto) e limite saem SOZINHOS: nenhum deles roda a busca escolhida, então não há trechos.
 async function responder({ pergunta, req, env, limites, cfg, enviar, criarCliente, busca, fora, agora, saida, prazos }) {
-  // 1–2. em código, sem Workers AI, sem modelo e sem contar o visitante
+  // 1. porteiro em código, sem Workers AI, sem modelo e sem contar o visitante
   if (guardBr(pergunta)) return enviar('barrado', { outcome: 'blocked', texto: BLOCKED_BR });
-  if (fora(pergunta)) return enviar('barrado', { outcome: 'out_of_scope', texto: OUT_OF_SCOPE_BR });
 
-  // 3. limites antes de gastar: sem chave, sem sal ou com config inválida não há como cobrar nem contar o visitante
+  // 2. limites antes de gastar: sem chave, sem sal ou com config inválida não há como cobrar nem contar o visitante
   if (!cfg.ok || !env.ANTHROPIC_API_KEY || !env.SAL_VISITANTE) return enviar('limite', { motivo: 'sem_chave' });
   const d = dia();
   const visitante = await hashVisitante(chaveVisitante(req.headers.get('CF-Connecting-IP')), d, env.SAL_VISITANTE);
@@ -216,9 +221,10 @@ async function responder({ pergunta, req, env, limites, cfg, enviar, criarClient
   const t0 = agora();
   let usd = 0;
   try {
-    // 4. a busca escolhida (Workers AI), só agora; trechos com os campos do contrato (pontos e metodo como ela devolveu)
+    // 3. a busca escolhida (Workers AI), só agora; trechos com os campos do contrato (pontos e metodo como ela devolveu)
     const hits = (await busca.buscar(pergunta, 3, env)).map(({ id, nome, pontos, metodo }) => ({ id, nome, pontos, metodo }));
-    if (!hits.length) return enviar('barrado', { outcome: 'out_of_scope', texto: OUT_OF_SCOPE_BR });
+    // 4. fora do assunto: não chama o modelo, e a reserva volta inteira
+    if (semTrechoUtil(pergunta, hits, fora)) return enviar('barrado', { outcome: 'out_of_scope', texto: OUT_OF_SCOPE_BR });
     enviar('trechos', { hits, porteiro: 'ok' });
 
     // 5. o modelo, sem nova tentativa automática: uma pergunta = no máximo uma cobrança

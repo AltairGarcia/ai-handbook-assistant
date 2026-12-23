@@ -123,15 +123,15 @@ Run: `npm run eval:br` (retrieval and refusals by code, no model; in CI) · `nod
 | Declined, 11 questions without an answer | 10 | 11 |
 | Right article in the top 3 | 15 | 31 |
 
-Paired by question: only v2 was right in 17, only v1 in 2 (exact McNemar, p = 0.0007). The versions differ in search, law text, prompt and output format, so this compares the whole versions, not the search alone. On the 40 old questions, which helped choose the search, v2 got 29 of 30 right and declined 9 of 10: asked for a poem about safety, it wrote one from the law. Latency p50 2.8 s, p95 5.5 s on the new questions, without the time to embed the question; US$ 0.012 per call. Not measured: whether each sentence is supported by the cited text. Files: `evals/results/2026-12-23-v1-v2-real-run.txt` and `.json`.
+Paired by question: only v2 was right in 17, only v1 in 2 (exact McNemar, p = 0.0007). The versions differ in search, law text, prompt and output format, so this compares the whole versions, not the search alone. On the 40 old questions, which helped choose the search, v2 got 29 of 30 right and declined 9 of 10: asked for a poem about safety, it wrote one from the law. Latency p50 2.8 s, p95 5.5 s on the new questions, without the time to embed the question; US$ 0.012 per call. The off-topic cut changed right after this run (see below). It touches none of the 69 questions with an answer, and it now declines the poem by code; the numbers above are from before the change. Not measured: whether each sentence is supported by the cited text. Files: `evals/results/2026-12-23-v1-v2-real-run.txt` and `.json`.
 
 This branch holds the server behind the [v2 page](https://altairgarcia.github.io/ai-handbook-assistant/v2/). `main` stays as version 1. What changes from v1:
 
-- **Search by meaning** (bge-m3 on Workers AI, `live-v2/src/busca.js`) instead of keywords. Keyword search stays as the fallback and as the off-topic cut.
+- **Search by meaning** (bge-m3 on Workers AI, `live-v2/src/busca.js`) instead of keywords. Keyword search stays as the fallback. Since Dec 23 the off-topic cut also goes by meaning (cosine below 0.44, chosen on the 40 old questions): the keyword cut had blocked a good question in other words, "Trabalho de noite, ganho a mais por isso?" (CLT art. 73).
 - **Structured output**: the model returns `{sem_resposta, resposta, citacoes}` under a strict JSON schema (`live-v2/src/saida.js`).
 - **Streaming (SSE)**: the draft appears while it is written; the citation check runs on the whole answer before the "checked" stamp.
 - **Corrected law text**: 133 sections. The first extraction had dropped sentences in some articles (e.g. CLT 139, 142, 143).
-- **Fail-closed limits**: US$ 1 a day and 15 questions per visitor a day. With an invalid setting the model is not called.
+- **Fail-closed limits**: US$ 1 a day and 18 questions per visitor a day. With an invalid setting the model is not called.
 
 The CI gate in this branch follows the search v2 really uses (floor 28 of 30, measured 29). Keyword search is still printed next to its old floor, and it is below it on the corrected text (22 of 30). Real run of both versions: `evals/v2-real-run.js`.
 

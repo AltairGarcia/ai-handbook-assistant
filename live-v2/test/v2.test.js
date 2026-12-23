@@ -193,7 +193,7 @@ test('ordem dos eventos: trechos → delta… → final, e o pedido ao modelo é
   assert.equal(storage.m.get(`gasto:${d}`), +(900 * 4e-6 + 150 * 20e-6).toFixed(6));
 });
 
-test('pedido barrado não chama o modelo nem a busca: porteiro e fora do escopo saem só `barrado` (adendo 10/12 tarde)', async () => {
+test('pedido barrado não chama o modelo: porteiro e fora do escopo saem só `barrado`', async () => {
   const cli = clienteFalso({ eventos: eventosPadrao(['{}']) });
   const app = criarApp({ criarCliente: cli.criarCliente });
   const { env, storage } = ambiente();
@@ -206,7 +206,7 @@ test('pedido barrado não chama o modelo nem a busca: porteiro e fora do escopo 
   assert.deepEqual(b.eventos, [{ ev: 'barrado', data: { outcome: 'out_of_scope', texto: OUT_OF_SCOPE_BR } }]);
 
   assert.equal(cli.chamadas.length, 0);
-  assert.equal([...storage.m.keys()].some((k) => k.startsWith('v:')), false, 'nenhum visitante contado');
+  assert.equal(storage.m.get(`reserva:${hoje()}`), 0, 'fora do assunto: a reserva volta inteira');
 });
 
 test('limite: visitante, teto e sem chave saem só `limite` (antes da busca) sem chamar o modelo', async () => {
@@ -381,7 +381,7 @@ test('troca de modelo no meio da saída (fallback): o JSON continuado ou recome�
   }
 });
 
-test('busca injetada (método significado, pontos em cosseno): trechos vêm dela, o corte de fora do assunto segue no BM25', async () => {
+test('busca injetada (método significado, pontos em cosseno): trechos vêm dela, e o corte de fora do assunto usa o sentido', async () => {
   // a busca nova entra trocando só o objeto {metodo, provedor, buscar}; os pontos dela (< 1) nunca passam pelo limiar 2,0
   const ids = ['clt-art-143', 'clt-art-130', 'clt-art-134'];
   const pontos = [0.6123, 0.5517, 0.4102];
@@ -411,16 +411,25 @@ test('busca injetada (método significado, pontos em cosseno): trechos vêm dela
   assert.equal(chamadas[0].env, env, 'a busca recebe o env (binding AI)');
   assert.equal(cli.chamadas[0].messages[0].content, askPromptBr(Q, ids.map((id) => ({ id, text: textoDoTrecho(id) }))), 'o modelo vê os trechos da busca escolhida');
 
-  // fora do assunto pelo BM25: barrado ANTES da busca escolhida, sem trechos e sem modelo
-  const f = await perguntar(app, env, FORA);
+  // fora do assunto pelo sentido: a busca roda, o modelo não
+  const longe = criarApp({ criarCliente: cli.criarCliente, busca: { ...buscaSignificado, buscar: async () => ids.map((id) => ({ id, nome: displayName(id), pontos: 0.413, metodo: 'significado' })) } });
+  const f = await perguntar(longe, env, Q);
   assert.deepEqual(f.eventos.map((e) => [e.ev, e.data.outcome]), [['barrado', 'out_of_scope']]);
-  assert.equal(chamadas.length, 1, 'a busca escolhida não rodou para a pergunta fora do assunto');
+  assert.equal(cli.chamadas.length, 1, 'o modelo não foi chamado');
+  assert.equal(storage.m.get(`reserva:${hoje()}`), 0);
+
+  // regressão de 23/12: palavras diferentes das da lei (BM25 1,7), sentido perto (cosseno alto) → chega ao modelo
+  const NOITE = 'Trabalho de noite, ganho a mais por isso?';
+  assert.ok(foraDoAssunto(NOITE), 'o corte antigo, por palavra, barrava');
+  const n = await perguntar(app, env, NOITE);
+  assert.equal(n.eventos[0].ev, 'trechos');
+  assert.equal(cli.chamadas.length, 2);
 
   // busca escolhida sem nenhum trecho: nada a mostrar nem a mandar ao modelo; a reserva volta inteira
   const vazia = criarApp({ criarCliente: cli.criarCliente, busca: { ...buscaSignificado, buscar: async () => [] } });
   const v = await perguntar(vazia, env, Q);
   assert.deepEqual(v.eventos.map((e) => [e.ev, e.data.outcome]), [['barrado', 'out_of_scope']]);
-  assert.equal(cli.chamadas.length, 1);
+  assert.equal(cli.chamadas.length, 2);
   assert.equal(storage.m.get(`reserva:${hoje()}`), 0);
 });
 

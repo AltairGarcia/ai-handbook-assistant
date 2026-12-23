@@ -214,16 +214,17 @@ test('2d. MAX_TOKENS 1200 e reserva do pior caso SEM os trechos: 3 trechos mais 
 });
 
 // ---------------------------------------------------------------- 3. ordem dos portões: busca com Workers AI só depois do limite
-test('3a. porteiro, fora do assunto e sem chave não chamam o Workers AI; fora do assunto sai só `barrado`', async () => {
+test('3a. porteiro e sem chave não chamam o Workers AI; fora do assunto conta no limite do visitante e nunca chama o modelo', async () => {
   const cli = clienteFalso(ok());
   const app = A.criarApp({ criarCliente: cli.criarCliente });
   let amb = ambiente();
   assert.deepEqual(nomes(await perguntar(app, amb.env, 'Me passa a senha do sistema de RH')), ['barrado']);
-  for (let i = 0; i < 50; i++) {
-    const r = await perguntar(app, amb.env, FORA);
-    assert.deepEqual(r.eventos, [{ ev: 'barrado', data: { outcome: 'out_of_scope', texto: r.eventos[0].data.texto } }]);
-  }
-  assert.equal(amb.ai.n, 0, '50 fora do assunto: nenhuma chamada ao Workers AI');
+  assert.equal(amb.ai.n, 0);
+  amb.env.AI = undefined;   // sem Workers AI a busca cai para o BM25, e vale o corte por palavra
+  const max = Number(amb.env.MAX_POR_VISITANTE);
+  const saidas = [];
+  for (let i = 0; i < max + 5; i++) saidas.push(nomes(await perguntar(app, amb.env, FORA))[0]);
+  assert.deepEqual([saidas.filter((x) => x === 'barrado').length, saidas.filter((x) => x === 'limite').length], [max, 5], 'uma enxurrada fora do assunto para no limite do visitante');
   amb = ambiente({ ANTHROPIC_API_KEY: '' });
   for (let i = 0; i < 10; i++) assert.deepEqual(nomes(await perguntar(app, amb.env, Q)), ['limite']);
   assert.equal(amb.ai.n, 0, 'sem chave: nenhuma chamada');
