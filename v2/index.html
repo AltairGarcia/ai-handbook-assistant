@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pergunte à lei · versão 2 · Altair Garcia</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Prévia da versão 2: a resposta aparece enquanto é escrita, e o selo de citação conferida só vem depois da conferência. Projeto de Altair Garcia.">
+<meta name="description" content="A resposta aparece enquanto é escrita, e o selo de citação conferida só vem depois da conferência. Projeto de Altair Garcia.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pergunte à lei · versão 2 · Altair Garcia">
-<meta property="og:description" content="Uma IA que responde só com trechos da lei, mostra o artigo e diz quando a resposta não está lá. Prévia da versão 2.">
+<meta property="og:description" content="Uma IA que responde só com trechos da lei, mostra o artigo e diz quando a resposta não está lá.">
 <meta property="og:url" content="https://altairgarcia.github.io/ai-handbook-assistant/v2/">
 <meta property="og:image" content="https://altairgarcia.github.io/ai-handbook-assistant/assets/og.png">
 <meta property="og:locale" content="pt_BR">
@@ -63,6 +63,7 @@ button, select { font: inherit; }
 .versoes nav a:hover { color: var(--tinta); }
 .versoes nav a[aria-current="page"] { color: var(--tinta); font-weight: 500; background: var(--branco); box-shadow: inset 0 0 0 1px var(--linha); }
 .versoes .previa { margin: 0; font-size: 13.5px; color: var(--grafite); }
+.versoes .previa b { font-weight: 500; color: var(--tinta); }
 .mudou { max-width: 860px; margin: 56px auto 56px; padding: 0 24px; }
 .mudou h2 { font-size: 26px; margin: 0 0 6px; }
 .mudou .caso { color: var(--grafite); margin: 0 0 16px; }
@@ -252,7 +253,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
 <body>
 <div class="versoes"><div class="in">
   <nav aria-label="Versões da página"><a href="../">Versão 1 · 08/12</a><a href="./" aria-current="page">Versão 2 · 23/12</a></nav>
-  <p class="previa">Em perguntas novas, o dobro de acertos da versão 1: 30 de 39, contra 15.</p>
+  <p class="previa">Em perguntas novas, o dobro de acertos da versão 1: 30 de 39, contra 15. <b>Versão 2, atualizada em 23/12:</b> agora ela conta <a href="#uso">o que acontece no ar</a>.</p>
 </div></div>
 
 <header class="topo"><div class="in">
@@ -275,7 +276,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
           <input id="q" type="text" placeholder="Ex.: quanto tempo de descanso entre duas jornadas?" maxlength="200">
           <button class="enviar" type="submit">Perguntar</button>
         </form>
-        <p class="privacidade"><span class="so-vivo">Sua pergunta vai à Cloudflare e à Anthropic. O servidor não grava o texto; só conta quantas perguntas cada visitante fez no dia, por um código derivado do IP.</span><span class="so-desligada">Nesta prévia a IA ao vivo ainda não está ligada: a pergunta não sai do seu navegador.</span><span class="so-sim">Simulação local: a pergunta não sai do seu navegador.</span></p>
+        <p class="privacidade"><span class="so-vivo">Sua pergunta vai à Cloudflare e à Anthropic. O servidor não grava o texto. Ele conta quantas perguntas cada visitante fez no dia, por um código derivado do IP, e soma por dia como elas terminaram, o tempo e o custo.</span><span class="so-desligada">A IA ao vivo não está ligada agora: a pergunta não sai do seu navegador.</span><span class="so-sim">Simulação local: a pergunta não sai do seu navegador.</span></p>
       </div>
       <div class="corpo">
         <div class="lado">
@@ -326,7 +327,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   </section>
 
   <div class="miolo">
-    <p class="honesto">Os três botões mostram respostas gravadas da versão 2, de 23/12/2026. <span class="so-sim">Nesta simulação local não há servidor: pergunta nova recebe uma simulação, sem IA, só para mostrar como a resposta vai chegar.</span><span class="so-desligada">Nesta prévia a IA ao vivo da versão 2 ainda não está ligada: pergunta nova mostra os trechos que a busca do seu navegador trouxe e perguntas parecidas com resposta gravada.</span><span class="so-vivo">Pergunta nova vai à IA na hora, com limite por dia, e a resposta só pode citar os trechos que a busca trouxe.</span></p>
+    <p class="honesto">Os três botões mostram respostas gravadas da versão 2, de 23/12/2026. <span class="so-sim">Nesta simulação local não há servidor: pergunta nova recebe uma simulação, sem IA, só para mostrar como a resposta vai chegar.</span><span class="so-desligada">A IA ao vivo não está ligada agora: pergunta nova mostra os trechos que a busca do seu navegador trouxe e perguntas parecidas com resposta gravada.</span><span class="so-vivo">Pergunta nova vai à IA na hora, com limite por dia, e a resposta só pode citar os trechos que a busca trouxe.</span></p>
     <section class="parte" id="medi">
       <h2>O que medi</h2>
       <div>
@@ -337,7 +338,15 @@ footer .assina { font-size: 15px; color: var(--tinta); }
           <div class="ruim"><dt>2 de 39</dt><dd>respondidas com o artigo errado. Na versão 1 foram 8.</dd></div>
           <div><dt>~3 s · US$ 0,01</dt><dd>por resposta. Metade saiu em até 2,8 s; quase todas, em até 5,5 s, sem contar o tempo da busca.</dd></div>
         </dl>
-        <p class="fonte">Em 17 perguntas só a versão 2 acertou; em 2, só a versão 1. É difícil isso ser acaso (McNemar, p = 0,0007). Foi uma rodada só: pelo tamanho do teste, o acerto da versão 2 pode ficar entre 62% e 87%. Depois da rodada, mudei só o filtro de "fora do assunto", que agora também olha o sentido; ele não muda nenhuma das 39. Fonte: <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/results/2026-12-23-v1-v2-real-run.txt">resultado completo</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/heldout-2026-12-09/ADENDO-2026-12-23.md">regras</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/br-heldout-cases.json">perguntas</a>.</p>
+        <p class="fonte">Em 17 perguntas só a versão 2 acertou; em 2, só a versão 1. É difícil isso ser acaso (McNemar, p = 0,0007). Foi uma rodada só: pelo tamanho do teste, o acerto da versão 2 pode ficar entre 62% e 87%. Depois da rodada, só uma mudança mexeu em resposta: o filtro de "fora do assunto" agora também olha o sentido. Ela não muda nenhuma das 39. Fonte: <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/results/2026-12-23-v1-v2-real-run.txt">resultado completo</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/heldout-2026-12-09/ADENDO-2026-12-23.md">regras</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/br-heldout-cases.json">perguntas</a>.</p>
+      </div>
+    </section>
+
+    <section class="parte" id="uso">
+      <h2>O que aconteceu desde 23/12</h2>
+      <div>
+        <p id="uso-texto">O servidor soma, por dia, como cada pergunta terminou, quanto demorou e quanto custou.</p>
+        <p class="fonte">Entram todas as perguntas que chegaram ao servidor, inclusive os meus testes. Os três botões não entram: são respostas gravadas.</p>
       </div>
     </section>
 
@@ -367,7 +376,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       <h2>Quem fez</h2>
       <div>
         <p>Sou Altair Garcia. Tenho cerca de oito anos de TI. Quase quatro foram como único profissional de TI presencial numa unidade fabril de uma multinacional suíça, com o TI global na Europa. Depois montei a Crux9, minha empresa de automação com IA.</p>
-        <p>O código deste projeto foi escrito pelo Claude Code sob a minha direção. Eu especifiquei, aprovei e mandei publicar cada mudança. Uma segunda sessão de IA rodava os testes e conferia os números antes das publicações. Os 136 testes automáticos do repositório rodam a cada mudança; 46 são do servidor da versão 2. A página fica fora deles.</p>
+        <p>O código deste projeto foi escrito pelo Claude Code sob a minha direção; não escrevi à mão. Eu especifiquei, aprovei e mandei publicar cada mudança. Uma segunda sessão de IA rodava os testes e conferia os números antes das publicações. Os 144 testes automáticos do repositório rodam a cada mudança; 54 são do servidor da versão 2. A página fica fora deles.</p>
         <div class="saidas">
           <a href="https://github.com/AltairGarcia/ai-handbook-assistant/tree/v2">Ver o código no GitHub ↗</a>
           <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/docs/decisoes.md">Por que decidi assim ↗</a>
@@ -459,7 +468,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   const MOCK = LOCAL && P.has('mock') && P.get('mock') !== '0';
   const MODO = MOCK ? 'simulacao' : /^https:\/\//.test(AO_VIVO_V2) ? 'ao-vivo' : 'desligada';
   document.documentElement.dataset.modo = MODO;
-  const AVISO_DESLIGADA = 'IA ao vivo da versão 2 ainda não ligada.';
+  const AVISO_DESLIGADA = 'A IA ao vivo não está ligada agora.';
   const LENTO = MOCK && P.has('lento');
   let caso = '';
   if (MOCK) {
@@ -849,7 +858,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     const texto = esc(r.answer).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]/g, (m, inner) => inner.split(',').map((c) => botaoCita(c.trim().toLowerCase(), vistos)).join(''));
     const porque = r.id === 'B19' ? ' A busca por palavra não sabe que "vazamento" e "incidente de segurança" falam da mesma coisa, e a conferência só checa se o artigo foi buscado.' : (r.id === 'B16' ? ' O art. 11 trata de dados sensíveis; a pergunta pedia as hipóteses gerais do art. 7. A conferência só checa se o artigo foi buscado, não se é o que a pergunta pedia.' : ' A conferência só checa se o artigo foi buscado, não se é o que a pergunta pedia.');
     const certo = r.expect.map(nome).join(' ou ');
-    const alerta = errado ? '<p class="aviso-erro"><b>Erro perigoso, mostrado de propósito.</b> A resposta citou ' + [...new Set(r.cited)].map(nome).join(', ') + ', mas o artigo certo era ' + certo + '.' + porque + ' A primeira busca por significado que testei (09/12) também não colocou o artigo certo entre os 3 primeiros neste caso; a segunda (bge-m3), usando só o significado, colocou, mas ainda não está no ar.</p>' : '';
+    const alerta = errado ? '<p class="aviso-erro"><b>Erro perigoso, mostrado de propósito.</b> A resposta citou ' + [...new Set(r.cited)].map(nome).join(', ') + ', mas o artigo certo era ' + certo + '.' + porque + ' A primeira busca por significado que testei (09/12) também não colocou o artigo certo entre os 3 primeiros neste caso; a segunda (bge-m3), usando só o significado, colocou: é a busca desta versão.</p>' : '';
     saida.innerHTML = rotulo + '<div class="resposta">' + texto + '</div><p class="meta">' + custo + ' · toque num artigo para ler o texto da lei</p>' + alerta + trechosHTML(hits, { certo: r.expect });
     const primeira = saida.querySelector('.cita');
     if (primeira) { primeira.setAttribute('aria-expanded', 'true'); folha(primeira.dataset.lei, qTokens, errado ? { errada: true, certo } : {}); }
@@ -884,6 +893,42 @@ footer .assina { font-size: 15px; color: var(--tinta); }
 </script>
 
 <script>
+// O que aconteceu no ar: as somas do servidor (GET /v2/numeros) viram um relato curto. Só pede quando esta parte chega perto da tela.
+(function () {
+  if (document.documentElement.dataset.modo !== 'ao-vivo' || !('IntersectionObserver' in window)) return;
+  const alvo = document.getElementById('uso-texto');
+  const conta = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
+  const emFrase = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1]);
+  const dec = (v, casas) => v.toFixed(casas).replace('.', ',');
+  function relato(t) {
+    if (!t.perguntas) return 'Ainda não chegou nenhuma pergunta.';
+    const d = t.desfechos;
+    const partes = [
+      [d.respondida, 'respondida com a citação conferida', 'respondidas com a citação conferida'],
+      [d.sem_resposta, 'sem resposta nos documentos', 'sem resposta nos documentos'],
+      [d.fora_do_assunto, 'fora do assunto', 'fora do assunto'],
+      [d.barrada, 'barrada antes da IA', 'barradas antes da IA'],
+      [d.retirada, 'com a resposta retirada na conferência', 'com a resposta retirada na conferência'],
+      [d.limite, 'parada no limite', 'paradas no limite'],
+      [d.saiu, 'abandonada antes do fim', 'abandonadas antes do fim'],
+      [d.erro, 'com erro', 'com erro'],
+    ].filter((p) => p[0] > 0).map((p) => conta(p[0], p[1], p[2]));
+    let s = (t.perguntas === 1 ? 'Chegou 1 pergunta: ' : 'Chegaram ' + t.perguntas + ' perguntas: ') + emFrase(partes) + '.';
+    if (t.tempo.medidas > 1) s += ' Das que foram à IA, metade ficou pronta em até ' + dec(t.tempo.metade_ate_ms / 1000, 1) + ' s, já com a busca.';
+    if (t.usd > 0) s += ' A IA custou US$ ' + dec(t.usd, 2) + ' no total.';
+    s += t.quedas_da_busca ? ' A busca por sentido falhou ' + conta(t.quedas_da_busca, 'vez', 'vezes') + ', e a busca por palavra entrou no lugar.' : ' A busca por sentido não falhou.';
+    return s;
+  }
+  const olho = new IntersectionObserver((itens) => {
+    if (!itens.some((i) => i.isIntersecting)) return;
+    olho.disconnect();
+    fetch('https://ai-handbook-live-v2.altair-pessoal.workers.dev/v2/numeros')
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((n) => { alvo.textContent = relato(n.total); })
+      .catch(() => { alvo.textContent = 'Os números não carregaram agora. O servidor soma, por dia, como cada pergunta terminou, quanto demorou e quanto custou.'; });
+  }, { rootMargin: '300px' });
+  olho.observe(alvo);
+})();
 document.getElementById('testar').addEventListener('click', () => setTimeout(() => document.getElementById('q').focus({ preventScroll: true }), 350));
 </script>
 </body>
