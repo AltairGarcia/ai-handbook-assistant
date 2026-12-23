@@ -9,9 +9,9 @@ O que foi decidido, por quê e o que mudaria a decisão. Mais recente primeiro.
 
 ## 11. O amarelo marca a lei, não a pergunta · 23/12/2026
 - **Problema:** a página marcava no artigo as palavras da pergunta. Não ajudava a conferir a resposta.
-- **Decisão:** dividir o artigo em caput, parágrafos, incisos e alíneas, e marcar a parte mais parecida com a frase que cita. O artigo comprido abre só nessa parte.
+- **Decisão:** dividir o artigo em caput, parágrafos, incisos e alíneas, e marcar a parte mais parecida com a frase que cita. O artigo comprido abre recolhido, com o começo e essa parte.
 - **Como:** conta de palavras no navegador, sem IA e sem custo. Palavra rara vale mais; número por extenso vale o mesmo que em algarismo.
-- **Limite:** mostra onde olhar, não prova que a frase está certa. Quando nada se parece o bastante, a página diz isso.
+- **Limite:** mostra onde olhar, não prova que a frase está certa. Quando nada se parece o bastante, a página diz isso. Na revisão de 200 frases reais, uma marca estava errada e 47 vinham incompletas, quase sempre em listas; depois disso, 25 dessas ganharam os itens que faltavam.
 - **Por que não a citação exata da API:** ela não funciona junto com a [saída em formato fixo](https://platform.claude.com/docs/en/build-with-claude/citations), que sustenta a conferência.
 
 ## 10. Não trocar ainda para o modelo mais barato · 23/12/2026
