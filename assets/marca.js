@@ -4,7 +4,7 @@
   const fold = (w) => String(w).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   // começo de parte, só depois de fim de frase ou de "; e" / "; ou": "o § 2º deste artigo" no meio da frase não quebra.
   // Sem lookbehind, que falta em Safari antigo: o que vem antes do corte entra na captura e fica na parte anterior.
-  const INICIO = /([.;:)] |[.;,] (?:e|ou) )(?=§ ?\d+|Parágrafo único|[IVXL]+ ?[-–—.] |[a-z]\) |1\.\d\.\d+[\d.]* )|(\p{L} )(?=1\.\d\.\d+\.\d+[\d.]* \p{Lu})/gu;
+  const INICIO = /([.;:)] |[.;,] (?:e|ou) )(?=§ ?\d+|Parágrafo único|[IVXL]+ ?[-–—.] |[a-z]\) |1\.\d\.\d+[\d.]* |Emenda Constitucional nº \d+, publicada|(?:Art|art)\. \d+[ºo.]? ?\p{Lu})|(\p{L} )(?=1\.\d\.\d+\.\d+[\d.]* \p{Lu})/gu;
   function nivel(t) {
     if (/^[a-z]\) /.test(t)) return 2;
     if (/^[IVXL]+ ?[-–—] /.test(t)) return 1;
