@@ -19,7 +19,7 @@
 
 Só a versão 2 acertou em 17 perguntas; só a versão 1, em 2 (McNemar exato, p = 0,0007). O acerto da versão 2 fica entre 62% e 87% (intervalo de 95%). As versões diferem na busca, no texto da lei, no prompt e no formato da resposta: a comparação é entre as versões inteiras. Metade das respostas saiu em até 2,8 s, sem contar o vetor da pergunta, a US$ 0,012 cada.
 
-Depois da rodada mudou só o filtro de fora do assunto. Ele não muda nenhuma das 39.
+Depois da rodada, a única mudança que mexe em resposta foi o filtro de fora do assunto. Ele não muda nenhuma das 39.
 
 ## O caminho de uma pergunta
 
@@ -40,14 +40,19 @@ flowchart LR
 
 O selo garante que o artigo citado veio da busca. **Ele não garante que a frase está certa.**
 
+## O que acontece no ar
+
+Desde 23/12/2026 o servidor soma, por dia: como cada pergunta terminou, quanto demorou (com a busca), quanto custou e quantas vezes a busca por sentido falhou. A página conta isso em uma frase, e as somas são públicas: [`/v2/numeros`](https://ai-handbook-live-v2.altair-pessoal.workers.dev/v2/numeros). Nenhum texto de pergunta é guardado; [um teste](live-v2/test/numeros.test.js) olha tudo o que foi gravado, em cinco desfechos diferentes e no limite, e falha se achar.
+
 ## Por onde ler o código
 
 | Arquivo | O que faz |
 |---|---|
 | [`live-v2/src/app.js`](live-v2/src/app.js) | o caminho acima, na ordem, com limites e custo |
 | [`live-v2/src/busca.js`](live-v2/src/busca.js) | a busca em uso, em um só ponto de troca |
+| [`live-v2/src/modelo.js`](live-v2/src/modelo.js) | a IA em uso, também em um só ponto de troca: nome, preço, pedido e leitura da resposta |
 | [`live-v2/src/saida.js`](live-v2/src/saida.js) | o formato fixo da resposta e a conferência da citação |
-| [`live-v2/src/limites.js`](live-v2/src/limites.js) | teto de gasto por dia e perguntas por visitante |
+| [`live-v2/src/limites.js`](live-v2/src/limites.js) | teto de gasto por dia, perguntas por visitante e as somas do dia |
 | [`evals/v2-real-run.js`](evals/v2-real-run.js) | a medição, com o código dos dois servidores |
 | [`live-v2/test/`](live-v2/test/) | testes do servidor, inclusive os dos ataques que já funcionaram |
 
@@ -67,7 +72,7 @@ A medição com a IA real pede chave própria: `cd live-v2 && npm ci`, e depois 
 
 - **Uma pessoa conferir as respostas:** se cada frase está na lei e se nenhuma condição importante ficou de fora.
 - **Constância:** foi uma rodada só. Não medi se repetir dá o mesmo resultado.
-- **Acompanhamento no ar:** hoje o servidor guarda só o gasto e a contagem do dia.
+- **Aviso quando algo piora:** o servidor soma os números, mas ninguém é avisado se eles mudarem.
 - **A busca ainda perde artigos:** em 8 dos 9 erros, o artigo certo não estava entre os 3 trechos.
 - **É um protótipo.** Não tem login, histórico nem envio de documentos.
 
