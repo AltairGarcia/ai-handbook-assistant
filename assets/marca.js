@@ -2,8 +2,9 @@
 // É conta de palavras no navegador, não é a IA e não prova que a frase está certa: mostra onde olhar.
 (function (raiz) {
   const fold = (w) => String(w).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-  // começo de parte, só depois de fim de frase ou de "; e" / "; ou": "o § 2º deste artigo" no meio da frase não quebra
-  const INICIO = /(?:(?<=[.;:)] )|(?<=[.;,] (?:e|ou) ))(?=§ ?\d+|Parágrafo único|[IVXL]+ ?[-–—.] |[a-z]\) |1\.\d\.\d+[\d.]* )|(?<=\p{L} )(?=1\.\d\.\d+\.\d+[\d.]* \p{Lu})/gu;
+  // começo de parte, só depois de fim de frase ou de "; e" / "; ou": "o § 2º deste artigo" no meio da frase não quebra.
+  // Sem lookbehind, que falta em Safari antigo: o que vem antes do corte entra na captura e fica na parte anterior.
+  const INICIO = /([.;:)] |[.;,] (?:e|ou) )(?=§ ?\d+|Parágrafo único|[IVXL]+ ?[-–—.] |[a-z]\) |1\.\d\.\d+[\d.]* )|(\p{L} )(?=1\.\d\.\d+\.\d+[\d.]* \p{Lu})/gu;
   function nivel(t) {
     if (/^[a-z]\) /.test(t)) return 2;
     if (/^[IVXL]+ ?[-–—] /.test(t)) return 1;
@@ -11,7 +12,7 @@
     return 0;
   }
   function dividir(texto) {
-    const cortes = [0]; for (const m of texto.matchAll(INICIO)) if (m.index) cortes.push(m.index);
+    const cortes = [0]; for (const m of texto.matchAll(INICIO)) cortes.push(m.index + m[0].length);
     return cortes.map((c, i) => texto.slice(c, cortes[i + 1])).filter((t) => t.trim()).map((t) => ({ t, nivel: nivel(t) }));
   }
 
@@ -31,6 +32,7 @@
     for (const t of textos) for (const p of dividir(t)) { n++; palavras(p.t).forEach((w) => df.set(w, (df.get(w) || 0) + 1)); }
     return (w) => Math.log(1 + n / (1 + (df.get(w) || 0)));
   }
+  const ITEM = 0.55;   // quanto do item de lista precisa estar na frase para ele entrar
   const soma = (it, peso) => { let s = 0; for (const w of it) s += peso(w); return s; };
 
   // devolve os índices das partes a marcar, ou [] quando nenhuma se parece o bastante.
@@ -53,10 +55,22 @@
       }
       return { esc: esc.sort((a, b) => a - b), cobriu: cobriu / total };
     };
-    const direta = tentar(3, 0.22, 0.2);
-    if (direta.esc.length) return direta.esc;
-    const lista = tentar(7, 0.05, 0.05);
-    return lista.cobriu >= 0.45 ? lista.esc : [];
+    let esc = tentar(3, 0.22, 0.2).esc;
+    const direto = esc.length > 0;
+    if (!direto) { const l = tentar(7, 0.05, 0.05); if (l.cobriu < 0.45) return []; esc = l.esc; }
+    // Listas ("nas seguintes hipóteses: I…; II…"): a frase costuma resumir vários itens. Se a abertura ou um item já foi escolhido,
+    // entram os outros itens da mesma lista que também estão na frase.
+    const saida = new Set(esc);
+    const listas = partes.map((p, a) => {
+      if (!/:\s*$/.test(p.t)) return null;
+      let fim = a + 1; while (fim < partes.length && partes[fim].nivel > p.nivel) fim++;
+      const itens = []; for (let x = a + 1; x < fim; x++) { const c = [...ps[x]].filter((w) => f.has(w)); if (c.length && soma(c, peso) / (soma(ps[x], peso) || 1) >= ITEM) itens.push(x); }
+      return { a, fim, itens, tem: esc.filter((x) => x >= a && x < fim).length };
+    }).filter((l) => l && l.tem && l.itens.length >= 2);
+    listas.forEach((l) => l.itens.forEach((x) => saida.add(x)));
+    // resumo de lista: fica a lista com mais itens; um item solto de outra lista é coincidência de palavra
+    if (!direto && listas.length > 1) { const m = listas.reduce((x, y) => (y.itens.length > x.itens.length ? y : x)); listas.forEach((l) => { if (l !== m) for (let x = l.a; x < l.fim; x++) if (x < m.a || x >= m.fim) saida.delete(x); }); }
+    return [...saida].sort((x, y) => x - y);
   }
   // a resposta em frases, uma por citação: o texto desde a citação anterior
   function frases(resposta) {

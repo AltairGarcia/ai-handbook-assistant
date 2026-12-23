@@ -8,7 +8,7 @@
 <meta name="description" content="A resposta aparece enquanto é escrita, e o selo de citação conferida só vem depois da conferência. Projeto de Altair Garcia.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pergunte à lei · versão 2 · Altair Garcia">
-<meta property="og:description" content="Uma IA que responde dúvidas de trabalho, mostra a parte da lei de onde tirou e diz quando não sabe.">
+<meta property="og:description" content="Uma IA que responde dúvidas de trabalho, mostra o artigo de onde tirou e diz quando não sabe.">
 <meta property="og:url" content="https://altairgarcia.github.io/ai-handbook-assistant/">
 <meta property="og:image" content="https://altairgarcia.github.io/ai-handbook-assistant/assets/og.png">
 <meta property="og:locale" content="pt_BR">
@@ -173,6 +173,7 @@ details.achados summary:hover { color: var(--azul); }
 .folha .inteiro { background: none; border: 0; padding: 5px 0; color: var(--azul); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 15px; }
 .folha .rodape { font-size: 14px; margin: 16px 0 0; color: var(--grafite); }
 .folha .vazia { font: italic 400 18px/1.6 var(--serif); color: var(--grafite); margin: 40px 0 0; }
+.folha .mudou-lei { font-size: 15px; margin: 0 0 18px; padding: 10px 12px; border-radius: 6px; background: color-mix(in srgb, var(--rosa) 30%, var(--branco)); }
 .folha .marcou { font-size: 14px; color: var(--grafite); margin: -6px 0 14px; }
 .folha.errada { box-shadow: inset 4px 0 0 var(--rosa); }
 mark { color: #17191D; background: var(--marca); padding: 1px 3px; margin: 0 -3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: passa .5s ease both; }
@@ -231,12 +232,15 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   .folha .vazia { margin: 4px 0 0; }
   section.parte { grid-template-columns: 1fr; gap: 14px; padding-top: 40px; }
   .topo nav a:not(.cod) { display: none; }
-  .topo .quem span { display: none; }
   .simula { padding: 0 12px; }
 }
 @media (max-width: 520px) {
   .versoes .in { padding: 8px 16px 10px; }
   .versoes nav { margin-left: -10px; }
+  .versoes .previa { display: none; }
+  .topo .quem { font-size: 14px; line-height: 1.35; }
+  .topo .quem span { display: block; }
+  .topo .quem span .sep { display: none; }
   .topo .in { padding: 12px 16px; }
   /* no celular a caixa de pergunta entra na primeira tela: sem herói de tela cheia */
   .abre { padding: 26px 16px 20px; }
@@ -263,14 +267,14 @@ footer .assina { font-size: 15px; color: var(--tinta); }
 </div></div>
 
 <header class="topo"><div class="in">
-  <a class="quem" href="#">Altair Garcia <span>· TI e IA · Porto Alegre</span></a>
+  <a class="quem" href="#">Altair Garcia <span><span class="sep">· </span>TI e IA · Porto Alegre</span></a>
   <nav aria-label="Seções"><a href="#medi">O que medi</a><a href="#erra">Onde ela erra</a><a href="#porque">Por que é assim</a><a class="cod" href="https://github.com/AltairGarcia/ai-handbook-assistant/tree/v2">Código ↗</a></nav>
 </div></header>
 
 <main>
   <section class="abre">
     <h1>Pergunte à lei.</h1>
-    <p class="tese">Fiz uma IA que responde dúvidas sobre jornada, férias, dados pessoais e segurança no trabalho. Ela mostra a parte da lei de onde tirou e diz quando não sabe.</p>
+    <p class="tese">Fiz uma IA que responde dúvidas sobre jornada, férias, dados pessoais e segurança no trabalho. Ela mostra o artigo de onde tirou e diz quando não sabe.</p>
     <a class="cta" href="#demo" id="testar">Testar agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
   </section>
 
@@ -294,7 +298,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
           <div id="saida" aria-live="polite"></div>
           <p class="trilha" aria-label="O que aconteceu com a pergunta"><span id="s1">pedido perigoso?</span><i>·</i><span id="s2">busca</span><i>·</i><span id="s3">resposta</span><i>·</i><span id="s4">citação</span></p>
         </div>
-        <aside class="folha" id="folha" aria-live="polite" aria-label="Texto da lei citado"></aside>
+        <aside class="folha" id="folha" aria-label="Texto da lei citado"></aside>
       </div>
     </div>
   </div>
@@ -333,7 +337,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   </section>
 
   <div class="miolo">
-    <p class="honesto">Versão 2, atualizada em 23/12/2026: agora ela marca a parte da lei mais parecida com cada frase e conta <a href="#uso">o que acontece no ar</a>.</p>
+    <p class="honesto">Versão 2, atualizada em 23/12/2026: agora ela marca, no artigo, a parte mais parecida com a frase que o cita, e conta <a href="#uso">o que acontece no ar</a>.</p>
     <section class="parte" id="medi">
       <h2>O que medi</h2>
       <div>
@@ -342,9 +346,9 @@ footer .assina { font-size: 15px; color: var(--tinta); }
           <div><dt>30 de 39</dt><dd>respondidas com o artigo certo. A versão 1 fez 15.</dd></div>
           <div><dt>11 de 11</dt><dd>perguntas sem resposta nos trechos, recusadas. A versão 1 recusou 10.</dd></div>
           <div class="ruim"><dt>2 de 39</dt><dd>respondidas com o artigo errado. Na versão 1 foram 8.</dd></div>
-          <div><dt>~3 s · US$ 0,01</dt><dd>por resposta. Metade saiu em até 2,8 s; quase todas, em até 5,5 s, sem contar o preparo da pergunta para a busca.</dd></div>
+          <div><dt>~3 s · US$ 0,01</dt><dd>por resposta. Metade saiu em até 2,8 s. O preparo da busca não entra nessa conta.</dd></div>
         </dl>
-        <p><b>Repeti mais duas vezes.</b> Ela acertou as mesmas 30. Mas, em uma das 11 que tinha recusado, ela não parou: disse que a resposta não estava nos trechos e seguiu com regras vizinhas.</p>
+        <p><b>Repeti mais duas vezes.</b> Ela acertou as mesmas 30. Mas, em uma das 11 que tinha recusado, ela não parou: disse que a resposta não estava nos trechos, seguiu com regras vizinhas e ganhou o selo.</p>
         <p><b>Testei dois modelos mais baratos.</b> Os dois acertaram as mesmas 30, e um deles custa cerca de 35 vezes menos. O que limita o acerto é a busca. Não troquei, porque falta conferir se as frases são tão boas.</p>
         <details class="mais"><summary>Detalhes da medição</summary>
         <p class="fonte">Em 17 perguntas, só a versão 2 acertou; em 2, só a versão 1. Dificilmente é sorte. Com só 39 perguntas, o acerto da versão 2 pode ficar entre 62% e 87%. Depois da primeira rodada, só uma mudança mexeu em resposta: o filtro de "fora do assunto" passou a olhar o sentido. Ele não barra nenhuma das 39.</p>
@@ -364,6 +368,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     <section class="parte" id="erra">
       <h2>Onde ela erra</h2>
       <div>
+        <p><b>Ela ainda não leu uma lei nova.</b> A Emenda 141, de 16/10/2026, mudou o descanso semanal para 2 dias e baixou o limite de horas por semana. Os textos desta versão são da CLT, que ainda diz 24 horas de descanso. A página avisa quando um desses artigos aparece.</p>
         <p><b>Às vezes ela não acha o que está na lei.</b> Em 7 das 39 perguntas, disse "não está nos documentos", mas a resposta existia. Exemplo: um aprendiz que chegou 7 minutos atrasado perguntou se há tolerância. O art. 58 da CLT dá até 5 minutos, e a busca não trouxe esse artigo.</p>
         <p><b>Às vezes cita o artigo vizinho.</b> Aconteceu em 2 das 39. Para "entrei há 8 meses, já posso tirar férias?", ela citou o art. 134 da CLT; o certo era o art. 130.</p>
         <p><b>O que ainda não medi.</b> Se cada frase da resposta está mesmo no artigo citado. O código confere o artigo, não a frase.</p>
@@ -404,6 +409,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
 
 <script src="assets/lei.js"></script>
 <script src="assets/marca.js"></script>
+<script>window.MARCA = window.MARCA || { dividir: (t) => [{ t, nivel: 0 }], achar: () => [], pesos: () => () => 1, frases: () => [] }; /* sem o marca-texto a página segue inteira */</script>
 <script>
 (function () {
   const D = window.DADOS;
@@ -523,18 +529,19 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       if (recolhe && !vista.has(i)) { if (!pulou) html += '<p class="pulo" aria-hidden="true">⋯</p>'; pulou = true; return; }
       pulou = false;
       const t = esc(p.t.trim());
-      html += '<p' + (p.nivel ? ' class="n' + p.nivel + '"' : '') + '>' + (marcadas.has(i) ? '<mark>' + t + '</mark>' : t) + '</p>';
+      html += '<p' + (p.nivel ? ' class="n' + p.nivel + '"' : '') + '>' + (marcadas.has(i) ? '<mark><span class="oculto">Parte marcada: </span>' + t + '</mark>' : t) + '</p>';
     });
     const url = D.meta[s.f] && D.meta[s.f].url;
     const extra = /^(Art\.|NR-1 item)/.test(s.h) ? '' : ' · ' + esc(s.h);
-    f.innerHTML = '<div class="cab"><b>' + esc(nome(id)) + extra + '</b><span>' + (opts.errada ? 'citado, mas é o artigo errado' : esc(opts.rotulo || 'citado na resposta')) + '</span></div>' +
+    const mudou = /^clt-art-(58|58-a|59|67|68)$/.test(id) ? '<p class="mudou-lei"><b>A lei mudou.</b> A Emenda 141/2026 fixou 2 dias de descanso por semana e até 42 horas semanais, dois meses depois de 16/10/2026. Há exceções. Esta versão ainda não tem esse texto. <a href="https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm">Ler a Emenda ↗</a></p>' : '';
+    f.innerHTML = '<div class="cab"><b>' + esc(nome(id)) + extra + '</b><span>' + (opts.errada ? 'citado, mas é o artigo errado' : esc(opts.rotulo || 'citado na resposta')) + '</span></div>' + mudou +
       (opts.frase ? '<p class="marcou">' + (marcadas.size ? (opts.errada ? 'Em rosa' : 'Em amarelo') + ', a parte mais parecida com a frase da resposta.' : 'Nenhuma parte do artigo se parece o bastante com esta frase. Leia o artigo antes de confiar nela.') + '</p>' : '') +
       '<div class="texto">' + html + '</div>' +
       (recolhe ? '<button type="button" class="inteiro">Ler o artigo inteiro</button>' : '') +
       (opts.errada ? '<p class="marcou">Este é o artigo que a IA citou. O certo era ' + esc(opts.certo) + '.</p>' : '') +
       (url ? '<p class="rodape"><a href="' + esc(url) + '">Ler na página oficial ↗</a></p>' : '');
     const b = f.querySelector('.inteiro');
-    if (b) b.addEventListener('click', () => { folha(id, Object.assign({}, opts, { inteiro: true })); f.querySelector('.cab').setAttribute('tabindex', '-1'); f.querySelector('.cab').focus({ preventScroll: true }); });
+    if (b) b.addEventListener('click', () => { folha(id, Object.assign({}, opts, { inteiro: true })); f.querySelector('.cab').setAttribute('tabindex', '-1'); f.querySelector('.cab').focus(); });
   }
 
   // trechos da busca: {id, pontos, metodo}. Na resposta gravada ficam fechados (como na v1); ao vivo, abertos, assim que chegam.
@@ -563,15 +570,6 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     return o.aberto ? '<div class="achados aberto"><p class="tit">' + tit + '</p>' + itens + '</div>'
       : '<details class="achados"><summary>' + tit + (hits.some((h) => h.metodo === 'significado') ? ', com a semelhança' : ', com os pontos') + '</summary>' + itens + '</details>';
   }
-  // perguntas parecidas: as 3 gravadas que mais dividem palavras com a pergunta (mesmo tokenizador da busca)
-  const qsTok = D.qs.map((r) => ({ q: r.q, t: new Set(tok(r.q)) }));
-  function parecidasHTML(q) {
-    const t = new Set(tok(q)); if (!t.size) return '';
-    const top = qsTok.map((x) => { let c = 0; t.forEach((w) => { if (x.t.has(w)) c++; }); return { q: x.q, s: c / Math.sqrt(x.t.size * t.size) }; })
-      .filter((x) => x.s > 0 && norm(x.q) !== norm(q)).sort((a, b) => b.s - a.s).slice(0, 3);
-    if (!top.length) return '';
-    return '<div class="parecidas"><p>Perguntas parecidas:</p>' + top.map((x) => '<button class="chip" type="button" data-q="' + esc(x.q) + '">' + esc(x.q) + '</button>').join('') + '</div>';
-  }
   // depois da resposta, as etapas, o tempo, o custo e os trechos ficam juntos e recolhidos
   const trilha = document.querySelector('.trilha');
   function comoHTML(meta, hits, o) {
@@ -579,8 +577,8 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     trilha.hidden = true;
     return '<details class="como"><summary>Como ela chegou aqui</summary><p class="meta">' + esc(etapas) + '</p><p class="meta">' + esc(meta) + '</p>' + trechosHTML(hits, Object.assign({ aberto: true }, o)) + '</details>';
   }
-  const SELO = '<p class="selo-linha"><span class="selo">Citação conferida</span><span>A IA pode errar. Toque em cada artigo e compare com o trecho em amarelo.</span></p>';
-  const ESCOPO = '<p class="nota">Ela só tem jornada e férias (CLT), dados pessoais (LGPD) e segurança no trabalho (NR-1). Salário, aviso prévio e licença, por exemplo, ficam de fora.</p>';
+  const SELO = '<p class="selo-linha"><span class="selo">Citação conferida</span><span>A IA pode errar. Toque em cada artigo e compare; o amarelo ajuda a achar.</span></p>';
+  const ESCOPO = '<p class="nota">Ela só tem jornada e férias (CLT), dados pessoais (LGPD) e segurança no trabalho (NR-1). Piso salarial, aviso prévio e licença-maternidade, por exemplo, ficam de fora.</p>';
   const achou = (n) => 'achou ' + n + (n === 1 ? ' trecho' : ' trechos');
 
   // texto da IA → HTML. Rascunho: [ids] viram o nome do artigo, sem botão e sem selo. Final: viram botão, só se o id foi conferido.
@@ -601,7 +599,8 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   }
   function botaoCita(id, vistos, frase) {
     const rep = vistos.has(id); vistos.add(id);
-    return ' <button type="button" class="cita' + (rep ? ' rep' : '') + '" aria-expanded="false" data-lei="' + esc(id) + '" data-frase="' + esc(frase || '') + '">' + esc(nomeDe(id)) + '</button>';
+    const nome2 = nomeDe(id) + (rep ? ', de novo, para outra frase' : '');
+    return ' <button type="button" class="cita' + (rep ? ' rep' : '') + '" aria-label="' + esc(nome2) + '" aria-expanded="false" data-lei="' + esc(id) + '" data-frase="' + esc(frase || '') + '">' + esc(nomeDe(id)) + '</button>';
   }
 
   // sem resposta da IA (limite, erro, rede): os trechos da busca e perguntas parecidas, como na v1
@@ -610,7 +609,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     if (!hits.length) hits = locais(q);
     marcar([['ok', 'passou pelo filtro'], [hits.length ? 'ok' : 'aviso', hits.length ? achou(hits.length) : 'nenhum trecho'], ['', 'sem resposta da IA'], ['', '—']], true);
     saida.innerHTML = (aviso ? '<p class="nota"><b>' + esc(aviso) + '</b></p>' : '') +
-      '<p class="nota">Abaixo, o que a busca trouxe e perguntas parecidas.</p>' + (meta ? '<p class="meta">' + esc(meta) + '</p>' : '') + parecidasHTML(q) +
+      (meta ? '<p class="meta">' + esc(meta) + '</p>' : '') +
       '<p class="aviso-erro"><b>Isto não é a resposta.</b> A busca pode não trazer o artigo certo. Quem manda é a lei oficial: <a href="' + esc(D.meta.clt.url) + '">CLT</a> · <a href="' + esc(D.meta.lgpd.url) + '">LGPD</a> · <a href="' + esc(D.meta.nr1.url) + '">NR-1</a>.</p>' +
       trechosHTML(hits, { aberto: true });
     if (hits.length) folha(hits[0].id, { rotulo: '1º trecho da busca' });

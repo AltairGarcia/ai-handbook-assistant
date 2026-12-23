@@ -168,7 +168,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   .folha .texto { max-height: none; }
   .folha .vazia { margin: 4px 0 0; }
   section.parte { grid-template-columns: 1fr; gap: 14px; padding-top: 40px; }
-  .topo nav a:not(.cod) { display: none; }
+  .topo nav a:not(.cod):not(.v2) { display: none; }
   .topo .quem span { display: none; }
 }
 @media (max-width: 520px) {
@@ -188,7 +188,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
 <body>
 <header class="topo"><div class="in">
   <a class="quem" href="#">Altair Garcia <span>· TI e IA · Porto Alegre</span></a>
-  <nav aria-label="Seções"><a href="../">Versão 2 (atual)</a>
+  <nav aria-label="Seções"><a class="v2" href="../">Versão 2 (atual)</a>
     <a href="#medi">O que medi</a><a href="#erra">Onde ela erra</a><a href="#porque">Por que é assim</a><a class="cod" href="https://github.com/AltairGarcia/ai-handbook-assistant">Código ↗</a></nav>
 </div></header>
 
@@ -278,7 +278,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   
     <footer>
     <span class="assina">Feito por Altair Garcia em Porto Alegre, dezembro de 2026.</span>
-    <span>Textos extraídos das páginas oficiais do Planalto e do Ministério do Trabalho em 08/12/2026, em trechos selecionados e sem as notas de alteração; alguns artigos (ex.: CLT 139, 142, 143) ficaram incompletos. Confira sempre na página oficial. Atos oficiais não têm proteção de direito autoral (Lei 9.610/1998, art. 8º, IV).</span>
+    <span>Textos extraídos das páginas oficiais do Planalto e do Ministério do Trabalho em 08/12/2026, em trechos selecionados e sem as notas de alteração; alguns artigos (ex.: CLT 139, 142, 143) ficaram incompletos. A Emenda Constitucional 141, de 16/10/2026, mudou o descanso semanal e o limite de horas por semana, e não está aqui. Confira sempre na página oficial. Atos oficiais não têm proteção de direito autoral (Lei 9.610/1998, art. 8º, IV).</span>
   </footer>
   </div>
 </main>
