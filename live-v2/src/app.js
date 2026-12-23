@@ -26,7 +26,7 @@ export const foraDoAssunto = (pergunta) => {
   return !topo || topo.score < MIN_SCORE_BR;
 };
 
-export const VERSAO = 'v2';
+export const VERSAO = 'v3';
 // Prazos do modelo. Depois que o visitante sai, o Worker só vive mais 30 s (ctx.waitUntil, doc da Cloudflare): o modelo tem 22 s
 // a partir da saída e então é abortado, para o `registrar` da reserva SEMPRE rodar. Com a página aberta, o stream inteiro tem
 // 25 s (o timeout do SDK só cobre a espera pelos cabeçalhos). Abortado no meio = a API cobra mesmo assim → conta a reserva.
@@ -39,10 +39,12 @@ export const MAX_CORPO = 4096;
 // o prompt com os 3 trechos que mais o alongam e uma pergunta de 200 caracteres. O prompt soma um bloco por trecho, então
 // ordenar pelo bloco de cada trecho sozinho dá o máximo. No corpus de 133 trechos (lgpd-art-52, lgpd-art-5, nr1-1.5.4.4) e com
 // 1200 tokens de saída: US$ 0,0503 por pergunta (com 4000 e os trechos da pergunta, eram ~US$ 0,10).
+// Quantos trechos a IA recebe. Eram 3 até a versão 2 (herdados da v1, nunca medidos); a versão 3 mede 5 em perguntas novas: evals/v3-2026-12-23.
+export const TRECHOS = 5;
 const MAIORES = [...SECS].map((s) => ({ id: s.id, text: s.t }))
-  .sort((a, b) => askPromptBr('', [b]).length - askPromptBr('', [a]).length).slice(0, 3);
-const PIOR_PROMPT = askPromptBr('x'.repeat(MAX_PERGUNTA), MAIORES);
-export const RESERVA_MAX = MODELO.reserva(PIOR_PROMPT);
+  .sort((a, b) => askPromptBr('', [b]).length - askPromptBr('', [a]).length);
+const piorPrompt = (k) => askPromptBr('x'.repeat(MAX_PERGUNTA), MAIORES.slice(0, k));
+export const RESERVA_MAX = MODELO.reserva(piorPrompt(TRECHOS));
 
 // Config falha FECHADA: sem número válido não há teto nem limite, e a IA não é chamada (a pergunta sai `limite sem_chave`,
 // como sem chave: a página já mostra "A IA ao vivo não está ligada agora" e os trechos locais; /v2/saude diz config_ok:false).
@@ -157,7 +159,7 @@ const caiuPara = (busca, hits) => (hits.length ? hits.some((h) => h.metodo !== b
 
 // Eventos: barrado | limite | (trechos → delta… → final). barrado, limite e final encerram.
 // Barrado (porteiro ou fora do assunto) e limite saem SOZINHOS: nenhum deles roda a busca escolhida, então não há trechos.
-async function responder({ pergunta, req, env, limites, cfg, enviar, modelo, reservaMax, criarCliente, busca, fora, agora, saida, prazos }) {
+async function responder({ pergunta, req, env, limites, cfg, enviar, modelo, reservaMax, criarCliente, busca, trechos, fora, agora, saida, prazos }) {
   // 1. porteiro em código, sem Workers AI, sem modelo e sem contar o visitante
   const d = dia();
   if (guardBr(pergunta)) { enviar('barrado', { outcome: 'blocked', texto: BLOCKED_BR }); return anotar(limites, d, 'barrada'); }
@@ -175,7 +177,7 @@ async function responder({ pergunta, req, env, limites, cfg, enviar, modelo, res
   const nota = { desfecho: 'erro' };   // o que falhar fora do modelo (busca, contadores) fica como erro
   try {
     // 3. a busca escolhida (Workers AI), só agora; trechos com os campos do contrato (pontos e metodo como ela devolveu)
-    const hits = (await busca.buscar(pergunta, 3, env)).map(({ id, nome, pontos, metodo }) => ({ id, nome, pontos, metodo }));
+    const hits = (await busca.buscar(pergunta, trechos, env)).map(({ id, nome, pontos, metodo }) => ({ id, nome, pontos, metodo }));
     nota.quedaBusca = caiuPara(busca, hits);
     // 4. fora do assunto: não chama o modelo, e a reserva volta inteira
     if (semTrechoUtil(pergunta, hits, fora)) { nota.desfecho = 'fora_do_assunto'; return enviar('barrado', { outcome: 'out_of_scope', texto: OUT_OF_SCOPE_BR }); }
@@ -199,9 +201,9 @@ async function responder({ pergunta, req, env, limites, cfg, enviar, modelo, res
 
 // busca: o objeto de busca.js ({metodo, provedor, buscar}); modelo: o de modelo.js ({nome, chave, reserva, abrir}). Trocar um deles não muda nada aqui.
 // prazos: {aposSaidaMs, modeloMs}, para os testes encurtarem; no Worker valem PRAZO_APOS_SAIDA_MS e PRAZO_MODELO_MS.
-export function criarApp({ criarCliente, modelo = MODELO, busca = BUSCA, fora = foraDoAssunto, agora = Date.now, prazos: prazosDados = {} }) {
+export function criarApp({ criarCliente, modelo = MODELO, busca = BUSCA, trechos = TRECHOS, fora = foraDoAssunto, agora = Date.now, prazos: prazosDados = {} }) {
   const prazos = { aposSaidaMs: PRAZO_APOS_SAIDA_MS, modeloMs: PRAZO_MODELO_MS, ...prazosDados };
-  const reservaMax = modelo.reserva(PIOR_PROMPT);
+  const reservaMax = modelo.reserva(piorPrompt(trechos));
   return {
     async fetch(req, env, ctx) {
       const url = new URL(req.url);
@@ -256,7 +258,7 @@ export function criarApp({ criarCliente, modelo = MODELO, busca = BUSCA, fora = 
         return true;
       };
       const saida = { saiu: () => !aberta, prazo: prazo.signal };
-      const trabalho = responder({ pergunta, req, env, limites, cfg, enviar, modelo, reservaMax, criarCliente, busca, fora, agora, saida, prazos })
+      const trabalho = responder({ pergunta, req, env, limites, cfg, enviar, modelo, reservaMax, criarCliente, busca, trechos, fora, agora, saida, prazos })
         // falha fora do modelo (busca, contadores): a página ainda recebe um final. A reserva, quando existe, é acertada no finally.
         .catch(() => { if (!encerrou) enviar('final', { outcome: 'error', resposta: '', citacoes: [], conferido: false, ms: 0, usd: 0, modelo: modelo.nome, versao: VERSAO }); })
         // fechar sem esperar: com o leitor parado, o close ficaria pendente e seguraria o waitUntil à toa

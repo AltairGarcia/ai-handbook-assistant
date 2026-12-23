@@ -28,7 +28,7 @@ export function stemPt(w) {
 export const tokenizePt = (t) => fold(String(t)).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !STOP_PT.has(w)).map(stemPt);
 
 // ---- loading: one chunk per article / NR item ("## " heading), id like lgpd-art-18, clt-art-59-a, nr1-1.5.7.1 ----
-const SOURCE = { lgpd: 'LGPD', clt: 'CLT', nr01: 'NR-1' };
+const SOURCE = { lgpd: 'LGPD', clt: 'CLT', nr01: 'NR-1' };   // cf (Constituição) tem nome próprio em displayName
 export function sectionId(file, heading) {
   const h = heading.trim();
   const art = h.match(/^Art\.\s*([\dA-Za-z-]+)/);
@@ -37,7 +37,9 @@ export function sectionId(file, heading) {
   return `nr1-${item ? item[1] : h.toLowerCase().replace(/\s+/g, '-')}`;
 }
 export function displayName(id) {
-  let m = id.match(/^(lgpd|clt)-art-(.+)$/);
+  let m = id.match(/^cf-art-(\d+)-([ivxl]+)$/);   // um trecho por inciso: cf-art-7-xiii
+  if (m) return `Constituição art. ${m[1]}º, ${m[2].toUpperCase()}`;
+  m = id.match(/^(lgpd|clt)-art-(.+)$/);
   if (m) return `${SOURCE[m[1]]} art. ${m[2].toUpperCase()}`;
   m = id.match(/^nr1-(.+)$/);
   return m ? `NR-1 item ${m[1]}` : id;

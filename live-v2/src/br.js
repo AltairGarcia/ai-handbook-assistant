@@ -18,9 +18,11 @@ function stemPt(w) {
 }
 export const tokenizePt = (t) => fold(String(t)).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !STOP_PT.has(w)).map(stemPt);
 
-const SOURCE = { lgpd: 'LGPD', clt: 'CLT', nr01: 'NR-1' };
+const SOURCE = { lgpd: 'LGPD', clt: 'CLT', nr01: 'NR-1' };   // cf (Constituição) tem nome próprio em displayName
 export function displayName(id) {
-  let m = id.match(/^(lgpd|clt)-art-(.+)$/);
+  let m = id.match(/^cf-art-(\d+)-([ivxl]+)$/);   // um trecho por inciso: cf-art-7-xiii
+  if (m) return `Constituição art. ${m[1]}º, ${m[2].toUpperCase()}`;
+  m = id.match(/^(lgpd|clt)-art-(.+)$/);
   if (m) return `${SOURCE[m[1]]} art. ${m[2].toUpperCase()}`;
   m = id.match(/^nr1-(.+)$/);
   return m ? `NR-1 item ${m[1]}` : id;
