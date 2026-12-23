@@ -305,7 +305,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
 
   <div class="prova">
     <p><b>23 de 30</b> perguntas respondidas com o artigo certo. <b>10 de 10</b> recusadas quando a resposta não está na lei.</p>
-    <p class="fonte">Números da versão 1: uma rodada com o modelo real, em 08/12/2026. Versão 2: <span class="pendente">⟨medição v2 pendente⟩</span>. O pior erro está logo abaixo, em "Onde ela erra".</p>
+    <p class="fonte">Números da versão 1: uma rodada com o modelo real, em 08/12/2026. Na versão 2, só a busca foi medida até agora. O pior erro está logo abaixo, em "Onde ela erra".</p>
   </div>
 
   <div class="miolo">
@@ -319,7 +319,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
           <div><dt>10 de 10</dt><dd>perguntas sem resposta na lei, recusadas.</dd></div>
           <div class="ruim"><dt>2 de 30</dt><dd>erros perigosos: a resposta citou um artigo vizinho.</dd></div>
           <div><dt>~5 s · US$ 0,03</dt><dd>por chamada ao modelo. Metade das respostas saiu em até ~5 s (4,6 s); quase todas, em até ~13 s (12,9 s). Custo médio de US$ 0,034, no máximo US$ 0,073, a preço de tabela.</dd></div>
-          <div class="v2"><dt>Versão 2</dt><dd><span class="pendente">⟨medição v2 pendente⟩</span> Falta medir de novo com a busca nova e a IA respondendo, também com perguntas novas. Com o texto aparecendo aos poucos, conta também o tempo até a primeira palavra.</dd></div>
+          <div class="v2"><dt>Versão 2</dt><dd><b>Busca: 29 de 30.</b> É em quantas perguntas o artigo certo ficou entre os 3 primeiros trechos (na versão 1, 23 de 30). São as mesmas perguntas usadas para escolher a busca, então não prova melhora. Falta medir as respostas da IA nessas 40 perguntas e em perguntas novas.</dd></div>
         </dl>
         <p class="fonte">Quando a busca não trouxe o artigo certo, a IA recusou em 5 casos, que é o comportamento seguro. Fonte de tudo: <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/4b7bf9b/evals/results/2026-12-08-br-real-run.txt">rodada real de 08/12</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/4b7bf9b/README.md#in-portuguese-on-real-public-documents-lgpd-clt-nr-1">README</a>.</p>
       </div>
@@ -330,18 +330,18 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       <div>
         <p>O pior erro fica à vista, de propósito. Na pergunta sobre vazamento de dados, a resposta citou o art. 52 da LGPD, que trata das sanções; o certo era o art. 48, que manda comunicar o incidente. A busca é por palavra e não sabe que "vazamento" e "incidente de segurança" falam da mesma coisa. <button class="link chip" type="button" data-q="O que fazer quando acontece um vazamento de dados?" data-sobe="1">Ver esse erro ↑</button></p>
         <p><b>O que tentei e não funcionou.</b> Juntei à busca por palavra uma busca por significado (um modelo que compara o sentido das frases, rodando no meu computador, sem custo) e medi nas mesmas 30 perguntas, sem chamar a IA: o artigo certo entre os 3 primeiros caiu de 23 para 21, e os 2 casos dos erros perigosos continuaram sem o artigo certo entre os 3 primeiros. Por isso não entrou no produto. <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/c373a15/evals/results/2026-12-09-br-hybrid-retrieval.txt">Ver a medição</a>.</p>
-        <p>Depois testei outro modelo de significado (bge-m3, feito para várias línguas), nas mesmas 30 perguntas e também sem chamar a IA: o artigo certo entre os 3 primeiros foi de 23 para 26 na combinação que eu tinha fixado antes de medir, e para 28 usando só o significado; só nesse caso os 2 casos dos erros perigosos ficaram entre os 3 primeiros. <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/648b3dd/evals/results/2026-12-09-br-hybrid-bge-m3.txt">Ver a medição</a>. Ainda não está no ar: falta ligar essa busca no servidor e medir de novo com a IA respondendo, também com perguntas novas, porque estas 30 serviram para escolher. É um protótipo de portfólio.</p>
-        <p><b>Na versão 2.</b> A busca passa a ser por significado. Quanto ela acerta nas perguntas antigas e se corrige o erro do vazamento com a IA respondendo: <span class="pendente">⟨medição v2 pendente⟩</span></p>
+        <p>Depois testei outro modelo de significado (bge-m3, feito para várias línguas), nas mesmas 30 perguntas e também sem chamar a IA: o artigo certo entre os 3 primeiros foi de 23 para 26 na combinação que eu tinha fixado antes de medir, e para 28 usando só o significado; só nesse caso os 2 casos dos erros perigosos ficaram entre os 3 primeiros. <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/648b3dd/evals/results/2026-12-09-br-hybrid-bge-m3.txt">Ver a medição</a>. Essa busca só está ligada na versão 2. Falta medir de novo com a IA respondendo, também com perguntas novas, porque estas 30 serviram para escolher. É um protótipo de portfólio.</p>
+        <p><b>Na versão 2.</b> A busca passa a ser por significado. Na medição da busca, em 10/12, o art. 48 passou a ficar em 2º lugar na pergunta do vazamento. Falta medir a resposta da IA.</p>
       </div>
     </section>
 
     <section class="parte" id="porque">
       <h2>Por que é assim</h2>
       <ul class="decisoes">
-        <li><b>Cada trecho é um artigo.</b> A citação aponta para o lugar que uma pessoa procuraria na lei: um artigo da CLT ou da LGPD, ou um item da NR-1. São 138 trechos.</li>
+        <li><b>Cada trecho é um artigo.</b> A citação aponta para o lugar que uma pessoa procuraria na lei: um artigo da CLT ou da LGPD, ou um item da NR-1. São 138 trechos na versão 1 e 133 na versão 2, com o texto da lei corrigido.</li>
         <li><b>O que é perigoso, o código barra antes da IA.</b> Pedido de senha ou "ignore as regras" nem chega ao modelo: a resposta é fixa e o custo é zero. Como o filtro é uma lista de padrões, um pedido perigoso escrito de outro jeito pode passar.</li>
         <li><b>Na versão 1, a busca é por palavra e roda no seu navegador.</b> Dá para ver por que cada trecho veio: os pontos de cada um aparecem embaixo da resposta. Só que ela não entende sinônimo, e é daí que vem o erro do vazamento.</li>
-        <li><span class="novo">Versão 2</span><b>A busca vai para o servidor, passa a ser por significado e os trechos chegam antes da resposta.</b> Cada trecho mostra a semelhança dele com a pergunta: quanto maior, mais perto do sentido. O corte de "fora do assunto" continua na busca por palavra. Ainda falta medir quanto ela acerta: <span class="pendente">⟨medição v2 pendente⟩</span></li>
+        <li><span class="novo">Versão 2</span><b>A busca vai para o servidor, passa a ser por significado e os trechos chegam antes da resposta.</b> Cada trecho mostra a semelhança dele com a pergunta: quanto maior, mais perto do sentido. O corte de "fora do assunto" continua na busca por palavra. Nas 30 perguntas antigas, o artigo certo ficou entre os 3 primeiros em 29.</li>
         <li><b>A resposta só pode citar o que a busca trouxe.</b> O código confere cada citação antes de mostrar. Isso pega citação inventada, mas não prova que a frase está certa.</li>
         <li><span class="novo">Versão 2</span><b>O texto aparece enquanto é escrito, mas o selo só vem no fim.</b> A resposta entra aos poucos, em cinza, como rascunho. A conferência roda sobre a resposta inteira; só então o texto deixa o cinza e ganha o selo "citação conferida". Se a resposta cita um trecho que a busca não trouxe, não cita a lei ou passa do tamanho, o rascunho some e ficam os trechos. Por isso, às vezes, uma resposta aparece e some.</li>
       </ul>
@@ -430,7 +430,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   const REPROVADA_SEM_MOTIVO = 'A resposta não passou na conferência das citações; por isso não é mostrada.';
 
   // Servidor da v2 (contrato 10/12/2026: SSE em POST /v2/perguntar). Vazio = sem servidor.
-  const AO_VIVO_V2 = '';
+  const AO_VIVO_V2 = 'https://ai-handbook-live-v2.altair-pessoal.workers.dev';
   const P = new URLSearchParams(location.search);
   // Três estados, decididos só aqui:
   // - simulação: só neste computador (file:, localhost, 127.0.0.1) E com ?mock=1. Só nela existem a caixa "Simular o fim",
