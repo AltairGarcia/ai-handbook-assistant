@@ -1,0 +1,7 @@
+antigas: 69 com resposta, 21 sem; 140 trechos
+lei        top1 46 · top3 60 · top5 66 · top8 66 · MRR 0.784
+media 0.3  top1 54 · top3 66 · top5 67 · top8 68 · MRR 0.868
+media 0.5  top1 53 · top3 66 · top5 68 · top8 68 · MRR 0.865
+media 0.7  top1 49 · top3 65 · top5 67 · top8 68 · MRR 0.824
+max        top1 49 · top3 63 · top5 66 · top8 68 · MRR 0.810
+escolhida: media 0.5 · corte 0.575 (fora do assunto até 0.533, com resposta desde 0.616)

@@ -1,0 +1,1405 @@
+{
+ "sobre": "8 perguntas de gente comum por trecho, escritas em 23/12/2026 por três sessões de IA que só leram o texto da lei. Servem só para a busca; a IA que responde não as vê.",
+ "trechos": {
+  "cf-art-7-ix": [
+   "trabalhar de noite paga mais que de dia?",
+   "sou enfermeira no plantão noturno, meu salário tem que ser maior?",
+   "o patrão pode pagar a noite igual ao dia?",
+   "quem vira a noite ganha um extra?",
+   "é direito meu receber mais por trabalhar à noite?",
+   "comecei no turno da noite, a grana muda?",
+   "vigia noturno tem que ganhar mais que o do dia?",
+   "trabalhador rural que pega à noite também ganha mais?"
+  ],
+  "cf-art-7-xiii": [
+   "quantas horas por dia posso trabalhar no máximo no normal?",
+   "a semana de trabalho agora é de quantas horas?",
+   "quando começa a valer as 40 horas por semana?",
+   "o patrão pode baixar meu salário porque diminuiu as horas?",
+   "já tem que ser 42 horas? desde quando?",
+   "minha loja pode compensar hora de um dia no outro com acordo do sindicato?",
+   "a redução pra 40 horas vale pra quem já tá contratado?",
+   "dá pra diminuir a jornada por acordo com o sindicato?"
+  ],
+  "cf-art-7-xiv": [
+   "quem reveza turno trabalha só 6 horas?",
+   "fábrica que roda 24h com troca de turno, qual o horário certo?",
+   "faço uma semana de manhã e outra de noite, tenho direito a 6h?",
+   "o sindicato pode combinar mais de 6 horas no turno de revezamento?",
+   "meu turno muda direto e faço 8h, tá errado?",
+   "o que é a jornada de quem vive trocando de turno?",
+   "empresa que não para nunca, o turno de revezamento é de quantas horas?",
+   "acordo coletivo pode mudar as 6 horas de quem faz rodízio de turno?"
+  ],
+  "cf-art-7-xv": [
+   "agora são quantas folgas por semana?",
+   "tenho direito a folgar no domingo?",
+   "a folga é paga?",
+   "quando começa a valer as duas folgas na semana?",
+   "meu patrão pode juntar folgas e compensar dentro do mês?",
+   "posso ficar uma semana inteira sem folga nenhuma com acordo do sindicato?",
+   "o acordo antigo da categoria com uma folga só ainda vale?",
+   "quem faz escala diferente também pode ter a folga compensada no mês?"
+  ],
+  "cf-art-7-xvi": [
+   "quanto vale a hora extra?",
+   "hora extra é no mínimo quantos por cento a mais?",
+   "o chefe pode pagar hora extra igual hora normal?",
+   "fiquei depois do horário, quanto tenho que receber?",
+   "é 50% mesmo a hora extra?",
+   "hora extra pode pagar só 30% a mais?",
+   "se minha hora é 10 reais, quanto sai a extra no mínimo?",
+   "a empresa pode pagar mais que 50% na hora extra?"
+  ],
+  "cf-art-7-xvii": [
+   "quanto eu ganho a mais nas férias?",
+   "o que é aquele um terço das férias?",
+   "férias é paga?",
+   "vou tirar férias, vem salário normal ou vem mais?",
+   "o patrão pode dar férias sem pagar o terço?",
+   "tenho direito a férias todo ano?",
+   "se ganho 3 mil, recebo quanto de férias no mínimo?",
+   "a empresa pode pagar mais que um terço nas férias?"
+  ],
+  "cf-art-7-xxii": [
+   "a firma é obrigada a cuidar da segurança no serviço?",
+   "meu trabalho é perigoso, o patrão tem que diminuir o risco?",
+   "tenho direito a um lugar de trabalho limpo e seguro?",
+   "existe regra de saúde pra proteger quem trabalha?",
+   "a cozinha da loja é um risco, a empresa precisa resolver?",
+   "trabalhador tem direito a proteção contra acidente?",
+   "higiene no local de trabalho é obrigação?",
+   "a empresa pode ignorar as normas de segurança?"
+  ],
+  "clt-art-58": [
+   "quantas horas por dia é o normal no serviço?",
+   "cheguei 5 minutos atrasado, podem descontar?",
+   "saí uns minutinhos depois, conta como hora extra?",
+   "qual a tolerância pra bater o ponto no dia todo?",
+   "o tempo no ônibus indo pro trabalho conta como hora trabalhada?",
+   "vou na van da empresa, esse tempo entra na jornada?",
+   "o trajeto da portaria até meu posto conta?",
+   "bati o ponto 8 minutos antes e 2 depois, dá hora extra?"
+  ],
+  "clt-art-58-a": [
+   "o que é trabalhar em meio período pela lei?",
+   "contrato de 30 horas pode fazer hora extra?",
+   "trabalho 26 horas na semana, quantas extras posso fazer?",
+   "meio período ganha menos que quem faz o dia todo?",
+   "posso vender parte das férias trabalhando meio período?",
+   "quanto paga a hora extra no tempo parcial?",
+   "dá pra compensar as horas a mais de quem é parcial? até quando?",
+   "já sou registrada em tempo integral, posso passar pra parcial?"
+  ],
+  "clt-art-59": [
+   "quantas horas extras posso fazer por dia?",
+   "como funciona o banco de horas?",
+   "posso combinar banco de horas direto com o patrão, por escrito?",
+   "fui mandado embora com horas no banco, recebo?",
+   "a empresa pode me dar folga em vez de pagar a hora extra?",
+   "em quanto tempo tenho que tirar as horas do banco?",
+   "com banco de horas posso trabalhar mais de 10h no dia?",
+   "um combinado só de boca pra compensar hora no mesmo mês vale?"
+  ],
+  "clt-art-59-a": [
+   "pode fazer escala 12x36?",
+   "o patrão pode me botar no 12x36 só com acordo por escrito comigo?",
+   "no 12x36 ganho feriado em dobro?",
+   "trabalhei no feriado no plantão 12x36, recebo a mais?",
+   "no 12x36 o domingo já tá pago no salário?",
+   "quem faz 12x36 tem direito a intervalo pra comer?",
+   "se não derem o almoço no plantão de 12h, têm que pagar?",
+   "no 12x36 noturno, o que passa das 5 da manhã já tá compensado?"
+  ],
+  "clt-art-59-b": [
+   "o banco de horas tava irregular, vão me pagar a hora inteira de novo?",
+   "compensação sem seguir a lei dá direito a quê?",
+   "não passei das horas da semana, mas a compensação era errada, recebo o quê?",
+   "faço hora extra toda semana, isso derruba o banco de horas?",
+   "hora extra frequente anula o acordo de compensação?",
+   "combinado de boca pra compensar hora deu errado, o que a empresa paga?",
+   "recebo só o adicional se a compensação não valer?",
+   "meu banco de horas ainda vale mesmo eu fazendo extra direto?"
+  ],
+  "clt-art-60": [
+   "serviço insalubre pode fazer hora extra?",
+   "trabalho com produto químico, o patrão pode esticar meu horário?",
+   "precisa de licença pra fazer extra em lugar insalubre?",
+   "quem autoriza hora a mais em trabalho que faz mal à saúde?",
+   "no 12x36 em área insalubre precisa de autorização?",
+   "vão fiscalizar o local antes de liberar hora extra insalubre?",
+   "plantão 12x36 em hospital precisa daquela licença prévia?",
+   "a empresa pode combinar extra insalubre sem a fiscalização liberar?"
+  ],
+  "clt-art-61": [
+   "deu uma emergência, o patrão pode me fazer ficar além do limite?",
+   "o caminhão chegou com carga que estraga, podem exigir que eu fique?",
+   "essa hora a mais por urgência precisa de acordo do sindicato?",
+   "quanto paga a hora que passou por motivo de força maior?",
+   "fiquei pra terminar serviço que não podia esperar, qual o adicional?",
+   "em serviço urgente posso trabalhar até quantas horas no dia?",
+   "a loja ficou parada sem luz, posso ter que repor essas horas depois?",
+   "quantas horas por dia e quantos dias no ano dá pra repor tempo parado?"
+  ],
+  "clt-art-62": [
+   "gerente tem direito a hora extra?",
+   "sou chefe de filial, preciso bater ponto?",
+   "trabalho na rua sem horário fixo, ganho extra?",
+   "vendedor externo tem que ter isso anotado na carteira?",
+   "trabalho de casa por tarefa, tenho hora extra?",
+   "me chamam de gerente mas quase não ganho mais, e a hora extra?",
+   "quanto a mais o cargo de confiança tem que pagar pra ficar sem hora extra?",
+   "diretor tem controle de jornada como os outros?"
+  ],
+  "clt-art-63": [
+   "ganho comissão, ainda tenho direito às regras de horário?",
+   "recebo parte dos lucros, perco a hora extra?",
+   "sou interessado na firma, ainda sou tratado como empregado?",
+   "quem ganha comissão fica fora do limite de jornada?",
+   "vendedora comissionada tem os mesmos direitos de horário?",
+   "participar do lucro tira meu direito a descanso?",
+   "o patrão diz que comissionado não tem hora extra, procede?",
+   "tem diferença entre empregado e quem leva porcentagem nos ganhos?"
+  ],
+  "clt-art-64": [
+   "como calculo quanto vale minha hora se ganho por mês?",
+   "recebo salário mensal, divido por quanto pra achar a hora?",
+   "faço 8h por dia, meu salário divide por quantas horas?",
+   "qual a conta da hora normal de mensalista?",
+   "pra calcular hora extra, como acho o valor da minha hora?",
+   "se o mês considerado tem menos de 30 dias, como faz a conta?",
+   "meu mês tem menos dias de trabalho, o que uso no cálculo da hora?",
+   "quero conferir o valor da hora no holerite, como faz?"
+  ],
+  "clt-art-65": [
+   "ganho por dia, como sei quanto vale minha hora?",
+   "sou diarista, divido a diária por quanto?",
+   "recebo 100 por dia, qual o valor da hora?",
+   "a conta da hora usa as horas que trabalhei mesmo?",
+   "como achar a hora normal pra quem ganha diária?",
+   "pra calcular extra de quem ganha por dia, como faz?",
+   "minha diária é por 8h, quanto dá cada hora?",
+   "quem recebe por dia calcula a hora diferente do mensalista?"
+  ],
+  "clt-art-66": [
+   "quanto tempo de descanso tem que ter entre um dia e outro de serviço?",
+   "saí meia-noite, posso entrar 6 da manhã?",
+   "o chefe pode emendar um turno no outro?",
+   "são 11 horas de descanso entre uma jornada e outra?",
+   "fechei a loja tarde, que horas posso abrir no outro dia?",
+   "motorista terminou às 22h, quando pode voltar?",
+   "esse descanso entre os turnos pode ser picado?",
+   "tá certo me darem só 8 horas pra ir em casa e voltar?"
+  ],
+  "clt-art-67": [
+   "tenho direito a uma folga na semana?",
+   "a folga tem que ser de quantas horas seguidas?",
+   "minha folga precisa cair no domingo?",
+   "em serviço que abre domingo, como fica quem folga?",
+   "a loja tem que ter escala de revezamento do domingo?",
+   "de quanto em quanto tempo a escala de domingo é montada?",
+   "a escala de folga tem que ficar registrada pra fiscal ver?",
+   "quando podem me fazer trabalhar no domingo?"
+  ],
+  "clt-art-68": [
+   "a loja pode abrir domingo sem autorização?",
+   "precisa de permissão pra botar funcionário pra trabalhar no domingo?",
+   "quem libera o trabalho aos domingos?",
+   "tem atividade que já pode sempre funcionar no domingo?",
+   "a autorização temporária pra domingo vale por quanto tempo?",
+   "meu comércio não é essencial, consigo licença pra domingo por uns meses?",
+   "trabalhar só meio período no domingo também precisa de permissão?",
+   "a permissão de domingo pode ser pra sempre?"
+  ],
+  "clt-art-69": [
+   "a prefeitura pode fazer regra própria de horário de trabalho?",
+   "lei da cidade pode ir contra a lei trabalhista?",
+   "o município pode liberar o que a lei do trabalho proíbe?",
+   "quando a prefeitura regula o comércio, tem que seguir as regras de jornada?",
+   "se a lei municipal diz uma coisa e a do trabalho outra, pode?",
+   "a cidade pode mudar as regras de descanso do trabalhador?",
+   "o decreto da prefeitura sobre abrir a loja muda meus direitos de horário?",
+   "o município precisa respeitar as instruções das autoridades do trabalho?"
+  ],
+  "clt-art-70": [
+   "pode trabalhar no feriado?",
+   "o patrão pode me obrigar a ir no feriado?",
+   "a loja pode abrir no feriado nacional?",
+   "feriado religioso é proibido trabalhar?",
+   "tem alguma exceção pra trabalhar em feriado?",
+   "vou ter que trabalhar no Natal, isso é permitido?",
+   "Sete de Setembro a firma pode funcionar normal?",
+   "qual a regra geral pra serviço em dia de feriado?"
+  ],
+  "clt-art-71": [
+   "trabalho mais de 6h, quanto tempo tenho de almoço?",
+   "faço 6 horas, tenho direito a pausa?",
+   "o intervalo conta como hora trabalhada?",
+   "não me deixaram almoçar direito, o que tenho que receber?",
+   "o patrão pode me dar 3 horas de intervalo?",
+   "o almoço pode ser menor que uma hora?",
+   "sou motorista de ônibus, meu intervalo pode ser dividido em pedaços?",
+   "tirei só 30 min de almoço, pagam o tempo que faltou?"
+  ],
+  "clt-art-72": [
+   "quem digita o dia todo tem pausa?",
+   "de quanto em quanto tempo o digitador descansa?",
+   "essa pausa de 10 minutos desconta da jornada?",
+   "trabalho fazendo cálculo sem parar, tenho intervalo?",
+   "faço escrituração o dia inteiro, posso parar um pouco?",
+   "o chefe pode cobrar depois os 10 minutos de pausa da digitação?",
+   "a cada hora e meia digitando tenho descanso?",
+   "datilografia tem descanso especial?"
+  ],
+  "clt-art-73": [
+   "quanto é o adicional noturno?",
+   "que horas começa e termina o horário da noite?",
+   "a hora da noite é menor que 60 minutos?",
+   "entrei 18h e saí 2h, recebo noturno em quais horas?",
+   "passei das 5 da manhã no plantão, ainda conta como noite?",
+   "revezamento semanal de turno também tem adicional noturno?",
+   "são 20% a mais por trabalhar de noite?",
+   "meu bar só funciona à noite, o adicional é calculado em cima de quê?"
+  ],
+  "clt-art-74": [
+   "a partir de quantos funcionários é obrigatório ter ponto?",
+   "minha lojinha tem 10 empregados, preciso controlar entrada e saída?",
+   "o horário do almoço pode já vir marcado no ponto?",
+   "trabalho fora da empresa, como registro meu horário?",
+   "ponto pode ser no celular ou tem que ser manual?",
+   "dá pra marcar o ponto só quando fugir do horário normal?",
+   "precisa de acordo por escrito pra bater ponto só por exceção?",
+   "o horário de cada um tem que estar anotado no registro do funcionário?"
+  ],
+  "clt-art-75": [
+   "a empresa que descumpre as regras de horário leva multa?",
+   "o patrão que não respeita a jornada é punido como?",
+   "se a firma repetir o erro a multa dobra?",
+   "atrapalhar o fiscal do trabalho aumenta a multa?",
+   "quem aplica a multa na empresa?",
+   "do que depende o valor da multa?",
+   "destratar a fiscalização pesa na punição?",
+   "a intenção de quem descumpriu conta no tamanho da multa?"
+  ],
+  "clt-art-75-a": [
+   "trabalho de casa tem regra própria na lei?",
+   "home office é regulado pela lei trabalhista?",
+   "quem trabalha remoto segue quais regras?",
+   "existe capítulo na lei só pra teletrabalho?",
+   "sou registrado e trabalho em casa, a lei fala disso?",
+   "teletrabalho do empregado tem norma específica?",
+   "minha empresa me pôs remoto, tem regra pra isso?",
+   "trabalho a distância segue as mesmas regras especiais?"
+  ],
+  "clt-art-75-b": [
+   "se vou na empresa toda semana ainda é home office?",
+   "quem trabalha de casa pode ser por horário ou por tarefa?",
+   "operador de telemarketing é a mesma coisa que trabalho remoto?",
+   "o chefe mandou zap fora do horário, o uso do app conta como sobreaviso?",
+   "estagiário e jovem aprendiz podem fazer home office?",
+   "trabalho remoto pra firma de outro estado, vale o acordo de qual cidade?",
+   "fui contratado no Brasil e vou trabalhar morando fora, qual lei vale?",
+   "posso combinar com o patrão horário e jeito de me chamar no remoto?"
+  ],
+  "clt-art-75-c": [
+   "home office precisa estar escrito no contrato?",
+   "a empresa pode me chamar de volta pro presencial?",
+   "quanto tempo de aviso pra voltar do home office pro escritório?",
+   "posso passar do presencial pro remoto só porque o patrão quer?",
+   "precisa de aditivo pra mudar pra trabalho em casa?",
+   "mudei de cidade no home office, quem paga minha volta pro presencial?",
+   "me avisaram hoje que volto pra loja amanhã, pode?",
+   "pra ir pro remoto os dois têm que concordar?"
+  ],
+  "clt-art-75-d": [
+   "quem paga o computador no home office?",
+   "a empresa tem que pagar minha internet?",
+   "onde fica combinado o reembolso das despesas do trabalho em casa?",
+   "o notebook que a firma deu conta como salário?",
+   "a ajuda pra equipamento entra no meu salário?",
+   "manutenção do equipamento do remoto é por conta de quem?",
+   "precisa ter por escrito quem fornece cadeira e computador?",
+   "gastei do bolso pra trabalhar em casa, o contrato tem que falar disso?"
+  ],
+  "clt-art-75-e": [
+   "a empresa tem que me orientar pra não adoecer no home office?",
+   "tenho que assinar algum termo pra trabalhar em casa?",
+   "o patrão precisa explicar como evitar acidente no remoto?",
+   "a orientação de saúde pode ser só de boca e meio escondida?",
+   "o que é o termo de responsabilidade do teletrabalho?",
+   "RH: preciso dar instrução de ergonomia e segurança pro pessoal remoto?",
+   "assinei o termo, sou obrigado a seguir as instruções?",
+   "quem é responsável por ensinar os cuidados pra evitar doença do trabalho?"
+  ],
+  "clt-art-75-f": [
+   "tenho filho pequeno, tenho preferência pra vaga de home office?",
+   "até que idade do filho vale a prioridade no remoto?",
+   "pessoa com deficiência tem prioridade no trabalho em casa?",
+   "tenho a guarda judicial de uma criança de 3 anos, tenho preferência?",
+   "meu filho tem 6 anos, ainda tenho prioridade no home office?",
+   "abriu vaga remota na empresa, quem passa na frente?",
+   "RH: quem devo priorizar pra trabalho a distância?",
+   "a prioridade vale pra qualquer função ou só as que dá pra fazer de casa?"
+  ],
+  "clt-art-129": [
+   "todo mundo tem direito a férias?",
+   "férias é uma vez por ano?",
+   "nas férias eu continuo recebendo?",
+   "o patrão pode não me dar férias?",
+   "a empresa pode descontar do salário porque saí de férias?",
+   "sou balconista registrada, tenho férias anuais?",
+   "tirar férias diminui meu pagamento?",
+   "empregado tem direito a descanso anual pago?"
+  ],
+  "clt-art-130": [
+   "faltei umas vezes, quantos dias de férias eu tenho?",
+   "com quanto tempo de firma ganho férias?",
+   "tive 8 faltas, minhas férias diminuem?",
+   "até quantas faltas continuo com 30 dias?",
+   "tive 20 faltas no ano, tiro quantos dias?",
+   "com 30 faltas sobra quanto de férias?",
+   "o chefe pode descontar minha falta nos dias de férias?",
+   "o tempo que tô de férias conta como tempo de serviço?"
+  ],
+  "clt-art-131": [
+   "atestado do INSS conta como falta nas férias?",
+   "licença-maternidade diminui minhas férias?",
+   "faltei mas a empresa abonou, isso conta?",
+   "me acidentei no serviço, os dias parados viram falta?",
+   "tive aborto e fiquei afastada, perco dias de férias?",
+   "fui preso preventivamente e depois absolvido, conta como falta?",
+   "dia que a firma não teve serviço é falta minha?",
+   "a falta que não foi descontada do salário pesa nas férias?"
+  ],
+  "clt-art-132": [
+   "saí pro quartel, o tempo que trabalhei antes conta pras férias?",
+   "voltei do serviço militar, perco o período que já tinha?",
+   "quanto tempo tenho pra voltar pra firma depois do exército?",
+   "o alistamento zera a contagem das férias?",
+   "dei baixa há 2 meses e voltei, aproveito o tempo de antes?",
+   "demorei 4 meses pra voltar do quartel, ainda conta?",
+   "serviço militar obrigatório atrapalha minhas férias?",
+   "RH: soma o tempo anterior de quem voltou do exército?"
+  ],
+  "clt-art-133": [
+   "fiquei mais de 6 meses no INSS, perco as férias?",
+   "saí da empresa e voltei depois de 3 meses, conta o tempo de antes pras férias?",
+   "tirei mais de 30 dias de licença paga, ainda tenho férias?",
+   "a fábrica parou mais de um mês me pagando, fico sem férias?",
+   "quando começa a contar de novo depois que perco as férias?",
+   "os afastamentos picados no auxílio-doença somam?",
+   "a empresa vai parar, tem que avisar o ministério e o sindicato quando?",
+   "essa parada de serviço tem que ser anotada na carteira?"
+  ],
+  "clt-art-134": [
+   "posso dividir as férias em quantas vezes?",
+   "o patrão pode quebrar minhas férias sem eu querer?",
+   "qual o menor pedaço de férias que pode?",
+   "minhas férias podem começar um dia antes do feriado?",
+   "quanto tempo a empresa tem pra me dar as férias?",
+   "posso tirar 15, 10 e 5 dias?",
+   "férias pode começar na sexta se eu folgo no domingo?",
+   "quem decide quando saem as férias?"
+  ],
+  "clt-art-135": [
+   "com quanto tempo de antecedência avisam das férias?",
+   "o aviso de férias tem que ser por escrito?",
+   "me avisaram das férias na semana anterior, pode?",
+   "tenho que assinar o aviso de férias?",
+   "as férias precisam ser anotadas na carteira?",
+   "minha carteira é digital, como anota as férias?",
+   "tenho que levar a carteira antes de sair de férias?",
+   "a empresa registra as férias na ficha do funcionário?"
+  ],
+  "clt-art-136": [
+   "quem escolhe o mês das minhas férias?",
+   "o chefe pode marcar férias quando for melhor pra ele?",
+   "eu e minha esposa trabalhamos na mesma firma, podemos tirar juntos?",
+   "parente na mesma loja sempre tira férias junto?",
+   "tenho 17 anos e estudo, posso tirar férias junto com a escola?",
+   "estudante maior de idade tem direito de casar férias com a faculdade?",
+   "a empresa pode negar férias juntas da família se atrapalhar o serviço?",
+   "posso exigir férias em janeiro?"
+  ],
+  "clt-art-137": [
+   "a empresa atrasou minhas férias, recebo em dobro?",
+   "tenho duas férias vencidas, o que acontece?",
+   "o patrão não dá minhas férias, posso entrar na justiça?",
+   "o juiz pode marcar a data das minhas férias?",
+   "tem multa por dia se a firma não cumprir a decisão das férias?",
+   "quanto é essa multa diária que vai pro empregado?",
+   "o ministério do trabalho fica sabendo se a empresa perder o processo das férias?",
+   "dar férias fora do prazo custa o quê pro patrão?"
+  ],
+  "clt-art-138": [
+   "posso fazer bico pra outra empresa nas férias?",
+   "tenho dois registros, de férias num posso continuar no outro?",
+   "arrumar outro emprego durante as férias pode?",
+   "sou enfermeira em dois hospitais, preciso parar nos dois?",
+   "o patrão pode proibir eu trabalhar pra outro nas férias?",
+   "vou usar as férias pra trabalhar em outra loja, tem problema?",
+   "quando é permitido trabalhar em outro lugar estando de férias?",
+   "motorista de férias pode pegar serviço em outra firma?"
+  ],
+  "clt-art-139": [
+   "como funcionam as férias coletivas?",
+   "a empresa pode dar férias só pra um setor?",
+   "férias coletivas podem ser divididas em duas?",
+   "qual o mínimo de dias nas férias coletivas?",
+   "com quanto tempo a firma avisa o ministério das coletivas?",
+   "o sindicato tem que ser avisado das férias coletivas?",
+   "precisa colocar aviso no mural sobre as coletivas?",
+   "a loja vai dar 7 dias de coletiva no fim do ano, pode?"
+  ],
+  "clt-art-140": [
+   "entrei há 6 meses e vai ter coletiva, como fica?",
+   "tenho menos de um ano de firma, tiro férias inteiras?",
+   "sou novato, recebo férias proporcionais na parada da empresa?",
+   "depois das férias proporcionais começa a contar de novo?",
+   "quem tem pouco tempo de casa sai junto nas coletivas?",
+   "meu período de férias zera depois da coletiva?",
+   "RH: como dar coletiva pra quem foi contratado este ano?",
+   "com 4 meses de emprego tenho direito a quê nas coletivas?"
+  ],
+  "clt-art-142": [
+   "quanto vou receber nas férias?",
+   "ganho por comissão, como calcula minhas férias?",
+   "sou horista e cada mês faço um tanto, como fica o pagamento das férias?",
+   "hora extra entra no valor das férias?",
+   "recebo insalubridade e adicional noturno, contam nas férias?",
+   "ganho por produção, qual o valor das férias?",
+   "não recebo mais o adicional que tinha, ele ainda entra nas férias?",
+   "tive aumento, as férias saem com o salário novo?"
+  ],
+  "clt-art-143": [
+   "posso vender parte das férias?",
+   "quantos dias de férias dá pra vender?",
+   "até quando tenho que pedir pra vender as férias?",
+   "quanto recebo pelos dias vendidos?",
+   "posso vender as férias todas?",
+   "nas férias coletivas posso pedir pra vender sozinho?",
+   "quem decide a venda de dias nas coletivas?",
+   "o patrão pode negar eu trocar um terço das férias por dinheiro?"
+  ],
+  "clt-art-144": [
+   "o dinheiro da venda das férias conta como salário?",
+   "o abono de férias entra no cálculo dos outros direitos?",
+   "a empresa paga um bônus de férias pelo acordo, isso vira salário?",
+   "até que valor o abono de férias fica fora da remuneração?",
+   "abono do regulamento da empresa também fica de fora?",
+   "prêmio de férias de até 20 dias de salário conta nos direitos trabalhistas?",
+   "RH: abono dado pela convenção integra o salário?",
+   "se o abono passar de 20 dias de salário muda alguma coisa?"
+  ],
+  "clt-art-145": [
+   "quando cai o dinheiro das férias?",
+   "a empresa pode pagar as férias só quando eu voltar?",
+   "até quantos dias antes têm que pagar as férias?",
+   "o dinheiro dos dias vendidos sai junto?",
+   "saí de férias e não recebi nada, tá certo?",
+   "tenho que assinar recibo das férias?",
+   "o recibo de férias precisa mostrar o dia que começa e termina?",
+   "minhas férias começam segunda, até quando o patrão deposita?"
+  ],
+  "lgpd-art-1": [
+   "Essa lei de proteção de dados serve pra quê?",
+   "A lei vale também pros dados que coloco na internet ou só no papel?",
+   "Uma pessoa sozinha, sem empresa, também tem que cuidar dos dados dos outros?",
+   "A prefeitura da minha cidade tem que seguir a lei dos dados?",
+   "Empresa particular precisa obedecer essa lei ou é só o governo?",
+   "Essa lei protege minha privacidade mesmo?",
+   "O estado pode ter regra própria e ignorar essa lei de dados?",
+   "Órgão público que mexe com meu cadastro entra nessa lei?"
+  ],
+  "lgpd-art-2": [
+   "No que se baseia a proteção dos meus dados?",
+   "Eu tenho direito de decidir o que fazem com as minhas informações?",
+   "A lei de dados acaba com a liberdade de expressão ou de imprensa?",
+   "Minha imagem e minha honra são protegidas quando usam meus dados?",
+   "A lei trava a tecnologia e a inovação das empresas?",
+   "Defesa do consumidor tem a ver com o cuidado com meu cadastro?",
+   "Privacidade é um dos pilares dessa lei?",
+   "A proteção de dados tem ligação com direitos humanos e dignidade?"
+  ],
+  "lgpd-art-3": [
+   "Site de fora do Brasil tem que respeitar a lei quando vende pra mim?",
+   "A empresa guarda meus dados em servidor lá fora, a lei vale mesmo assim?",
+   "Fiz cadastro quando tava viajando aqui no Brasil num app gringo. Tá protegido?",
+   "Loja estrangeira que entrega aqui precisa seguir a lei de dados?",
+   "A firma tem sede no exterior, pode dizer que a lei daqui não pega?",
+   "A lei vale pra ficha de papel também ou só pra sistema?",
+   "Peguei dados de cliente aqui e mandei processar fora. Ainda vale a lei?",
+   "Turista estrangeiro que preenche cadastro aqui no Brasil é protegido?"
+  ],
+  "lgpd-art-4": [
+   "Minha agenda de contatos pessoal entra na lei de dados?",
+   "Jornal pode publicar meu nome numa reportagem sem seguir a lei de dados?",
+   "Trabalho de faculdade com dados de pessoas precisa seguir a lei?",
+   "A polícia investigando um crime precisa seguir essa lei pra ver meus dados?",
+   "Empresa de segurança privada pode usar dados pra segurança pública por conta própria?",
+   "Guardo fotos da família no celular, posso ser cobrado por essa lei?",
+   "Uma firma particular pode ficar com o banco de dados inteiro da polícia?",
+   "Artista que usa informação de alguém numa obra entra nessa lei?"
+  ],
+  "lgpd-art-5": [
+   "O que conta como dado pessoal? Meu telefone é um?",
+   "Minha digital e meu exame de saúde são dados sensíveis?",
+   "Religião ou sindicato da pessoa é informação mais protegida?",
+   "Ficha de cliente em papel na gaveta conta como banco de dados?",
+   "Qual a diferença entre quem manda nos dados e quem só mexe neles a serviço?",
+   "Quem é a pessoa na empresa que eu procuro pra falar sobre meus dados?",
+   "Só guardar o cadastro, sem usar, já conta como mexer nos dados?",
+   "Se tiram meu nome e não dá mais pra saber que sou eu, ainda é dado pessoal?"
+  ],
+  "lgpd-art-6": [
+   "A loja pode pedir meu CPF pra uma coisa e depois usar pra outra?",
+   "A empresa pode pedir mais informação do que precisa pro cadastro?",
+   "Posso ver de graça o que a empresa tem sobre mim?",
+   "Meu cadastro tá com coisa errada e velha, eles têm que manter certo?",
+   "A empresa precisa explicar claramente o que faz com meus dados?",
+   "O que a firma tem que fazer pros meus dados não vazarem nem se perderem?",
+   "Podem usar meus dados pra me discriminar e me negar atendimento?",
+   "Basta a empresa dizer que cumpre a lei ou tem que provar?"
+  ],
+  "lgpd-art-7": [
+   "A empresa pode usar meus dados sem eu autorizar?",
+   "Meu patrão pode mandar meus dados pro governo porque a lei obriga?",
+   "Comprei na loja, eles podem usar meu endereço pra entregar sem pedir autorização?",
+   "O hospital pode ver meus dados numa emergência sem eu assinar nada?",
+   "Podem usar meus dados pra analisar se me dão crédito?",
+   "Coloquei meu número público na rede, qualquer um pode usar como quiser?",
+   "Autorizei a loja, ela pode repassar meu cadastro pra outra empresa?",
+   "Podem usar meus dados num processo na justiça contra mim sem eu deixar?"
+  ],
+  "lgpd-art-8": [
+   "A autorização pra usar meus dados precisa ser por escrito?",
+   "A permissão pode vir escondida no meio do contrato?",
+   "Se der briga, quem tem que provar que eu autorizei, eu ou a empresa?",
+   "Me forçaram ou enganaram pra assinar a autorização, isso vale?",
+   "Aquele «autorizo o uso dos meus dados pra tudo» vale?",
+   "Posso voltar atrás e cancelar a autorização que dei?",
+   "Tem que pagar pra retirar minha permissão?",
+   "A empresa mudou o jeito de usar meus dados, posso desistir?"
+  ],
+  "lgpd-art-9": [
+   "Tenho direito de saber pra que a empresa quer meus dados?",
+   "Quanto tempo vão ficar com meu cadastro, eles têm que dizer?",
+   "A empresa precisa informar um contato pra eu falar sobre meus dados?",
+   "Eles têm que me contar com quem dividem minhas informações?",
+   "Aceitei um termo enganoso, essa autorização vale?",
+   "Mudaram a finalidade do meu cadastro, têm que me avisar antes?",
+   "Só me vendem se eu der os dados. A loja tem que deixar isso bem claro?",
+   "O aviso de privacidade precisa ser fácil de achar e de entender?"
+  ],
+  "lgpd-art-10": [
+   "A empresa pode usar meus dados sem autorização porque é do interesse dela?",
+   "A loja pode usar meu cadastro pra divulgar as coisas dela?",
+   "Quando a firma alega interesse próprio, pode pegar qualquer informação minha?",
+   "Se usam meus dados por interesse deles, têm que ser transparentes comigo?",
+   "O que a empresa considera interesse dela pode passar por cima do que eu esperaria?",
+   "Podem usar meus dados pra me oferecer um serviço que me ajuda?",
+   "O governo pode pedir pra empresa um relatório quando ela usa essa desculpa?",
+   "Dona de loja: posso mandar promoção pra cliente antiga sem pedir autorização?"
+  ],
+  "lgpd-art-11": [
+   "A empresa pode guardar dado da minha saúde sem eu autorizar?",
+   "Podem pedir minha digital no cadastro do site pra evitar fraude?",
+   "A autorização pra usar dado de religião ou saúde tem que ser separada?",
+   "Sou enfermeira: posso registrar os dados do paciente sem ele assinar autorização?",
+   "Farmácia pode vender meu histórico de remédio pra outra empresa ganhar dinheiro?",
+   "Plano de saúde pode olhar minhas doenças pra não me aceitar?",
+   "O plano pode me mandar embora por causa do meu problema de saúde?",
+   "A firma pode usar meu atestado num processo na justiça sem minha permissão?"
+  ],
+  "lgpd-art-12": [
+   "Dado sem nome nenhum ainda é protegido pela lei?",
+   "Se der pra descobrir de novo quem é a pessoa, a lei volta a valer?",
+   "Tiraram meu nome da planilha mas dá pra saber que sou eu. E aí?",
+   "Como se decide se é fácil ou difícil descobrir de quem é o dado?",
+   "Montar perfil do que eu compro e faço conta como meu dado pessoal?",
+   "A empresa diz que é tudo anônimo, posso confiar que tá fora da lei?",
+   "Tem órgão que confere se esse apagamento de identidade é seguro?",
+   "Se precisar de muito tempo e dinheiro pra me identificar, ainda é meu dado?"
+  ],
+  "lgpd-art-13": [
+   "Pesquisador de saúde pública pode ver os dados dos pacientes?",
+   "O resultado da pesquisa pode mostrar meu nome?",
+   "Quem faz o estudo pode passar meus dados de saúde pra outra empresa?",
+   "Usaram minha ficha do posto numa pesquisa, podem usar pra outra coisa?",
+   "Os dados do estudo precisam ficar num lugar seguro?",
+   "Trocam meu nome por um código na pesquisa?",
+   "Quem responde se os dados da pesquisa de saúde vazarem?",
+   "O que é guardar a chave que liga o código ao paciente separada?"
+  ],
+  "lgpd-art-14": [
+   "Pra cadastrar meu filho pequeno, precisa da autorização de pai ou mãe?",
+   "A escola ou loja pode pegar o telefone da criança pra achar os pais?",
+   "Jogo pode obrigar a criança a dar um monte de informação pra jogar?",
+   "Como o app confere se foi mesmo o responsável que autorizou?",
+   "Podem repassar os dados do meu filho pra outra empresa?",
+   "O site tem que mostrar quais informações coleta das crianças?",
+   "O aviso de privacidade num app infantil tem que ser fácil pra criança entender?",
+   "Dados de adolescente podem ser usados de um jeito que prejudique ele?"
+  ],
+  "lgpd-art-15": [
+   "Quando a empresa tem que parar de usar meus dados?",
+   "Já fiz o que precisava na loja, eles podem continuar usando meu cadastro?",
+   "Se eu pedir pra pararem de usar minhas informações, eles param?",
+   "Cancelei minha autorização, o uso dos dados acaba?",
+   "O governo pode mandar a empresa parar de mexer nos meus dados?",
+   "Acabou o prazo combinado, ainda podem usar?",
+   "Tem caso em que peço pra parar e eles podem continuar por interesse público?",
+   "Se os dados não servem mais pra nada, o que acontece?"
+  ],
+  "lgpd-art-16": [
+   "Saí da academia, eles têm que apagar meu cadastro?",
+   "A empresa pode guardar meus dados depois que o contrato acabou?",
+   "Pedi demissão. RH pode manter meus documentos porque a lei manda?",
+   "Podem guardar meus dados só pra uso deles se tirarem meu nome?",
+   "Depois que termina, podem passar meus dados pra outra empresa?",
+   "Posso jogar fora as fichas de clientes antigos ou tenho que apagar?",
+   "Instituto de pesquisa pode ficar com dados antigos pra estudo?",
+   "Encerrou tudo com a loja, por que ainda têm minhas informações?"
+  ],
+  "lgpd-art-17": [
+   "Meus dados são meus ou da empresa?",
+   "A loja é dona do meu cadastro?",
+   "Tenho direito à privacidade das minhas informações?",
+   "Qualquer pessoa tem esses direitos sobre os próprios dados?",
+   "A empresa pagou por uma lista com meu nome, agora é dela?",
+   "A lei garante minha intimidade?",
+   "Posso me considerar dono das informações sobre mim?",
+   "Minha liberdade é protegida quando usam meus dados?"
+  ],
+  "lgpd-art-18": [
+   "Como peço pra empresa me mostrar tudo que tem sobre mim?",
+   "Meu nome tá errado no cadastro, posso exigir que corrijam?",
+   "Posso mandar apagar meus dados da loja?",
+   "Dá pra levar meu cadastro pra outra operadora ou outro banco?",
+   "Posso saber pra quem a empresa passou minhas informações?",
+   "Tem custo pra pedir meus dados?",
+   "A empresa não resolveu, posso reclamar no Procon ou no órgão de dados?",
+   "Se eu não quiser autorizar, eles têm que dizer o que acontece?"
+  ],
+  "lgpd-art-19": [
+   "Quanto tempo a empresa tem pra me responder quais dados tem?",
+   "Pedi meus dados, tem resposta na hora?",
+   "Posso receber minhas informações impressas?",
+   "Dá pra pedir por e-mail uma cópia de tudo que assinei e informei?",
+   "Eles têm que dizer de onde conseguiram meu número?",
+   "Se não têm nada sobre mim, precisam me informar isso?",
+   "Passou de 15 dias e não mandaram meu relatório, pode isso?",
+   "Posso pedir um arquivo com meus dados que dê pra usar em outro lugar?"
+  ],
+  "lgpd-art-20": [
+   "O sistema negou meu crédito sozinho, posso pedir pra revisarem?",
+   "Um robô me reprovou na vaga, posso contestar?",
+   "Posso saber quais critérios o computador usou pra decidir sobre mim?",
+   "O app me bloqueou automaticamente, tenho direito de revisão?",
+   "A empresa pode se negar a explicar dizendo que é segredo do negócio?",
+   "Se o sistema for preconceituoso, alguém pode investigar?",
+   "Meu limite caiu por causa de um perfil automático, o que posso pedir?",
+   "Aumentaram o preço do meu seguro por análise automática, posso questionar?"
+  ],
+  "lgpd-art-21": [
+   "Reclamei dos meus dados, a empresa pode usar isso contra mim?",
+   "Pedi pra apagar meu cadastro, podem me tratar pior por causa disso?",
+   "Entrei com processo, podem usar essa informação pra me prejudicar?",
+   "A loja pode me colocar numa lista por eu ter exigido meus direitos?",
+   "O fato de eu ter pedido meus dados pode me atrapalhar depois?",
+   "Quem usa os próprios direitos pode ser punido com os dados disso?",
+   "Podem negar vaga porque sabem que já processei uma empresa?",
+   "Meu histórico de reclamação pode ser usado pra me recusar serviço?"
+  ],
+  "lgpd-art-22": [
+   "Posso entrar na justiça por causa dos meus dados?",
+   "Dá pra processar sozinho a empresa que abusou das minhas informações?",
+   "Várias pessoas prejudicadas podem processar juntas?",
+   "Meu cadastro vazou junto com o de muita gente, tem ação coletiva?",
+   "Onde defendo meus direitos sobre dados se a empresa não resolver?",
+   "Preciso esperar outras pessoas pra reclamar no juiz?",
+   "Uma associação pode defender os clientes na justiça?",
+   "Meus direitos sobre dados podem ser cobrados no tribunal?"
+  ],
+  "lgpd-art-37": [
+   "A empresa precisa anotar o que faz com os dados dos clientes?",
+   "Tenho loja, preciso ter um registro do uso dos cadastros?",
+   "Quem presta serviço pra outra empresa também tem que registrar o que faz com os dados?",
+   "Se usam meus dados por interesse próprio, têm que deixar isso registrado?",
+   "Precisa guardar histórico de quando coletou e usou as informações?",
+   "O RH tem que documentar o que faz com os dados dos funcionários?",
+   "Terceirizada que processa folha precisa manter registro?",
+   "Dá pra mexer nos dados sem anotar nada em lugar nenhum?"
+  ],
+  "lgpd-art-38": [
+   "O governo pode exigir da empresa um relatório sobre os riscos dos meus dados?",
+   "O que precisa ter nesse relatório de proteção de dados?",
+   "A empresa tem que explicar como coleta as informações se o órgão pedir?",
+   "Esse relatório precisa falar da segurança usada?",
+   "Dados de saúde também entram no relatório que podem cobrar?",
+   "Minha empresa tem que dizer o que faz pra diminuir o risco de vazamento?",
+   "No relatório precisa listar os tipos de dados que recolhemos?",
+   "A empresa pode proteger segredo do negócio ao entregar o relatório?"
+  ],
+  "lgpd-art-39": [
+   "Sou terceirizada, posso usar os dados do cliente do jeito que eu quiser?",
+   "A firma contratada tem que seguir as ordens de quem contratou sobre os dados?",
+   "Quem contrata o serviço precisa conferir se a terceirizada faz certo?",
+   "A empresa de telemarketing pode usar a lista da loja pra outra coisa?",
+   "Contratei um sistema pro cadastro, quem diz como os dados são usados?",
+   "Quem fiscaliza a empresa que processa dados pra minha loja?",
+   "O contador que cuida da folha tem que seguir a orientação da empresa?",
+   "Se passo instrução sobre os dados, preciso checar se cumpriram?"
+  ],
+  "lgpd-art-40": [
+   "Quem define o padrão pra levar meus dados de uma empresa pra outra?",
+   "Por quanto tempo a empresa pode guardar registros, alguém regula isso?",
+   "O órgão de dados pode criar regra de segurança pras empresas?",
+   "Vai ter um formato padrão pra eu acessar meus dados?",
+   "Sistemas de empresas diferentes precisam conversar pra eu transferir cadastro?",
+   "O tempo de guarda dos registros leva em conta se é necessário?",
+   "Quem pode mandar como deve ser o acesso gratuito aos dados?",
+   "Tem regra sobre prazo pra guardar histórico de uso dos dados?"
+  ],
+  "lgpd-art-41": [
+   "A empresa precisa ter alguém responsável pelos dados?",
+   "Onde acho o contato pra reclamar sobre meus dados na empresa?",
+   "O nome do responsável pelos dados tem que estar no site?",
+   "Essa pessoa é obrigada a receber minha reclamação e me responder?",
+   "Quem treina os funcionários sobre cuidado com os cadastros?",
+   "Quem na empresa responde quando o órgão do governo cobra?",
+   "Minha lojinha pequena precisa mesmo nomear esse responsável?",
+   "Sou do RH e me indicaram pra isso, o que eu tenho que fazer?"
+  ],
+  "lgpd-art-42": [
+   "Vazaram meus dados e tive prejuízo, a empresa tem que me pagar?",
+   "Dá pra pedir dano moral por uso errado das minhas informações?",
+   "A terceirizada fez besteira, ela também responde?",
+   "Duas empresas usaram meus dados e me lesaram, posso cobrar as duas?",
+   "Eu não tenho como provar, o juiz pode mandar a empresa provar?",
+   "Muita gente foi prejudicada, pode processar em grupo?",
+   "Paguei a indenização sozinho, posso cobrar a parte do outro culpado?",
+   "A firma que não seguiu a ordem do contratante fica responsável?"
+  ],
+  "lgpd-art-43": [
+   "A empresa consegue se livrar da culpa pelo vazamento?",
+   "Se o erro foi meu, que passei a senha, a empresa ainda paga?",
+   "E se quem causou o problema foi um golpista de fora, a loja responde?",
+   "A firma diz que nunca mexeu nos meus dados, o que ela precisa provar?",
+   "Usaram meus dados dentro da lei e reclamei, eles têm que indenizar?",
+   "Quem tem que provar que não teve culpa, eu ou a empresa?",
+   "Em que casos a empresa não responde pelo dano?",
+   "Basta a empresa falar que não foi ela?"
+  ],
+  "lgpd-art-44": [
+   "Quando dá pra dizer que a empresa usou meus dados de forma errada?",
+   "Deixaram minha ficha exposta no balcão, isso é irregular?",
+   "A empresa usa sistema de segurança fraco, tá errada?",
+   "Meus dados vazaram porque não protegeram, quem paga?",
+   "Se na época não existia aquela tecnologia de proteção, isso conta?",
+   "Que nível de segurança posso esperar de quem guarda meu cadastro?",
+   "Levam em conta o risco que já era esperado do serviço?",
+   "A terceirizada que não tomou cuidado responde pelo estrago?"
+  ],
+  "lgpd-art-45": [
+   "Problema com meus dados numa compra, vale o direito do consumidor?",
+   "Sou cliente e usaram mal meu cadastro, posso usar o Código do Consumidor?",
+   "A lei de dados tirou meus direitos como consumidor?",
+   "Loja vazou meu CPF, as regras de defesa do cliente ainda valem?",
+   "Posso reclamar como consumidor sobre meus dados?",
+   "A responsabilidade da empresa com o freguês muda por causa da lei de dados?",
+   "Banco usou minhas informações errado, sou protegido como cliente?",
+   "Quem presta serviço continua respondendo pelas regras de consumo nesses casos?"
+  ],
+  "lgpd-art-46": [
+   "O que a empresa tem que fazer pra proteger meu cadastro?",
+   "A loja precisa impedir que qualquer funcionário veja meus dados?",
+   "Perderam minha ficha sem querer, eles tinham que ter cuidado?",
+   "Segurança de dados é só antivírus ou também regra pro pessoal?",
+   "Vou criar um app, preciso pensar na segurança desde o começo?",
+   "Dado de saúde tem que ter proteção mais forte?",
+   "Podem criar um mínimo técnico de segurança que a empresa deve seguir?",
+   "Alguém apagou ou alterou meus dados sem permissão, a firma devia evitar?"
+  ],
+  "lgpd-art-47": [
+   "Saí da empresa, ainda tenho que guardar sigilo dos dados dos clientes?",
+   "O contrato acabou, a firma continua obrigada a proteger meus dados?",
+   "Funcionário que só digitava o cadastro também tem responsabilidade?",
+   "Parei de ser cliente, podem descuidar das minhas informações?",
+   "O estagiário que mexe em fichas precisa zelar pela segurança?",
+   "Ex-funcionária pode sair falando dos dados que viu no trabalho?",
+   "Quem só participou de uma parte do processo também responde pela segurança?",
+   "Terceirizada que terminou o serviço ainda tem que cuidar dos dados?"
+  ],
+  "lgpd-art-48": [
+   "Se meus dados vazarem, a empresa tem que me avisar?",
+   "Invadiram o sistema da minha loja, preciso comunicar o governo?",
+   "O que a empresa precisa contar quando avisa do vazamento?",
+   "Demoraram pra avisar, têm que explicar o motivo?",
+   "Podem obrigar a empresa a divulgar o vazamento no jornal ou na TV?",
+   "Se o que roubaram estava criptografado, isso pesa a favor da empresa?",
+   "Eles têm que dizer quais riscos eu corro depois do vazamento?",
+   "Precisam falar o que vão fazer pra diminuir o prejuízo?"
+  ],
+  "lgpd-art-49": [
+   "O sistema que a loja usa pra cadastro tem que ser seguro?",
+   "Vou comprar um programa de clientes, ele precisa atender a lei de dados?",
+   "Programa velho e furado pode guardar dados de pessoas?",
+   "O app da empresa tem que ser montado pensando em segurança?",
+   "Sistema do hospital precisa seguir boas práticas com os dados?",
+   "Planilha solta sem senha serve como sistema de cadastro?",
+   "Quem faz software com dados de gente precisa seguir os princípios da lei?",
+   "O sistema de RH precisa cumprir regras de segurança?"
+  ],
+  "lgpd-art-50": [
+   "A empresa pode criar regras próprias pra cuidar dos dados?",
+   "Associação do comércio pode fazer um código de boas práticas pras lojas?",
+   "O que tem que ter num programa de privacidade da empresa?",
+   "Precisa ter plano pra quando vazar dado?",
+   "Empresa pequena precisa de um programa igual ao de uma gigante?",
+   "Essas regras internas têm que ser publicadas e atualizadas?",
+   "O órgão pode pedir pra empresa mostrar que o programa funciona mesmo?",
+   "Dá pra incluir treinamento e canal de reclamação nessas regras?"
+  ],
+  "lgpd-art-51": [
+   "Vai ter alguma ferramenta pra eu controlar meus dados?",
+   "O órgão de dados incentiva jeitos de eu mandar nas minhas informações?",
+   "Existe padrão técnico pra facilitar eu ver e controlar meu cadastro?",
+   "Quem estimula as empresas a me dar controle sobre meus dados?",
+   "A autoridade apoia tecnologia que deixa eu gerenciar minha privacidade?",
+   "Controlar o que sabem de mim pode ficar mais fácil?",
+   "As empresas são incentivadas a ter botão pra eu cuidar dos meus dados?",
+   "Tem estímulo pra sistemas que me deixem decidir sobre minhas informações?"
+  ],
+  "lgpd-art-52": [
+   "Qual a multa pra empresa que descumpre a lei de dados?",
+   "Antes de multar, dão um aviso com prazo pra consertar?",
+   "Podem mandar apagar ou bloquear o cadastro da empresa irregular?",
+   "A infração da empresa pode virar notícia pública?",
+   "Podem proibir a firma de usar dados ou parar o banco de dados dela?",
+   "Vazou o dado de uma pessoa só, dá pra fazer acordo direto?",
+   "Órgão público também leva punição por isso, até multa?",
+   "Se a empresa colaborar e corrigir rápido, a pena fica menor?"
+  ],
+  "nr1-1.4.1": [
+   "O patrão é obrigado a me contar quais perigos tem onde eu trabalho?",
+   "Fiz o exame da firma, tenho direito de saber o resultado?",
+   "Mediram o barulho na oficina, a empresa precisa me mostrar o que deu?",
+   "A empresa tem que passar por escrito as regras de segurança pra gente?",
+   "O pessoal pode ter alguém junto quando o fiscal vem ver a segurança?",
+   "Me machuquei no serviço. A firma tem que ter um passo a passo e investigar o motivo?",
+   "Se o fiscal pedir informação de segurança, a loja tem que entregar?",
+   "Posso só dar luva e máscara ou antes preciso tentar acabar com o perigo?"
+  ],
+  "nr1-1.4.1.1": [
+   "Empresa com CIPA tem que colocar regra contra assédio sexual no regulamento?",
+   "Sofri assédio do chefe, a firma precisa ter um jeito de receber a denúncia?",
+   "Se eu denunciar assédio, meu nome fica escondido?",
+   "De quanto em quanto tempo tem que ter palestra sobre assédio na empresa?",
+   "Os gerentes também têm que participar do treinamento sobre assédio e violência?",
+   "Quem assedia pode levar punição dentro da própria empresa?",
+   "Sou do RH: basta criar a regra contra assédio ou tenho que divulgar pra todo mundo?",
+   "A firma precisa falar de diversidade e igualdade com os funcionários?"
+  ],
+  "nr1-1.4.2": [
+   "Quais são minhas obrigações de segurança no trabalho?",
+   "Sou obrigado a fazer o exame médico que a firma manda?",
+   "Posso me negar a usar o capacete que a empresa me deu?",
+   "Tenho que seguir as ordens de segurança que o patrão passa por escrito?",
+   "O funcionário também tem que ajudar a cumprir as normas de segurança?",
+   "Trabalho na cozinha e acho a luva ruim de usar. Sou obrigado mesmo assim?",
+   "A lei de segurança vale só pro patrão ou o empregado tem que cumprir também?",
+   "Entrei agora na firma, o que eu preciso fazer pra ficar certo na parte de segurança?"
+  ],
+  "nr1-1.4.2.1": [
+   "Se eu me recusar a usar o equipamento sem motivo, posso ser punido?",
+   "Funcionário que não quer fazer o exame da firma comete falta?",
+   "Meu empregado não usa a luva de jeito nenhum, isso conta como falta dele?",
+   "Não cumprir regra de segurança pode dar problema pro trabalhador?",
+   "Se eu tiver um bom motivo pra recusar, ainda é considerado falta?",
+   "Posso levar advertência por não seguir a ordem de segurança?",
+   "O colega se nega a usar o cinto na obra, ele tá errado perante a norma?",
+   "Ignorar as regras de segurança da empresa sem explicação é falta?"
+  ],
+  "nr1-1.4.3": [
+   "Posso parar o serviço se achar que vou me machucar feio?",
+   "O andaime tá balançando, sou obrigado a subir mesmo assim?",
+   "Sou motorista e o freio tá ruim. Posso me recusar a sair?",
+   "Parei por causa de perigo sério, tenho que avisar quem?",
+   "Qualquer risco me dá direito de parar ou tem que ser coisa grave?",
+   "Preciso esperar alguém autorizar pra largar um serviço muito perigoso?",
+   "Se eu achar que o perigo é grande mas o chefe discorda, posso parar?",
+   "Tem fio desencapado na minha bancada, posso interromper o trabalho?"
+  ],
+  "nr1-1.4.3.1": [
+   "O patrão pode me mandar voltar antes de arrumar o que tá perigoso?",
+   "Paramos a máquina por risco grave. Quando somos obrigados a voltar?",
+   "Meu chefe quer que eu volte e o problema continua igual, ele pode?",
+   "A firma precisa consertar o perigo antes de chamar o pessoal de volta?",
+   "Posso continuar parado enquanto não resolverem o vazamento de gás?",
+   "Sou dono da oficina, posso exigir a volta só prometendo consertar depois?",
+   "Se não fizeram nada sobre o risco sério, tenho que retomar o serviço?",
+   "O encarregado pode forçar a equipe a voltar pro lugar que tá desabando?"
+  ],
+  "nr1-1.4.3.2": [
+   "Parei por perigo grave, posso ser punido por isso?",
+   "O patrão pode me descontar porque parei um serviço perigoso?",
+   "Posso ser mandado embora por ter me recusado a fazer algo muito arriscado?",
+   "Tem proteção pra quem interrompe o trabalho por risco de vida?",
+   "Meu chefe tá me perseguindo depois que parei a máquina, pode isso?",
+   "Levar advertência por ter parado por segurança tá certo?",
+   "Tenho medo de parar o serviço e sobrar pra mim. A norma me protege?",
+   "A empresa pode me tirar vantagem porque avisei e parei por perigo?"
+  ],
+  "nr1-1.4.3.3": [
+   "Vi um perigo sério no serviço, preciso avisar o chefe na hora?",
+   "Se o risco é pro meu colega e não pra mim, tenho que falar?",
+   "Posso deixar pra contar do perigo no fim do turno?",
+   "Pra quem eu aviso quando tem risco de alguém morrer no trabalho?",
+   "Sou enfermeira e vi algo que pode ferir os pacientes e a equipe. Aviso meu superior?",
+   "Percebi que o elevador de carga vai cair, qual minha obrigação?",
+   "O funcionário é obrigado a comunicar situação muito perigosa?",
+   "Cheiro forte de gás na cozinha da lanchonete, tenho que avisar o gerente já?"
+  ],
+  "nr1-1.4.4": [
+   "Comecei hoje na firma, eles têm que me explicar os perigos do serviço?",
+   "Mudei de função pra uma mais arriscada, preciso receber orientação de novo?",
+   "A empresa tem que ensinar como se proteger dos riscos?",
+   "Preciso saber o que fazer numa emergência logo que entro?",
+   "O novato tem que ser avisado que pode parar se o perigo for grave?",
+   "A firma precisa contar o que já faz pra diminuir o perigo?",
+   "Fui de balconista pra estoque com empilhadeira, o que têm que me informar?",
+   "Sou do RH, o que não pode faltar na conversa de segurança com quem é admitido?"
+  ],
+  "nr1-1.4.4.1": [
+   "A orientação de segurança precisa ser em curso ou pode ser numa conversa?",
+   "Posso mandar as informações de segurança pro funcionário pelo celular?",
+   "Aquele papo rápido de segurança antes do turno vale?",
+   "Entregar um papel com os riscos já serve pra informar o empregado?",
+   "Dá pra passar os perigos do serviço junto com o treinamento?",
+   "Na minha oficina posso avisar os riscos por documento em PDF?",
+   "A firma pode informar sobre segurança só por sistema no computador?",
+   "Quais são os jeitos aceitos de contar pro pessoal os perigos do trabalho?"
+  ],
+  "nr1-1.5.1": [
+   "Pra que serve essa parte da norma sobre gerenciar riscos?",
+   "Esse negócio de controlar perigos no trabalho é pra prevenir acidente?",
+   "As regras de gestão de risco servem pra quê na minha empresa?",
+   "Devo usar essa parte da norma pra evitar doença e acidente na firma?",
+   "Gerenciamento de risco é só burocracia ou é pra proteger o trabalhador?",
+   "Qual o objetivo do controle de riscos no serviço?",
+   "Essa parte da norma é voltada pra prevenção?",
+   "Quero cuidar dos perigos da minha loja, essas regras são pra isso?"
+  ],
+  "nr1-1.5.2": [
+   "Onde vejo se meu serviço dá direito a insalubridade?",
+   "Qual norma diz se meu trabalho é perigoso pra receber adicional?",
+   "O programa de riscos da firma define se ganho periculosidade?",
+   "Trabalho com produto químico, qual regra diz se é insalubre?",
+   "Sou frentista, em qual norma vejo se minha atividade é perigosa?",
+   "Pra saber se o hospital é insalubre, que norma se usa?",
+   "Insalubridade e perigo são decididos na mesma norma?",
+   "RH: que regras uso pra classificar uma função como insalubre ou perigosa?"
+  ],
+  "nr1-1.5.3.1": [
+   "Minha empresa é obrigada a ter o PGR?",
+   "Tenho duas lojas, preciso de um programa de riscos pra cada uma?",
+   "Posso fazer o programa de riscos separado por setor?",
+   "Estresse e pressão no serviço têm que entrar no controle de riscos?",
+   "O programa de riscos inclui postura ruim, barulho, químico e vírus?",
+   "Já tenho um sistema de gestão de segurança, ele pode substituir o programa?",
+   "Os outros papéis de segurança da firma precisam estar ligados ao PGR?",
+   "Quem é responsável por cuidar dos riscos dentro da firma?"
+  ],
+  "nr1-1.5.3.2": [
+   "O que a empresa tem que fazer com os perigos do serviço?",
+   "A firma precisa tentar acabar com o perigo ou só avisar?",
+   "Tem que dar nota de quão grave é cada risco?",
+   "Como decido qual risco precisa de providência na minha oficina?",
+   "Depois de colocar proteção, a empresa tem que continuar acompanhando?",
+   "Precisa anotar que doenças ou machucados cada perigo pode causar?",
+   "Pressão por meta e assédio têm que ser levados em conta pela firma?",
+   "A cadeira ruim e o jeito de trabalhar também entram na avaliação?"
+  ],
+  "nr1-1.5.3.3": [
+   "O funcionário pode participar da análise dos riscos da firma?",
+   "A empresa tem que perguntar o que a gente acha perigoso?",
+   "A CIPA pode falar pelos trabalhadores sobre os perigos?",
+   "Tenho direito de saber o resultado do levantamento de riscos?",
+   "A firma precisa contar o que vai fazer pra resolver os perigos?",
+   "Precisam explicar o básico sobre controle de riscos pra equipe?",
+   "Na loja não tem CIPA, mesmo assim têm que ouvir a gente?",
+   "Sou dona de salão, preciso conversar com as meninas sobre os riscos?"
+  ],
+  "nr1-1.5.3.4": [
+   "A empresa tem que tentar melhorar a segurança com o tempo?",
+   "Basta fazer o programa de segurança uma vez e deixar lá?",
+   "A firma precisa avaliar se a segurança tá funcionando?",
+   "Sou do RH, temos que medir o desempenho em segurança e saúde?",
+   "O patrão é obrigado a melhorar o que não tá dando certo na segurança?",
+   "Tem que acompanhar se os acidentes na oficina estão diminuindo?",
+   "A norma cobra evolução na segurança do trabalho da empresa?",
+   "Minha firma nunca revê como anda a segurança, pode isso?"
+  ],
+  "nr1-1.5.3.5": [
+   "Várias firmas no mesmo lugar, cada uma cuida só da sua segurança?",
+   "Trabalho numa obra com três empreiteiras, elas têm que se combinar?",
+   "Sou terceirizado, a outra empresa do prédio tem que proteger a gente junto?",
+   "Minha loja divide o galpão com outra, precisamos agir juntos nos riscos?",
+   "A faxina terceirizada entra na prevenção feita no local?",
+   "Quem protege os funcionários quando tem mais de uma firma trabalhando ali?",
+   "Empresas trabalhando ao mesmo tempo no local precisam integrar a segurança?",
+   "O perigo que a outra firma causa tem que ser tratado em conjunto?"
+  ],
+  "nr1-1.5.4.1": [
+   "Na hora de levantar os perigos, tenho que seguir as outras normas?",
+   "Quem faz a análise de riscos precisa olhar a lei de segurança?",
+   "Posso avaliar os perigos da firma do meu jeito, sem olhar as normas?",
+   "A análise dos riscos da oficina tem que considerar o que as NRs mandam?",
+   "Além dessa norma, tem outra exigência pra conferir ao avaliar riscos?",
+   "O levantamento de perigos da empresa precisa respeitar a legislação?",
+   "Se uma norma específica pede algo, isso entra na avaliação de risco?",
+   "Sou do RH, o que a avaliação de perigos tem que levar em conta?"
+  ],
+  "nr1-1.5.4.2": [
+   "Vou abrir uma loja, preciso olhar os perigos antes de começar a funcionar?",
+   "Comprei máquina nova e mudei o processo, tenho que levantar os riscos de novo?",
+   "Minha firma já funciona há anos, ainda preciso fazer esse levantamento?",
+   "Achei um perigo claro na oficina, tenho que resolver na hora?",
+   "E se não der pra consertar o risco agora, onde eu registro?",
+   "Quando não dá pra acabar com o perigo, o que a empresa faz depois?",
+   "Pra que serve essa primeira olhada nos riscos do trabalho?",
+   "Posso juntar o levantamento inicial com a etapa de identificar os perigos?"
+  ],
+  "nr1-1.5.4.3": [
+   "Como faço a lista dos perigos da minha oficina?",
+   "Tenho que escrever que machucado ou doença cada perigo pode causar?",
+   "Precisa dizer de onde vem o perigo, tipo qual máquina?",
+   "Tem que apontar quais funcionários ficam expostos a cada risco?",
+   "Se só uma pessoa corre o risco, ainda tem que colocar no levantamento?",
+   "Perigo que vem de fora da firma, como assalto ou enchente, precisa entrar?",
+   "Sou motorista, os riscos de fora ligados ao meu serviço contam?",
+   "O que não pode faltar quando a empresa identifica os perigos?"
+  ],
+  "nr1-1.5.4.4": [
+   "Como a empresa decide se um risco é alto ou baixo?",
+   "De quanto em quanto tempo tem que refazer a avaliação de riscos?",
+   "Teve acidente na firma, precisa revisar a avaliação dos riscos?",
+   "O pessoal ou a CIPA pode pedir pra reavaliar um perigo?",
+   "Se o mesmo perigo pode cortar ou até matar, qual eu considero?",
+   "Tenho certificação em gestão de segurança, o prazo de revisão é maior?",
+   "Preciso deixar escrito o critério que usei pra classificar os riscos?",
+   "Mudei o jeito de trabalhar e apareceu risco novo, tenho que avaliar de novo?"
+  ],
+  "nr1-1.5.5.1": [
+   "Quando a empresa é obrigada a tomar providência contra um risco?",
+   "Posso só entregar EPI em vez de proteger todo mundo de uma vez?",
+   "Se não dá pra instalar proteção coletiva agora, o que faço enquanto isso?",
+   "O que vem primeiro: mudar a rotina de trabalho ou dar equipamento pessoal?",
+   "Vários colegas com dor no braço por causa do serviço, a firma tem que agir?",
+   "Depois de um acidente a análise pediu mudança, a empresa precisa fazer?",
+   "Têm que me explicar como usar a proteção nova e o que ela não segura?",
+   "Vão rodiziar o pessoal pra diminuir o risco, isso vale como prevenção?"
+  ],
+  "nr1-1.5.5.2": [
+   "A empresa precisa ter um plano do que vai fazer contra os riscos?",
+   "O plano de segurança tem que ter prazo?",
+   "Precisa dizer quem é o responsável por cada providência?",
+   "Risco que pega mais gente tem que ser resolvido primeiro?",
+   "Como vou saber se a medida de segurança deu resultado, tem que acompanhar?",
+   "O que já tá funcionando também entra no plano da firma?",
+   "Sou dona de oficina, como organizo as melhorias de segurança?",
+   "Prometeram trocar a proteção da máquina, tem que estar num cronograma?"
+  ],
+  "nr1-1.5.5.3": [
+   "A firma tem que anotar as melhorias de segurança que fez?",
+   "Depois de instalar a proteção, precisa conferir se tá funcionando?",
+   "A empresa tem que inspecionar máquinas e o local de trabalho?",
+   "Tem que continuar medindo ruído ou produto químico no ambiente?",
+   "A gente, trabalhadores, pode participar do acompanhamento da segurança?",
+   "A medida não resolveu nada, a empresa é obrigada a corrigir?",
+   "Mudaram uma coisa uma vez e pararam, tem que checar se continua sendo feito?",
+   "Se a ajustagem na proteção mudar, isso precisa ser registrado?"
+  ],
+  "nr1-1.5.5.4": [
+   "A empresa tem que cuidar da saúde dos funcionários por causa dos riscos?",
+   "Os exames da firma têm a ver com os perigos do meu serviço?",
+   "Basta fazer exame só quando alguém passa mal?",
+   "O cuidado com a saúde precisa ser planejado e contínuo?",
+   "Em qual norma vejo como funciona o controle médico dos empregados?",
+   "Trabalho com químico, meu acompanhamento de saúde deve ser diferente?",
+   "A parte médica tem que andar junto com a segurança da empresa?",
+   "Sou do RH, o acompanhamento de saúde é uma vez e pronto?"
+  ],
+  "nr1-1.5.5.5": [
+   "Teve acidente na firma, o patrão é obrigado a investigar?",
+   "Doença causada pelo serviço também precisa ser analisada?",
+   "Quase caiu uma carga em cima da gente, tem que investigar mesmo sem ferido?",
+   "A análise do acidente precisa ficar por escrito?",
+   "Vão perguntar pra quem trabalha lá o que aconteceu?",
+   "Na investigação olham a pressa e a organização do serviço ou só o erro da pessoa?",
+   "Depois de investigar, a empresa tem que usar isso pra melhorar a proteção?",
+   "Que coisas têm que olhar quando um funcionário se machuca?"
+  ],
+  "nr1-1.5.6.1": [
+   "A empresa precisa ter um plano pra emergência?",
+   "Se pegar fogo na loja, tem que existir um jeito certo de agir?",
+   "O plano de emergência depende do tipo de serviço da firma?",
+   "Basta escrever o procedimento ou tem que pôr em prática e manter?",
+   "Minha oficina é pequena, preciso de procedimento de emergência?",
+   "Trabalho em clínica, a firma tem que definir o que fazer numa urgência?",
+   "A norma manda a empresa se preparar pra acidente grave ou vazamento?",
+   "Quem decide como responder a emergências tem que olhar os riscos do local?"
+  ],
+  "nr1-1.5.6.2": [
+   "O plano de emergência tem que ter o quê, no mínimo?",
+   "A firma precisa definir quem faz os primeiros socorros?",
+   "Tem que estar combinado como levar o acidentado pro hospital?",
+   "Precisa dizer como o pessoal sai do local numa emergência?",
+   "A empresa tem que ter material pra socorrer quem se machuca?",
+   "E se for um desastre muito grande, o plano precisa prever?",
+   "Quem é o responsável por tirar a gente do prédio se der problema?",
+   "Desmaiou um colega no serviço, a firma devia ter isso previsto?"
+  ],
+  "nr1-1.5.6.3": [
+   "A empresa é obrigada a fazer simulado de emergência?",
+   "De quanto em quanto tempo tem que ter treino de abandono do prédio?",
+   "Fizemos o simulado, preciso guardar alguma prova?",
+   "O plano de emergência precisa dizer quando vai ter simulado?",
+   "Lista de presença e foto servem pra mostrar que o simulado aconteceu?",
+   "Na minha firma nunca teve treino de incêndio e o plano prevê, pode?",
+   "Quem define a frequência dos simulados?",
+   "Sou do RH, o que faço depois de um simulado?"
+  ],
+  "nr1-1.5.7.1": [
+   "Quais papéis o programa de riscos tem que ter?",
+   "O PGR é só um documento ou tem mais de um?",
+   "Fiz só a lista de riscos, falta alguma coisa?",
+   "O plano de ação faz parte obrigatória do PGR?",
+   "O que é o mínimo que o fiscal espera ver no PGR?",
+   "Contratei alguém pra fazer o PGR, o que ele tem que me entregar?",
+   "Só o plano de melhorias sem levantamento de riscos serve?",
+   "Minha oficina precisa de inventário de riscos no programa?"
+  ],
+  "nr1-1.5.7.2": [
+   "Os documentos do programa de riscos precisam de data e assinatura?",
+   "Quem responde pela elaboração do PGR, a firma ou quem foi contratado?",
+   "Posso pedir pra ver o programa de riscos da empresa onde trabalho?",
+   "O sindicato tem direito de ver o PGR?",
+   "O fiscal pode pedir os papéis de risco a qualquer hora?",
+   "A firma pode guardar o PGR trancado e não mostrar pra ninguém?",
+   "PGR sem assinatura vale?",
+   "Sou do RH, o programa de riscos tem que ficar disponível pro funcionário?"
+  ],
+  "nr1-1.5.7.3": [
+   "O que tem que ter na lista de riscos da empresa?",
+   "Por quantos anos preciso guardar o histórico dos riscos?",
+   "A lista de perigos precisa ser atualizada ou faz uma vez só?",
+   "Tem que descrever as atividades e o ambiente de trabalho no levantamento?",
+   "Precisa constar quais trabalhadores ficam expostos a cada perigo?",
+   "As proteções que já existem na oficina entram no inventário?",
+   "Medição de poeira e a análise de ergonomia vão nesse documento?",
+   "Saí da firma faz tempo, o registro dos riscos antigos ainda deve existir?"
+  ],
+  "nr1-1.5.8.1": [
+   "Contratei uma terceirizada, ela entra no meu programa de riscos?",
+   "Posso usar o programa da própria contratada em vez do meu?",
+   "Sou terceirizada, que papéis de risco tenho que entregar pra quem contratou?",
+   "Chamo um autônomo que tem a própria empresa e trabalha só, tenho que protegê-lo?",
+   "Os sócios que fazem o serviço na minha firma ficam cobertos pela minha prevenção?",
+   "A empresa principal cuida da segurança de quem é de fora e trabalha lá dentro?",
+   "O serviço é num local marcado em contrato, fora da sede. A contratante cuida?",
+   "Presto serviço dentro de outra firma, quem prevê as medidas pra minha equipe?"
+  ],
+  "nr1-1.5.8.2": [
+   "A empresa que me contratou tem que avisar os perigos do lugar?",
+   "Vou fazer manutenção numa fábrica, eles precisam me contar os riscos de lá?",
+   "Contratei um pintor terceirizado, tenho que falar o que é perigoso aqui?",
+   "Sou da limpeza terceirizada, o hospital deve avisar sobre contaminação?",
+   "O contratante pode esconder um risco que afeta quem presta serviço?",
+   "Que riscos a contratante precisa passar pra contratada?",
+   "Trabalho de fora numa obra, o dono da obra tem que informar os perigos?",
+   "A firma principal deve alertar a empreiteira antes dos riscos que são dela?"
+  ],
+  "nr1-1.5.8.3": [
+   "A terceirizada precisa avisar o cliente dos riscos que o serviço dela traz?",
+   "Vou soldar dentro de uma loja, tenho que informar os perigos pra eles?",
+   "Minha empresa presta serviço: o que devo comunicar pra quem contratou?",
+   "A dedetizadora tem que me contar o risco do veneno que vai usar aqui?",
+   "Contratei uma firma pra obra, ela pode ficar quieta sobre os perigos que traz?",
+   "Sou contratada e uso produto químico no cliente, preciso avisar?",
+   "O risco que eu levo pra empresa do cliente é obrigação minha informar?",
+   "Quem presta serviço também deve alertar o contratante, ou só o contrário?"
+  ],
+  "nr1-1.5.8.4": [
+   "Quando o serviço da terceirizada mistura com o nosso, quem resolve o risco?",
+   "A contratante e a contratada têm que decidir a prevenção juntas?",
+   "Quem coordena a segurança quando tem empresa de fora trabalhando aqui?",
+   "Sou terceirizado e opero perto da máquina da fábrica, quem combina a proteção?",
+   "Posso deixar a segurança toda por conta da empreiteira?",
+   "O perigo surge das duas firmas trabalhando juntas, o que fazer?",
+   "A empresa dona do local precisa comandar as medidas de prevenção?",
+   "Contratei solda na minha oficina em funcionamento, eu que coordeno os cuidados?"
+  ],
+  "nr1-1.7.1": [
+   "O patrão é obrigado a dar treinamento pro funcionário?",
+   "A firma tem que me ensinar antes de eu fazer serviço perigoso?",
+   "Quem tem que pagar e organizar o curso de segurança, eu ou a empresa?",
+   "Trabalho com eletricidade, a empresa precisa me dar curso?",
+   "Sou dona de oficina, tenho que treinar meus funcionários?",
+   "Onde diz quais cursos de segurança a empresa tem que oferecer?",
+   "A empresa pode se negar a dar o curso que a norma pede?",
+   "Sou do RH, os treinamentos das NRs são responsabilidade da firma?"
+  ],
+  "nr1-1.7.1.1": [
+   "O que tem que vir escrito no certificado do curso de segurança?",
+   "Terminei o treinamento, tenho que receber certificado?",
+   "Certificado sem carga horária vale?",
+   "O trabalhador precisa assinar o certificado?",
+   "Tem que aparecer o nome de quem deu o curso e a formação da pessoa?",
+   "Precisa de assinatura do responsável técnico no certificado?",
+   "Treinamento de reciclagem também gera certificado?",
+   "Meu certificado não diz o que foi ensinado nem onde foi, tá certo?"
+  ],
+  "nr1-1.7.1.2": [
+   "Posso começar a trabalhar antes de fazer o curso de segurança?",
+   "Fiquei sete meses afastado, preciso fazer treinamento de novo na volta?",
+   "Teve acidente grave na firma, tem que treinar o pessoal outra vez?",
+   "De quanto em quanto tempo tenho que reciclar o curso?",
+   "Se a norma não fala o prazo da reciclagem, quem decide?",
+   "Mudaram o jeito de operar e o risco mudou, precisa de novo treinamento?",
+   "Quais tipos de treinamento a empresa tem que dar?",
+   "Quantas horas tem que ter o curso extra depois de uma mudança?"
+  ],
+  "nr1-1.7.1.3": [
+   "Aprender na prática com alguém supervisionando conta como capacitação?",
+   "O treinamento pode ter simulado?",
+   "Curso pra operar empilhadeira pode fazer parte da capacitação?",
+   "Orientar o novato durante o serviço vale como parte do treinamento?",
+   "Estágio prático pode entrar no curso da firma?",
+   "Habilitação pra dirigir máquina entra na formação do funcionário?",
+   "A capacitação tem que ser só em sala de aula?",
+   "Sou do RH, o que mais posso incluir além das aulas?"
+  ],
+  "nr1-1.7.2": [
+   "O curso de segurança conta como hora trabalhada?",
+   "Fiz treinamento no sábado, a firma tem que pagar essas horas?",
+   "O patrão pode mandar eu fazer o curso fora do horário sem receber?",
+   "Tempo de reciclagem obrigatória vira hora extra se passar da jornada?",
+   "Posso ter que repor as horas que fiquei no treinamento?",
+   "Curso online da norma feito em casa conta como trabalho?",
+   "A empresa pode descontar o dia em que eu estava no treinamento?",
+   "Sou enfermeira, o treinamento na folga é tempo de serviço?"
+  ],
+  "nr1-1.7.3": [
+   "Tenho direito de receber o certificado do curso?",
+   "A firma pode ficar com meu certificado e não me dar?",
+   "A empresa precisa guardar cópia do certificado?",
+   "Saí do treinamento e não me entregaram nada, pode?",
+   "Sou do RH, basta entregar o certificado ou tenho que arquivar uma via?",
+   "Posso pedir meu certificado de trabalho em altura pra firma?",
+   "Se o fiscal pedir, a loja tem que ter a cópia do certificado?",
+   "O certificado é do funcionário ou fica só com o patrão?"
+  ],
+  "nr1-1.7.4": [
+   "O curso que fiz tem que ficar registrado na minha ficha?",
+   "A empresa precisa anotar os treinamentos nos documentos do funcionário?",
+   "Sou do RH, onde registro que o empregado foi capacitado?",
+   "Só guardar o certificado na gaveta basta ou vai no registro dele?",
+   "Meu treinamento de máquina deve constar nos meus papéis da firma?",
+   "A ficha do empregado tem que mostrar os cursos de segurança?",
+   "Na minha oficina preciso anotar no cadastro quem já foi treinado?",
+   "Fiz reciclagem, isso entra no meu histórico na empresa?"
+  ],
+  "nr1-1.7.5": [
+   "Posso juntar o curso de segurança com outro treinamento da firma?",
+   "Dá pra fazer o curso da norma no mesmo dia da integração?",
+   "Juntando os treinamentos, posso encurtar as horas exigidas?",
+   "Se misturar com o curso da empresa, pode cortar algum assunto da norma?",
+   "Sou do RH, posso fazer um treinamento só pra várias coisas?",
+   "O curso obrigatório tem que ser separado dos outros?",
+   "Pode ensinar segurança junto com o treinamento de vendas da loja?",
+   "Treinamento combinado precisa respeitar a carga horária da norma?"
+  ],
+  "nr1-1.7.6": [
+   "Já fiz parte desse curso aqui na firma, preciso fazer de novo?",
+   "Dá pra aproveitar matéria de um treinamento anterior da mesma empresa?",
+   "Curso feito há três anos ainda pode ser aproveitado?",
+   "Se o curso velho teve menos horas que o novo, serve?",
+   "Quem aprova o aproveitamento de um treinamento?",
+   "Mudei de setor na mesma firma, o que já estudei conta?",
+   "Quando a norma não diz prazo, até quando vale o curso antigo pra aproveitar?",
+   "Sou do RH, o que preciso pra não repetir conteúdo com o funcionário?"
+  ],
+  "nr1-1.7.6.1": [
+   "Aproveitei um curso antigo, isso tem que aparecer no certificado?",
+   "A validade do curso novo conta a partir de qual data?",
+   "Usaram meu treinamento do ano passado, quando vence o novo?",
+   "Precisa escrever no certificado qual conteúdo foi aproveitado?",
+   "Tem que colocar a data do curso que foi reaproveitado?",
+   "Aproveitei dois cursos antigos, qual data vale pro vencimento?",
+   "Por que meu certificado novo vence antes do esperado se usaram matéria antiga?",
+   "Sou do RH, como registro o aproveitamento de um treinamento?"
+  ],
+  "nr1-1.7.7": [
+   "Fiz o curso em outra firma, a nova pode aceitar?",
+   "A empresa é obrigada a aceitar meu treinamento antigo ou ela avalia?",
+   "Posso fazer só um complemento em vez do curso inteiro?",
+   "Tenho certificado de outro emprego, preciso repetir tudo?",
+   "A firma pode analisar o curso que fiz por conta própria?",
+   "Sou do RH, posso validar o treinamento que o candidato já tem?",
+   "Meu curso pode ser aproveitado com umas horas a mais?",
+   "Quem decide se meu treinamento anterior serve aqui?"
+  ],
+  "nr1-1.7.7.1": [
+   "O que a firma olha pra aceitar o curso que fiz no outro emprego?",
+   "Meu curso tem mais de dois anos, ainda podem validar?",
+   "Importa o que eu fazia na empresa antiga pra aceitarem o certificado?",
+   "Se a função nova é diferente, o curso antigo serve?",
+   "Fiz menos horas do que aqui pedem, o que levam em conta?",
+   "O conteúdo do meu curso precisa bater com o que é exigido?",
+   "Sou do RH, o que conferir antes de validar treinamento de fora?",
+   "Curso dentro do prazo da norma pode ser aceito na firma nova?"
+  ],
+  "nr1-1.7.8": [
+   "A firma aceitou meu curso antigo, ainda tem que me dar certificado?",
+   "Se só completaram meu treinamento, quem emite o certificado?",
+   "O certificado novo precisa mostrar a data do curso antigo?",
+   "A empresa pode usar o certificado da outra firma e não emitir nenhum?",
+   "Aproveitaram tudo do meu curso, mesmo assim preciso de certificado daqui?",
+   "Sou do RH, o que escrever no certificado de quem teve curso validado?",
+   "Fiz só a complementação, tem que constar quando fiz o resto?",
+   "A responsabilidade pelo certificado continua sendo da empresa?"
+  ],
+  "nr1-1.7.8.1": [
+   "Validaram meu curso antigo, quando tenho que reciclar?",
+   "O prazo da reciclagem conta do curso velho ou do complemento?",
+   "Fiz complementação este mês, meu curso vale a partir de hoje?",
+   "Aproveitaram dois treinamentos, qual data manda no vencimento?",
+   "Por que me chamaram pra reciclar tão cedo depois de validar o curso?",
+   "Sou do RH, que data uso pra controlar o vencimento do treinamento validado?",
+   "O curso que trouxe de outra firma zera o prazo quando é aceito?",
+   "Como calculo a próxima reciclagem de quem teve curso aproveitado?"
+  ],
+  "nr1-1.7.9": [
+   "Posso fazer o curso de segurança pela internet?",
+   "Treinamento online vale pra norma?",
+   "Dá pra fazer parte em casa e parte presencial?",
+   "Qualquer curso a distância serve ou tem exigências?",
+   "Onde ficam as regras pro curso online valer?",
+   "Sou dona de oficina, posso treinar a equipe por vídeo?",
+   "Curso pelo celular é aceito pela fiscalização se seguir os requisitos?",
+   "A empresa que dá o curso online precisa ter estrutura de ensino?"
+  ],
+  "nr1-1.7.9.1": [
+   "A parte prática do curso pode ser feita online?",
+   "Posso fazer a prática de trabalho em altura pelo computador?",
+   "Quando a aula prática a distância é permitida?",
+   "Curso todo pela internet, inclusive a prática, vale?",
+   "Se a norma do meu serviço não fala nada, a prática pode ser remota?",
+   "A firma pode trocar a prática por vídeo?",
+   "Sou do RH, preciso fazer a parte prática presencial?",
+   "Quem permite a prática a distância no treinamento?"
+  ]
+ }
+}
