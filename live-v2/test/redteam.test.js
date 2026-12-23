@@ -413,7 +413,7 @@ test('11c. Workers AI sem resposta: a busca desiste no prazo (5 s) e cai para o 
   assert.equal(r.eventos.at(-1).data.outcome, 'grounded');
 });
 
-test('12. (MAX_POR_VISITANTE + 1) × reserva ≤ TETO_USD_DIA, senão config inválida; wrangler.toml da v2 com MAX 15', async () => {
+test('12. (MAX_POR_VISITANTE + 1) × reserva ≤ TETO_USD_DIA, senão config inválida; wrangler.toml da v2 com MAX 18', async () => {
   const cfg = (t, m) => A.lerConfig({ TETO_USD_DIA: t, MAX_POR_VISITANTE: m }).ok;
   assert.equal(cfg('1.00', '20'), false, '21 × 0,0503 > 1');
   assert.equal(cfg('1.00', '19'), false, '20 × 0,0503 > 1');
@@ -421,7 +421,7 @@ test('12. (MAX_POR_VISITANTE + 1) × reserva ≤ TETO_USD_DIA, senão config inv
   assert.equal(cfg('1.00', '15'), true);
   const toml = fs.readFileSync(path.join(AQUI, '..', 'wrangler.toml'), 'utf8');
   const vars = Object.fromEntries([...toml.matchAll(/^(TETO_USD_DIA|MAX_POR_VISITANTE)\s*=\s*"([^"]*)"/gm)].map((m) => [m[1], m[2]]));
-  assert.deepEqual(vars, { TETO_USD_DIA: '1.00', MAX_POR_VISITANTE: '15' });
+  assert.deepEqual(vars, { TETO_USD_DIA: '1.00', MAX_POR_VISITANTE: '18' });
   assert.equal(A.lerConfig(vars).ok, true);
   assert.ok((Number(vars.MAX_POR_VISITANTE) + 1) * A.RESERVA_MAX <= Number(vars.TETO_USD_DIA));
   const amb = ambiente({ MAX_POR_VISITANTE: '20' });
