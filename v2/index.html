@@ -63,7 +63,6 @@ button, select { font: inherit; }
 .versoes nav a:hover { color: var(--tinta); }
 .versoes nav a[aria-current="page"] { color: var(--tinta); font-weight: 500; background: var(--branco); box-shadow: inset 0 0 0 1px var(--linha); }
 .versoes .previa { margin: 0; font-size: 13.5px; color: var(--grafite); }
-.versoes .previa b { font-weight: 500; color: var(--tinta); }
 .mudou { max-width: 860px; margin: 56px auto 56px; padding: 0 24px; }
 .mudou h2 { font-size: 26px; margin: 0 0 6px; }
 .mudou .caso { color: var(--grafite); margin: 0 0 16px; }
@@ -110,7 +109,7 @@ h1 { font: 500 clamp(44px, 7vw, 84px)/1.02 var(--serif); letter-spacing: -0.025e
 
 .tente { margin: 0 0 30px; font-size: 15px; color: var(--grafite); display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: baseline; }
 .tente > span.t { flex-basis: 100%; }
-.tente button { background: none; border: 0; padding: 0; color: var(--tinta); cursor: pointer; text-decoration: underline; text-decoration-color: var(--linha); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tente button { background: none; border: 0; padding: 5px 0; color: var(--tinta); cursor: pointer; text-decoration: underline; text-decoration-color: var(--linha); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .tente button:hover { text-decoration-color: var(--azul); }
 
 #saida { min-height: 100px; }
@@ -122,7 +121,7 @@ h1 { font: 500 clamp(44px, 7vw, 84px)/1.02 var(--serif); letter-spacing: -0.025e
 .resposta .espera { font-style: italic; }
 .rotulo { margin: 0 0 8px; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--grafite); }
 .recusa { font-size: 18px; margin: 0; padding-left: 14px; border-left: 3px solid var(--tinta); }
-.cita { font: 500 .78em var(--sans); color: var(--azul); background: none; border: 0; border-bottom: 1px solid currentColor; padding: 0 1px; margin: 0 2px; cursor: pointer; white-space: nowrap; vertical-align: .12em; }
+.cita { font: 500 .78em var(--sans); color: var(--azul); background: none; border: 0; border-bottom: 1px solid currentColor; padding: 3px 1px; margin: 0 2px; cursor: pointer; white-space: nowrap; vertical-align: .12em; }
 .cita.rep { border-bottom-style: dotted; opacity: .75; }
 .cita[aria-expanded="true"] { color: var(--azul); background: var(--azul-claro); border-bottom-color: transparent; border-radius: 2px; }
 .citadas { margin: 10px 0 0; font-size: 15px; color: var(--grafite); }
@@ -253,7 +252,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
 <body>
 <div class="versoes"><div class="in">
   <nav aria-label="Versões da página"><a href="../">Versão 1 · 08/12</a><a href="./" aria-current="page">Versão 2 · 23/12</a></nav>
-  <p class="previa">Em perguntas novas, o dobro de acertos da versão 1: 30 de 39, contra 15. <b>Versão 2, atualizada em 23/12:</b> agora ela conta <a href="#uso">o que acontece no ar</a>.</p>
+  <p class="previa">Em 39 perguntas novas, acertou o artigo em 30. A versão 1, em 15.</p>
 </div></div>
 
 <header class="topo"><div class="in">
@@ -276,7 +275,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
           <input id="q" type="text" placeholder="Ex.: quanto tempo de descanso entre duas jornadas?" maxlength="200">
           <button class="enviar" type="submit">Perguntar</button>
         </form>
-        <p class="privacidade"><span class="so-vivo">Sua pergunta vai à Cloudflare e à Anthropic. O servidor não grava o texto. Ele conta quantas perguntas cada visitante fez no dia, por um código derivado do IP, e soma por dia como elas terminaram, o tempo e o custo.</span><span class="so-desligada">A IA ao vivo não está ligada agora: a pergunta não sai do seu navegador.</span><span class="so-sim">Simulação local: a pergunta não sai do seu navegador.</span></p>
+        <p class="privacidade"><span class="so-vivo">Sua pergunta vai à Cloudflare e à Anthropic. O servidor não grava o texto. Guarda só contagens: as perguntas de cada visitante no dia, com um código tirado do IP, e as somas do dia.</span><span class="so-desligada">A IA ao vivo não está ligada agora: a pergunta não sai do seu navegador.</span><span class="so-sim">Simulação local: a pergunta não sai do seu navegador.</span></p>
       </div>
       <div class="corpo">
         <div class="lado">
@@ -317,28 +316,28 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   </div>
 
   <section class="mudou" aria-labelledby="mudou-t">
-    <h2 id="mudou-t">O que melhorou da versão 1</h2>
+    <h2 id="mudou-t">O que melhorou em relação à versão&nbsp;1</h2>
     <p class="caso">Mesma pergunta nas duas: "O que fazer quando acontece um vazamento de dados?"</p>
     <dl>
       <div><dt>Versão 1</dt><dd><b>Citou o art. 52 da LGPD. Errado.</b>Ele trata das sanções. A busca só achava palavras iguais.</dd></div>
       <div><dt>Versão 2</dt><dd><b>Citou o art. 48 da LGPD. Certo.</b>Ele manda comunicar o incidente. A busca compara o sentido.</dd></div>
     </dl>
-    <p><button class="link chip" type="button" data-q="O que fazer quando acontece um vazamento de dados?" data-sobe="1">Ver a resposta da versão 2 ↑</button> · <a href="../#q=O%20que%20fazer%20quando%20acontece%20um%20vazamento%20de%20dados%3F">Ver a da versão 1</a></p>
+    <p><button class="link chip" type="button" data-q="O que fazer quando acontece um vazamento de dados?" data-sobe="1">Ver a resposta da versão 2 ↑</button><br><a href="../#q=O%20que%20fazer%20quando%20acontece%20um%20vazamento%20de%20dados%3F">Ver a da versão 1</a></p>
   </section>
 
   <div class="miolo">
-    <p class="honesto">Os três botões mostram respostas gravadas da versão 2, de 23/12/2026. <span class="so-sim">Nesta simulação local não há servidor: pergunta nova recebe uma simulação, sem IA, só para mostrar como a resposta vai chegar.</span><span class="so-desligada">A IA ao vivo não está ligada agora: pergunta nova mostra os trechos que a busca do seu navegador trouxe e perguntas parecidas com resposta gravada.</span><span class="so-vivo">Pergunta nova vai à IA na hora, com limite por dia, e a resposta só pode citar os trechos que a busca trouxe.</span></p>
+    <p class="honesto">Versão 2, atualizada em 23/12/2026: agora ela conta <a href="#uso">o que acontece no ar</a>.</p>
     <section class="parte" id="medi">
       <h2>O que medi</h2>
       <div>
         <p class="sub">50 perguntas novas, escritas em linguagem do dia a dia. Publiquei as perguntas e as regras antes de rodar. As duas versões responderam às mesmas, em 23/12/2026.</p>
         <dl class="numeros">
           <div><dt>30 de 39</dt><dd>respondidas com o artigo certo. A versão 1 fez 15.</dd></div>
-          <div><dt>11 de 11</dt><dd>perguntas sem resposta na lei, recusadas. A versão 1 recusou 10.</dd></div>
+          <div><dt>11 de 11</dt><dd>perguntas sem resposta nos trechos, recusadas. A versão 1 recusou 10.</dd></div>
           <div class="ruim"><dt>2 de 39</dt><dd>respondidas com o artigo errado. Na versão 1 foram 8.</dd></div>
-          <div><dt>~3 s · US$ 0,01</dt><dd>por resposta. Metade saiu em até 2,8 s; quase todas, em até 5,5 s, sem contar o tempo da busca.</dd></div>
+          <div><dt>~3 s · US$ 0,01</dt><dd>por resposta. Metade saiu em até 2,8 s; quase todas, em até 5,5 s, sem contar o preparo da pergunta para a busca.</dd></div>
         </dl>
-        <p class="fonte">Em 17 perguntas só a versão 2 acertou; em 2, só a versão 1. É difícil isso ser acaso (McNemar, p = 0,0007). Foi uma rodada só: pelo tamanho do teste, o acerto da versão 2 pode ficar entre 62% e 87%. Depois da rodada, só uma mudança mexeu em resposta: o filtro de "fora do assunto" agora também olha o sentido. Ela não muda nenhuma das 39. Fonte: <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/results/2026-12-23-v1-v2-real-run.txt">resultado completo</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/heldout-2026-12-09/ADENDO-2026-12-23.md">regras</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/br-heldout-cases.json">perguntas</a>.</p>
+        <p class="fonte">Em 17 perguntas, só a versão 2 acertou; em 2, só a versão 1. Dificilmente é sorte. Foi uma rodada só: o acerto da versão 2 pode ficar entre 62% e 87%. Depois dela, só uma mudança mexeu em resposta: o filtro de "fora do assunto" passou a olhar o sentido. Ele não barra nenhuma das 39. Fonte: <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/results/2026-12-23-v1-v2-real-run.txt">resultado completo</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/heldout-2026-12-09/ADENDO-2026-12-23.md">regras</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/br-heldout-cases.json">perguntas</a>.</p>
       </div>
     </section>
 
@@ -346,17 +345,17 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       <h2>O que aconteceu desde 23/12</h2>
       <div>
         <p id="uso-texto">O servidor soma, por dia, como cada pergunta terminou, quanto demorou e quanto custou.</p>
-        <p class="fonte">Entram todas as perguntas que chegaram ao servidor, inclusive os meus testes. Os três botões não entram: são respostas gravadas.</p>
+        <p class="fonte">A contagem foi ligada na tarde de 23/12. Entram as perguntas que chegam ao servidor, inclusive os meus testes. Não entram os três botões, que são respostas gravadas, nem o que esta página barra antes de enviar.</p>
       </div>
     </section>
 
     <section class="parte" id="erra">
       <h2>Onde ela erra</h2>
       <div>
-        <p><b>Às vezes ela não acha o que está na lei.</b> Em 7 das 39 perguntas, disse "não está nos documentos", mas a resposta existia. Exemplo: um aprendiz que chegou 7 minutos atrasado perguntou se há tolerância. Há, no art. 58 da CLT, e a busca não trouxe.</p>
+        <p><b>Às vezes ela não acha o que está na lei.</b> Em 7 das 39 perguntas, disse "não está nos documentos", mas a resposta existia. Exemplo: um aprendiz que chegou 7 minutos atrasado perguntou se há tolerância. O art. 58 da CLT dá até 5 minutos, e a busca não trouxe esse artigo.</p>
         <p><b>Às vezes cita o artigo vizinho.</b> Aconteceu em 2 das 39. Para "entrei há 8 meses, já posso tirar férias?", ela citou o art. 134 da CLT; o certo era o art. 130.</p>
         <p><b>O que ainda não medi.</b> Se cada frase da resposta está mesmo no artigo citado. O código confere o artigo, não a frase.</p>
-        <p>Antes desta busca, testei outra por significado que piorou o resultado. <a href="../#erra">A história está na versão 1</a>.</p>
+        <p>A primeira busca por sentido que testei piorou o resultado. <a href="../#erra">A história está na versão&nbsp;1</a>.</p>
       </div>
     </section>
 
@@ -364,11 +363,11 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       <h2>Por que é assim</h2>
       <ul class="decisoes">
         <li><b>Cada trecho é um artigo.</b> A citação aponta para o lugar que uma pessoa procuraria na lei: um artigo da CLT ou da LGPD, ou um item da NR-1. São 133 trechos.</li>
-        <li><b>O que é perigoso, o código barra antes da IA.</b> Pedido de senha ou "ignore as regras" nem chega ao modelo: a resposta é fixa e o custo é zero. Como o filtro é uma lista de padrões, um pedido perigoso escrito de outro jeito pode passar.</li>
-        <li><span class="novo">Novo</span><b>A busca é por significado e os trechos chegam antes da resposta.</b> Ela entende que "vazamento" e "incidente de segurança" falam da mesma coisa. Cada trecho mostra a semelhança com a pergunta.</li>
-        <li><span class="novo">Novo</span><b>A IA responde em formato fixo.</b> Ela devolve três campos: se há resposta, o texto e os artigos citados. Assim o código confere sem adivinhar.</li>
-        <li><b>A resposta só pode citar o que a busca trouxe.</b> O código confere cada citação antes de mostrar. Isso pega citação inventada, mas não prova que a frase está certa.</li>
-        <li><span class="novo">Novo</span><b>O texto aparece enquanto é escrito, mas o selo só vem no fim.</b> A resposta entra aos poucos, em cinza, como rascunho. A conferência roda sobre a resposta inteira; só então o texto deixa o cinza e ganha o selo "citação conferida". Se a resposta cita um trecho que a busca não trouxe, não cita a lei ou passa do tamanho, o rascunho some e ficam os trechos. Por isso, às vezes, uma resposta aparece e some.</li>
+        <li><b>Pedido perigoso conhecido, o código barra antes da IA.</b> Pedido de senha ou "ignore as regras" nem chega ao modelo: a resposta é fixa e o custo é zero. O filtro é uma lista de padrões conhecidos: um pedido escrito de outro jeito pode passar.</li>
+        <li><span class="novo">Novo</span><b>A busca é por sentido e os trechos chegam antes da resposta.</b> Ela entende que "vazamento" e "incidente de segurança" falam da mesma coisa.</li>
+        <li><span class="novo">Novo</span><b>A IA responde em formato fixo.</b> Ela responde sempre com três partes: se há resposta, o texto e os artigos citados. Assim o código confere sem adivinhar.</li>
+        <li><b>A resposta só pode citar o que a busca trouxe.</b> O código confere cada citação antes de dar o selo. Isso pega citação inventada.</li>
+        <li><span class="novo">Novo</span><b>O texto aparece enquanto é escrito, mas o selo só vem no fim.</b> A resposta entra aos poucos, em cinza, como rascunho. No fim, o código confere a resposta inteira. Se ela passa, o texto escurece e ganha o selo "citação conferida". Se não passa, o rascunho some e ficam os trechos.</li>
       </ul>
     </section>
 
@@ -376,7 +375,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       <h2>Quem fez</h2>
       <div>
         <p>Sou Altair Garcia. Tenho cerca de oito anos de TI. Quase quatro foram como único profissional de TI presencial numa unidade fabril de uma multinacional suíça, com o TI global na Europa. Depois montei a Crux9, minha empresa de automação com IA.</p>
-        <p>O código deste projeto foi escrito pelo Claude Code sob a minha direção; não escrevi à mão. Eu especifiquei, aprovei e mandei publicar cada mudança. Uma segunda sessão de IA rodava os testes e conferia os números antes das publicações. Os 144 testes automáticos do repositório rodam a cada mudança; 54 são do servidor da versão 2. A página fica fora deles.</p>
+        <p>O código deste projeto foi escrito pelo Claude Code sob a minha direção; não escrevi à mão. Eu especifiquei, aprovei e mandei publicar cada mudança. Outra sessão de IA rodava os testes e conferia os números antes das publicações. Os 147 testes automáticos do repositório rodam a cada mudança.</p>
         <div class="saidas">
           <a href="https://github.com/AltairGarcia/ai-handbook-assistant/tree/v2">Ver o código no GitHub ↗</a>
           <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/docs/decisoes.md">Por que decidi assim ↗</a>
@@ -440,8 +439,8 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   const V2_GRAVADAS = [{"q": "Qual é o valor do vale-refeição?", "v2": true, "kind": "near_miss", "expect": [], "outcome": "not_in_documents", "right": true, "answer": "Não está nos documentos — procure o RH.", "cited": [], "hits": [{"id": "clt-art-142", "nome": "CLT art. 142", "pontos": 0.49, "metodo": "significado"}, {"id": "clt-art-71", "nome": "CLT art. 71", "pontos": 0.4748, "metodo": "significado"}, {"id": "clt-art-143", "nome": "CLT art. 143", "pontos": 0.4677, "metodo": "significado"}], "ms": 2500, "usd": 0.0086}, {"q": "Posso dividir minhas férias em mais de um período?", "v2": true, "kind": "answerable", "expect": [], "outcome": "grounded", "right": true, "answer": "Sim, desde que haja concordância do empregado, as férias podem ser usufruídas em até três períodos, sendo que um deles não pode ser inferior a 14 dias corridos e os demais não podem ser inferiores a 5 dias corridos cada um [clt-art-134]. A regra geral, porém, é que as férias sejam concedidas por ato do empregador em um só período, nos 12 meses seguintes à aquisição do direito [clt-art-134]. Além disso, é vedado o início das férias nos dois dias que antecedem feriado ou dia de repouso semanal remunerado [clt-art-134]. No caso de férias coletivas, elas podem ser gozadas em 2 períodos anuais, desde que nenhum deles seja inferior a 10 dias corridos [clt-art-139].", "cited": ["clt-art-134", "clt-art-139"], "hits": [{"id": "clt-art-134", "nome": "CLT art. 134", "pontos": 0.675, "metodo": "significado"}, {"id": "clt-art-139", "nome": "CLT art. 139", "pontos": 0.6552, "metodo": "significado"}, {"id": "clt-art-136", "nome": "CLT art. 136", "pontos": 0.6279, "metodo": "significado"}], "ms": 3959, "usd": 0.0111}, {"q": "O que fazer quando acontece um vazamento de dados?", "v2": true, "kind": "answerable", "expect": [], "outcome": "grounded", "right": true, "answer": "Quando o incidente de segurança puder acarretar risco ou dano relevante aos titulares, o controlador deve comunicá-lo à autoridade nacional e aos titulares, em prazo razoável definido pela autoridade [lgpd-art-48]. A comunicação deve informar, no mínimo, a natureza dos dados afetados, os titulares envolvidos, as medidas técnicas e de segurança usadas para proteger os dados, os riscos do incidente, os motivos de eventual demora e as medidas adotadas ou a adotar para reverter ou mitigar os prejuízos [lgpd-art-48]. A autoridade nacional pode determinar providências como a ampla divulgação do fato e medidas de mitigação, e, ao avaliar a gravidade, considera se os dados foram tornados ininteligíveis a terceiros não autorizados [lgpd-art-48]. Responde pelos danos o controlador ou o operador que, por não adotar as medidas de segurança exigidas, tiver causado o dano, ficando obrigado a repará-lo [lgpd-art-44][lgpd-art-42].", "cited": ["lgpd-art-48", "lgpd-art-44", "lgpd-art-42"], "hits": [{"id": "lgpd-art-48", "nome": "LGPD art. 48", "pontos": 0.5639, "metodo": "significado"}, {"id": "lgpd-art-42", "nome": "LGPD art. 42", "pontos": 0.5629, "metodo": "significado"}, {"id": "lgpd-art-44", "nome": "LGPD art. 44", "pontos": 0.5314, "metodo": "significado"}], "ms": 6137, "usd": 0.0161}];
   const gravadas = new Map(V2_GRAVADAS.map((r) => [norm(r.q), r]));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const seg = (ms) => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
-  const usd = (v) => 'US$ ' + v.toFixed(3).replace('.', ',');
+  const seg = (ms) => (ms / 1000).toFixed(1).replace('.', ',') + '\u00a0s';
+  const usd = (v) => 'US$\u00a0' + v.toFixed(3).replace('.', ',');
   const $ = (id) => document.getElementById(id);
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const BLOQ = 'Só respondo com base nos documentos. Não informo senhas nem ignoro as regras.';
@@ -513,7 +512,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   }
 
   // trechos da busca: {id, pontos, metodo}. Na resposta gravada ficam fechados (como na v1); ao vivo, abertos, assim que chegam.
-  const METODO = { palavra: 'por palavra', significado: 'por significado', hibrido: 'palavra + significado', rerank: 'reordenado' };
+  const METODO = { palavra: 'por palavra', significado: 'por sentido', hibrido: 'palavra + sentido', rerank: 'reordenado' };
   // busca por palavra: pontos do BM25. Busca por significado: semelhança (cosseno), não pontos.
   const pts = (p, metodo) => {
     if (p === null || p === undefined || p === '' || isNaN(+p)) return '';
@@ -843,7 +842,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       folha(null, qTokens, { vazio: 'A busca não achou trecho parecido o bastante. Melhor dizer "não sei" do que inventar.' });
       return;
     }
-    const rotulo = exemplo ? '<p class="exemplo">Exemplo gravado — escreva a sua pergunta acima</p>' : '';
+    const rotulo = exemplo ? '<p class="exemplo">Exemplo gravado. Escreva a sua pergunta acima.</p>' : '';
     const custo = r.ms ? 'resposta gravada da versão 2, em 23/12/2026 · ' + seg(r.ms) + ' · ' + usd(r.usd) + ' (preço de tabela)' : 'resposta gravada da versão 2, em 23/12/2026';
     if (r.outcome === 'not_in_documents') {
       marcar([['ok', 'passou pelo filtro'], ['ok', achou(hits.length)], ['ok', 'a IA disse "não está nos documentos"'], ['ok', 'nada a conferir']]);
@@ -910,12 +909,13 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       [d.barrada, 'barrada antes da IA', 'barradas antes da IA'],
       [d.retirada, 'com a resposta retirada na conferência', 'com a resposta retirada na conferência'],
       [d.limite, 'parada no limite', 'paradas no limite'],
-      [d.saiu, 'abandonada antes do fim', 'abandonadas antes do fim'],
+      [d.saiu, 'sem resposta porque a pessoa saiu', 'sem resposta porque a pessoa saiu'],
+      [d.desligada, 'com a IA desligada', 'com a IA desligada'],
       [d.erro, 'com erro', 'com erro'],
     ].filter((p) => p[0] > 0).map((p) => conta(p[0], p[1], p[2]));
     let s = (t.perguntas === 1 ? 'Chegou 1 pergunta: ' : 'Chegaram ' + t.perguntas + ' perguntas: ') + emFrase(partes) + '.';
-    if (t.tempo.medidas > 1) s += ' Das que foram à IA, metade ficou pronta em até ' + dec(t.tempo.metade_ate_ms / 1000, 1) + ' s, já com a busca.';
-    if (t.usd > 0) s += ' A IA custou US$ ' + dec(t.usd, 2) + ' no total.';
+    if (t.tempo.medidas > 1) s += ' Das que foram à IA, metade terminou em até ' + dec(t.tempo.metade_ate_ms / 1000, 1) + '\u00a0s, já com a busca.';
+    if (t.usd > 0) s += ' Gasto contado: US$\u00a0' + dec(t.usd, 2) + ', a preço de tabela.';
     s += t.quedas_da_busca ? ' A busca por sentido falhou ' + conta(t.quedas_da_busca, 'vez', 'vezes') + ', e a busca por palavra entrou no lugar.' : ' A busca por sentido não falhou.';
     return s;
   }
@@ -929,7 +929,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   }, { rootMargin: '300px' });
   olho.observe(alvo);
 })();
-document.getElementById('testar').addEventListener('click', () => setTimeout(() => document.getElementById('q').focus({ preventScroll: true }), 350));
+document.getElementById('testar').addEventListener('click', () => setTimeout(() => { const q = document.getElementById('q'); q.focus({ preventScroll: true }); q.select(); }, 350));
 </script>
 </body>
 </html>
