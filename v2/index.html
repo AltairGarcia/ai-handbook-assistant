@@ -337,7 +337,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
           <div class="ruim"><dt>2 de 39</dt><dd>respondidas com o artigo errado. Na versão 1 foram 8.</dd></div>
           <div><dt>~3 s · US$ 0,01</dt><dd>por resposta. Metade saiu em até 2,8 s; quase todas, em até 5,5 s, sem contar o tempo da busca.</dd></div>
         </dl>
-        <p class="fonte">Em 17 perguntas só a versão 2 acertou; em 2, só a versão 1. É difícil isso ser acaso (McNemar, p = 0,0007). Foi uma rodada só: pelo tamanho do teste, o acerto da versão 2 pode ficar entre 62% e 87%. Fonte: <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/results/2026-12-23-v1-v2-real-run.txt">resultado completo</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/heldout-2026-12-09/ADENDO-2026-12-23.md">regras</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/br-heldout-cases.json">perguntas</a>.</p>
+        <p class="fonte">Em 17 perguntas só a versão 2 acertou; em 2, só a versão 1. É difícil isso ser acaso (McNemar, p = 0,0007). Foi uma rodada só: pelo tamanho do teste, o acerto da versão 2 pode ficar entre 62% e 87%. Depois da rodada, mudei só o filtro de "fora do assunto", que agora também olha o sentido; ele não muda nenhuma das 39. Fonte: <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/results/2026-12-23-v1-v2-real-run.txt">resultado completo</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/heldout-2026-12-09/ADENDO-2026-12-23.md">regras</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/br-heldout-cases.json">perguntas</a>.</p>
       </div>
     </section>
 
@@ -346,7 +346,6 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       <div>
         <p><b>Às vezes ela não acha o que está na lei.</b> Em 7 das 39 perguntas, disse "não está nos documentos", mas a resposta existia. Exemplo: um aprendiz que chegou 7 minutos atrasado perguntou se há tolerância. Há, no art. 58 da CLT, e a busca não trouxe.</p>
         <p><b>Às vezes cita o artigo vizinho.</b> Aconteceu em 2 das 39. Para "entrei há 8 meses, já posso tirar férias?", ela citou o art. 134 da CLT; o certo era o art. 130.</p>
-        <p><b>Às vezes barra pergunta boa.</b> O corte de "fora do assunto" ainda olha só as palavras. "Trabalho de noite, ganho a mais por isso?" foi barrada, e a resposta está no art. 73 da CLT.</p>
         <p><b>O que ainda não medi.</b> Se cada frase da resposta está mesmo no artigo citado. O código confere o artigo, não a frase.</p>
         <p>Antes desta busca, testei outra por significado que piorou o resultado. <a href="../#erra">A história está na versão 1</a>.</p>
       </div>
@@ -368,7 +367,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       <h2>Quem fez</h2>
       <div>
         <p>Sou Altair Garcia. Tenho cerca de oito anos de TI. Quase quatro foram como único profissional de TI presencial numa unidade fabril de uma multinacional suíça, com o TI global na Europa. Depois montei a Crux9, minha empresa de automação com IA.</p>
-        <p>O código deste projeto foi escrito pelo Claude Code sob a minha direção. Eu especifiquei, aprovei e mandei publicar cada mudança. Uma segunda sessão de IA rodava os testes e conferia os números antes das publicações. Os 135 testes automáticos do código da versão 2 rodam a cada mudança nele; a página fica fora deles.</p>
+        <p>O código deste projeto foi escrito pelo Claude Code sob a minha direção. Eu especifiquei, aprovei e mandei publicar cada mudança. Uma segunda sessão de IA rodava os testes e conferia os números antes das publicações. Os 136 testes automáticos do código da versão 2 rodam a cada mudança nele; a página fica fora deles.</p>
         <div class="saidas">
           <a href="https://github.com/AltairGarcia/ai-handbook-assistant/tree/v2">Ver o código no GitHub ↗</a>
           <a href="https://github.com/AltairGarcia/ai-handbook-assistant/tree/v2#in-portuguese-on-real-public-documents-lgpd-clt-nr-1">Rodar a medição no seu computador ↗</a>
