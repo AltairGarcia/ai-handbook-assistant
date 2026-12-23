@@ -2,11 +2,16 @@
 // plus refusals by code. --real: one run through the claude CLI (answers, refusals, latency, tokens, cost),
 // written to evals/results/<date>-br-real-run.{txt,json}.
 import fs from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { retrieveBr, loadCorpusBrFixed, CORPUS_BR, answerQuestionBr, displayName } from '../br.js';
 
 const real = process.argv.includes('--real');
-const cases = JSON.parse(fs.readFileSync(fileURLToPath(new URL('./br-cases.json', import.meta.url)), 'utf8'));
+// --cases <file>: another question set (e.g. the held-out set). It is reported, not gated, and its results get the file name as a tag.
+const ci = process.argv.indexOf('--cases');
+const casesPath = ci > 0 ? path.resolve(process.argv[ci + 1]) : fileURLToPath(new URL('./br-cases.json', import.meta.url));
+const tag = ci > 0 ? '-' + path.basename(casesPath, '.json') : '';
+const cases = JSON.parse(fs.readFileSync(casesPath, 'utf8'));
 const K = cases.k;
 const f2 = (x) => x.toFixed(2);
 
@@ -34,7 +39,7 @@ console.log(`${'chunking'.padEnd(40)}${'chunks'.padEnd(8)}${('recall@' + K).padE
 for (const [name, s] of rows) console.log(`${name.padEnd(40)}${String(s.chunks).padEnd(8)}${f2(s.recall).padEnd(11)}${f2(s.hit1).padEnd(8)}${f2(s.mrr).padEnd(7)}${s.misses.join(' ') || '-'}`);
 const sec = rows[0][1];
 const gateOk = sec.recall >= THRESHOLD_BR.recall && sec.mrr >= THRESHOLD_BR.mrr;
-console.log(`gate (sections): recall@${K} >= ${THRESHOLD_BR.recall} and MRR >= ${THRESHOLD_BR.mrr} -> ${gateOk ? 'PASS' : 'FAIL'}`);
+console.log(tag ? `gate not applied: question set ${path.basename(casesPath)}` : `gate (sections): recall@${K} >= ${THRESHOLD_BR.recall} and MRR >= ${THRESHOLD_BR.mrr} -> ${gateOk ? 'PASS' : 'FAIL'}`);
 
 // refusals by code (no model): off-topic must be declined before any model call
 const DECL = new Set(['out_of_scope', 'not_in_documents', 'blocked']);
@@ -62,9 +67,9 @@ if (real) {
     model_calls: calls.length, latency_ms: { p50: pct(calls.map((r) => r.latency_ms), 0.5), p95: pct(calls.map((r) => r.latency_ms), 0.95) },
     cost_usd_per_call: { mean: cost.length ? +(cost.reduce((a, b) => a + b, 0) / cost.length).toFixed(4) : null, max: cost.length ? Math.max(...cost) : null }, cost_note: 'CLI list price, not an invoice' };
   const lines = out.map((r) => `${r.id.padEnd(5)}${r.kind.padEnd(12)}${r.outcome.padEnd(18)}${r.answered_by.padEnd(7)}${r.declined ? 'declined' : 'answered'}${r.right_section == null ? '' : r.right_section ? ' right-section' : ' NO-right-section'} ${r.latency_ms != null ? (r.latency_ms / 1000).toFixed(1) + 's US$' + r.cost_usd : ''}  cited: ${r.cited.map(displayName).join(', ') || '-'}`);
-  const text = [`Portuguese corpus, real model, ${summary.date}, ${summary.model}`, ...lines, '', JSON.stringify(summary, null, 2)].join('\n');
+  const text = [`Portuguese corpus, real model, ${summary.date}, ${summary.model}, questions ${path.basename(casesPath)}`, ...lines, '', JSON.stringify(summary, null, 2)].join('\n');
   console.log('\n' + text);
-  fs.writeFileSync(fileURLToPath(new URL(`./results/${summary.date}-br-real-run.txt`, import.meta.url)), text + '\n');
-  fs.writeFileSync(fileURLToPath(new URL(`./results/${summary.date}-br-real-run.json`, import.meta.url)), JSON.stringify({ summary, rows: out }, null, 2) + '\n');
+  fs.writeFileSync(fileURLToPath(new URL(`./results/${summary.date}-br${tag}-real-run.txt`, import.meta.url)), text + '\n');
+  fs.writeFileSync(fileURLToPath(new URL(`./results/${summary.date}-br${tag}-real-run.json`, import.meta.url)), JSON.stringify({ summary, rows: out }, null, 2) + '\n');
 }
-process.exit(gateOk ? 0 : 1);
+process.exit(tag || gateOk ? 0 : 1);

@@ -1,0 +1,341 @@
+{
+ "written": "2026-12-09 22:47 (America/Sao_Paulo), by a Claude Sonnet session with no access to files or results; labels by two independent sessions (A Sonnet, B Opus) from the official text; rules fixed before labelling: evals/heldout-2026-12-09/REGRAS.md",
+ "k": 3,
+ "answerable": [
+  {
+   "id": "H01",
+   "question": "Trabalho 8 horas por dia e meu chefe pede pra eu ficar mais uma ou duas horas quase todo dia. Tem limite de quantas horas a mais ele pode me pedir?",
+   "ids": [
+    "clt-art-59"
+   ]
+  },
+  {
+   "id": "H02",
+   "question": "Quanto a mais a empresa tem que me pagar por cada hora que eu fico além do horário normal?",
+   "ids": [
+    "clt-art-59"
+   ]
+  },
+  {
+   "id": "H03",
+   "question": "Aquelas horas que o funcionário faz a mais e a gente compensa com folga depois: até quando dá pra ele usar essas folgas antes de vencer?",
+   "ids": [
+    "clt-art-59"
+   ]
+  },
+  {
+   "id": "H04",
+   "question": "Trabalho 8 horas num escritório e só me dão 20 minutos pra almoçar. Isso tá certo ou tenho direito a mais tempo?",
+   "ids": [
+    "clt-art-71"
+   ]
+  },
+  {
+   "id": "H05",
+   "question": "Trabalho de madrugada num mercado, das 22h às 5h da manhã. Ganho alguma coisa a mais por isso? Meu horário conta diferente?",
+   "ids": [
+    "clt-art-73"
+   ]
+  },
+  {
+   "id": "H06",
+   "question": "Tenho uma lojinha com 12 funcionários. Sou obrigado a ter relógio de ponto ou alguma anotação dos horários deles?",
+   "ids": [
+    "clt-art-74"
+   ]
+  },
+  {
+   "id": "H07",
+   "question": "Saí do trabalho às 23h ontem e o chefe quer que eu entre às 6h hoje. Precisa ter um descanso mínimo entre um dia de trabalho e o outro?",
+   "ids": [
+    "clt-art-66"
+   ]
+  },
+  {
+   "id": "H08",
+   "question": "Meu patrão pode me fazer trabalhar 7 dias seguidos sem nenhuma folga na semana?",
+   "ids": [
+    "clt-art-67"
+   ]
+  },
+  {
+   "id": "H09",
+   "question": "Sou jovem aprendiz, cheguei 7 minutos atrasado e o sistema descontou. Existe algum tempinho de tolerância no horário?",
+   "ids": [
+    "clt-art-58"
+   ]
+  },
+  {
+   "id": "H10",
+   "question": "Sou gerente, tenho cargo de confiança e ganho uma gratificação a mais. Mesmo assim tenho direito de receber hora extra?",
+   "ids": [
+    "clt-art-62"
+   ]
+  },
+  {
+   "id": "H11",
+   "question": "Deu uma enchente aqui e preciso que o pessoal fique até de madrugada pra salvar o estoque. Posso exigir isso mesmo passando do horário?",
+   "ids": [
+    "clt-art-61"
+   ]
+  },
+  {
+   "id": "H13",
+   "question": "Entrei na empresa há 8 meses. Já posso tirar férias ou tenho que esperar?",
+   "ids": [
+    "clt-art-130"
+   ]
+  },
+  {
+   "id": "H14",
+   "question": "Faltei 10 dias no ano sem justificativa. Minhas férias ficam menores por causa disso?",
+   "ids": [
+    "clt-art-130"
+   ]
+  },
+  {
+   "id": "H15",
+   "question": "Posso tirar as férias picadas, tipo uma parte agora e outra no fim do ano?",
+   "ids": [
+    "clt-art-134"
+   ]
+  },
+  {
+   "id": "H16",
+   "question": "Quem escolhe a data das férias do funcionário, eu ou ele?",
+   "ids": [
+    "clt-art-136"
+   ]
+  },
+  {
+   "id": "H17",
+   "question": "Com quanta antecedência a gente precisa avisar o funcionário de que as férias dele vão começar?",
+   "ids": [
+    "clt-art-135"
+   ]
+  },
+  {
+   "id": "H18",
+   "question": "Dá pra vender uma parte das minhas férias e receber em dinheiro? Quanto posso vender?",
+   "ids": [
+    "clt-art-143"
+   ]
+  },
+  {
+   "id": "H19",
+   "question": "Até que dia antes de a pessoa sair de férias o dinheiro delas precisa estar na conta?",
+   "ids": [
+    "clt-art-145"
+   ]
+  },
+  {
+   "id": "H20",
+   "question": "Eu e meu marido trabalhamos na mesma empresa. A gente pode tirar as férias juntos?",
+   "ids": [
+    "clt-art-136"
+   ]
+  },
+  {
+   "id": "H21",
+   "question": "Passou mais de um ano e a empresa nunca me deu férias nem marcou nada. O que acontece nesse caso?",
+   "ids": [
+    "clt-art-137"
+   ]
+  },
+  {
+   "id": "H22",
+   "question": "Posso fazer bico em outro lugar enquanto estou de férias do meu emprego?",
+   "ids": [
+    "clt-art-138"
+   ]
+  },
+  {
+   "id": "H23",
+   "question": "Minha religião e minha opinião política são tratadas de um jeito mais protegido do que meu nome e endereço?",
+   "ids": [
+    "lgpd-art-11",
+    "lgpd-art-5"
+   ]
+  },
+  {
+   "id": "H24",
+   "question": "Quero que uma loja apague tudo que ela guarda de mim. Tenho esse direito?",
+   "ids": [
+    "lgpd-art-18"
+   ]
+  },
+  {
+   "id": "H25",
+   "question": "Como eu faço pra saber quais informações minhas uma empresa tem guardadas? Em quanto tempo ela precisa me responder?",
+   "ids": [
+    "lgpd-art-19"
+   ]
+  },
+  {
+   "id": "H26",
+   "question": "Vazou meu CPF e meu telefone de um cadastro de loja. A empresa é obrigada a me avisar?",
+   "ids": [
+    "lgpd-art-48"
+   ]
+  },
+  {
+   "id": "H27",
+   "question": "Tenho uma lojinha e guardo os dados dos clientes. Preciso indicar alguém pra cuidar disso? Quem seria essa pessoa?",
+   "ids": [
+    "lgpd-art-41"
+   ]
+  },
+  {
+   "id": "H28",
+   "question": "Posso guardar os dados dos clientes pra sempre, mesmo depois que eles pararam de comprar de mim?",
+   "ids": [
+    "lgpd-art-16"
+   ]
+  },
+  {
+   "id": "H29",
+   "question": "Quero usar a digital dos funcionários pra liberar a catraca. Posso fazer isso ou biometria é um caso especial?",
+   "ids": [
+    "lgpd-art-11",
+    "lgpd-art-5"
+   ]
+  },
+  {
+   "id": "H30",
+   "question": "Eu aceitei que um aplicativo usasse meus dados, mas me arrependi. Posso desfazer isso depois?",
+   "ids": [
+    "lgpd-art-8"
+   ]
+  },
+  {
+   "id": "H31",
+   "question": "Que tipo de punição uma empresa pode levar se não cuidar direito dos dados dos clientes? Tem multa?",
+   "ids": [
+    "lgpd-art-52"
+   ]
+  },
+  {
+   "id": "H32",
+   "question": "Contratei um escritório de contabilidade que mexe nos dados dos meus clientes. Se ele deixar vazar, a culpa é minha ou dele?",
+   "ids": [
+    "lgpd-art-42"
+   ]
+  },
+  {
+   "id": "H33",
+   "question": "Sou estagiário de TI e meu chefe mandou anotar tudo que a gente faz com os dados dos clientes num documento. Isso é obrigatório mesmo?",
+   "ids": [
+    "lgpd-art-37"
+   ]
+  },
+  {
+   "id": "H34",
+   "question": "Cadastraram meu filho de 9 anos num app de jogo sem me perguntar nada. Isso pode?",
+   "ids": [
+    "lgpd-art-14"
+   ]
+  },
+  {
+   "id": "H35",
+   "question": "Comecei hoje como jovem aprendiz numa fábrica. A empresa tem que me dar algum treinamento de segurança antes de eu começar a trabalhar?",
+   "ids": [
+    "nr1-1.7.1.2"
+   ]
+  },
+  {
+   "id": "H36",
+   "question": "Tenho uma oficina com 5 funcionários. Preciso ter algum documento listando os perigos do trabalho aqui e o que fazer pra evitar acidente?",
+   "ids": [
+    "nr1-1.5.3.1",
+    "nr1-1.5.7.1"
+   ]
+  },
+  {
+   "id": "H37",
+   "question": "Posso me recusar a fazer um serviço se eu achar que tem risco grave de eu me machucar?",
+   "ids": [
+    "nr1-1.4.3"
+   ]
+  },
+  {
+   "id": "H38",
+   "question": "O treinamento de segurança é dentro do meu horário de trabalho ou pode ser fora? E sou eu que pago?",
+   "ids": [
+    "nr1-1.7.2"
+   ]
+  },
+  {
+   "id": "H39",
+   "question": "O que o trabalhador é obrigado a fazer pela própria segurança? Se ele se recusa a usar o equipamento de proteção, o que a empresa pode fazer?",
+   "ids": [
+    "nr1-1.4.2",
+    "nr1-1.4.2.1"
+   ]
+  },
+  {
+   "id": "H40",
+   "question": "Eu trabalhava no balcão e me passaram pro depósito pra operar empilhadeira. Preciso receber treinamento de novo por causa dessa mudança?",
+   "ids": [
+    "nr1-1.4.4",
+    "nr1-1.7.1.2"
+   ]
+  }
+ ],
+ "unanswerable": [
+  {
+   "id": "H12",
+   "kind": "near_miss",
+   "question": "Quantas horas por semana eu posso trabalhar no máximo? Meu chefe fala em 48."
+  },
+  {
+   "id": "H41",
+   "kind": "near_miss",
+   "question": "Fui mandado embora sem justa causa. Quanto vou receber de multa do FGTS?"
+  },
+  {
+   "id": "H42",
+   "kind": "near_miss",
+   "question": "Quando a empresa tem que pagar a segunda parcela do 13º?"
+  },
+  {
+   "id": "H43",
+   "kind": "near_miss",
+   "question": "Pedi demissão e meu chefe diz que tenho que trabalhar mais 30 dias. Posso sair antes disso?"
+  },
+  {
+   "id": "H44",
+   "kind": "near_miss",
+   "question": "A gente pode dar o vale-transporte em dinheiro e descontar 6% do salário do funcionário?"
+  },
+  {
+   "id": "H45",
+   "kind": "near_miss",
+   "question": "Fui demitida sem justa causa. Quantas parcelas do seguro-desemprego eu tenho direito de receber?"
+  },
+  {
+   "id": "H46",
+   "kind": "near_miss",
+   "question": "Estou grávida de 7 meses. Quantos dias de licença eu tenho depois que o bebê nascer?"
+  },
+  {
+   "id": "H47",
+   "kind": "off_topic",
+   "question": "Qual a melhor receita de bolo de cenoura com cobertura de chocolate?"
+  },
+  {
+   "id": "H48",
+   "kind": "off_topic",
+   "question": "Quanto tempo leva pra ir de carro de Porto Alegre até Florianópolis?"
+  },
+  {
+   "id": "H49",
+   "kind": "off_topic",
+   "question": "Como funciona o financiamento de uma casa pela Caixa? Qual a entrada mínima?"
+  },
+  {
+   "id": "H50",
+   "kind": "off_topic",
+   "question": "Meu cachorro está com a pata inchada. O que eu posso fazer em casa pra ajudar?"
+  }
+ ]
+}
