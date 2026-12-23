@@ -336,7 +336,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   </div>
 
   <div class="miolo">
-    <p class="honesto">Para as 40 perguntas do teste, a página mostra o que saiu na rodada gravada de 08/12/2026. <span class="so-sim">Nesta simulação local não há servidor: pergunta nova recebe uma simulação, sem IA, só para mostrar como a resposta vai chegar.</span><span class="so-desligada">Nesta prévia a IA ao vivo da versão 2 ainda não está ligada: pergunta nova mostra os trechos que a busca do seu navegador trouxe e perguntas parecidas com resposta gravada.</span><span class="so-vivo">Pergunta nova vai à IA na hora, com limite por dia, e a resposta só pode citar os trechos que a busca trouxe.</span></p>
+    <p class="honesto">Os três botões mostram respostas gravadas da versão 2, de 23/12/2026. <span class="so-sim">Nesta simulação local não há servidor: pergunta nova recebe uma simulação, sem IA, só para mostrar como a resposta vai chegar.</span><span class="so-desligada">Nesta prévia a IA ao vivo da versão 2 ainda não está ligada: pergunta nova mostra os trechos que a busca do seu navegador trouxe e perguntas parecidas com resposta gravada.</span><span class="so-vivo">Pergunta nova vai à IA na hora, com limite por dia, e a resposta só pode citar os trechos que a busca trouxe.</span></p>
     <section class="parte" id="medi">
       <h2>O que medi</h2>
       <div>
@@ -355,7 +355,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     <section class="parte" id="erra">
       <h2>Onde ela erra</h2>
       <div>
-        <p>O pior erro fica à vista, de propósito. Na pergunta sobre vazamento de dados, a resposta citou o art. 52 da LGPD, que trata das sanções; o certo era o art. 48, que manda comunicar o incidente. A busca é por palavra e não sabe que "vazamento" e "incidente de segurança" falam da mesma coisa. <button class="link chip" type="button" data-q="O que fazer quando acontece um vazamento de dados?" data-sobe="1">Ver esse erro ↑</button></p>
+        <p>O pior erro da versão 1 fica à vista, de propósito. Na pergunta sobre vazamento de dados, a resposta citou o art. 52 da LGPD, que trata das sanções; o certo era o art. 48, que manda comunicar o incidente. A busca é por palavra e não sabe que "vazamento" e "incidente de segurança" falam da mesma coisa. <a href="../#q=O%20que%20fazer%20quando%20acontece%20um%20vazamento%20de%20dados%3F">Ver esse erro na versão 1</a></p>
         <p><b>O que tentei e não funcionou.</b> Juntei à busca por palavra uma busca por significado (um modelo que compara o sentido das frases, rodando no meu computador, sem custo) e medi nas mesmas 30 perguntas, sem chamar a IA: o artigo certo entre os 3 primeiros caiu de 23 para 21, e os 2 casos dos erros perigosos continuaram sem o artigo certo entre os 3 primeiros. Por isso não entrou no produto. <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/c373a15/evals/results/2026-12-09-br-hybrid-retrieval.txt">Ver a medição</a>.</p>
         <p>Depois testei outro modelo de significado (bge-m3, feito para várias línguas), nas mesmas 30 perguntas e também sem chamar a IA: o artigo certo entre os 3 primeiros foi de 23 para 26 na combinação que eu tinha fixado antes de medir, e para 28 usando só o significado; só nesse caso os 2 casos dos erros perigosos ficaram entre os 3 primeiros. <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/648b3dd/evals/results/2026-12-09-br-hybrid-bge-m3.txt">Ver a medição</a>. Essa busca só está ligada na versão 2. Falta medir de novo com a IA respondendo, também com perguntas novas, porque estas 30 serviram para escolher. É um protótipo de portfólio.</p>
         <p><b>Na versão 2.</b> A busca passa a ser por significado. Na medição da busca, em 10/12, o art. 48 passou a ficar em 2º lugar na pergunta do vazamento. Num teste ao vivo, em 23/12, a IA respondeu a essa pergunta citando o art. 48. Foi um teste só: falta medir as 40 perguntas.</p>
@@ -438,7 +438,9 @@ footer .assina { font-size: 15px; color: var(--tinta); }
   const nomesServidor = new Map();
   const nomeDe = (id) => nomesServidor.get(id) || nome(id);
   const norm = (q) => fold(q).replace(/[^a-z0-9]+/g, ' ').trim();
-  const gravadas = new Map(D.qs.map((r) => [norm(r.q), r]));
+  // respostas reais da versão 2 (servidor ao vivo, 23/12/2026) para os três botões; as outras perguntas vão à IA na hora
+  const V2_GRAVADAS = [{"q": "Qual é o valor do vale-refeição?", "v2": true, "kind": "near_miss", "expect": [], "outcome": "not_in_documents", "right": true, "answer": "Não está nos documentos — procure o RH.", "cited": [], "hits": [{"id": "clt-art-142", "nome": "CLT art. 142", "pontos": 0.49, "metodo": "significado"}, {"id": "clt-art-71", "nome": "CLT art. 71", "pontos": 0.4748, "metodo": "significado"}, {"id": "clt-art-143", "nome": "CLT art. 143", "pontos": 0.4677, "metodo": "significado"}], "ms": 2500, "usd": 0.0086}, {"q": "Posso dividir minhas férias em mais de um período?", "v2": true, "kind": "answerable", "expect": [], "outcome": "grounded", "right": true, "answer": "Sim, desde que haja concordância do empregado, as férias podem ser usufruídas em até três períodos, sendo que um deles não pode ser inferior a 14 dias corridos e os demais não podem ser inferiores a 5 dias corridos cada um [clt-art-134]. A regra geral, porém, é que as férias sejam concedidas por ato do empregador em um só período, nos 12 meses seguintes à aquisição do direito [clt-art-134]. Além disso, é vedado o início das férias nos dois dias que antecedem feriado ou dia de repouso semanal remunerado [clt-art-134]. No caso de férias coletivas, elas podem ser gozadas em 2 períodos anuais, desde que nenhum deles seja inferior a 10 dias corridos [clt-art-139].", "cited": ["clt-art-134", "clt-art-139"], "hits": [{"id": "clt-art-134", "nome": "CLT art. 134", "pontos": 0.675, "metodo": "significado"}, {"id": "clt-art-139", "nome": "CLT art. 139", "pontos": 0.6552, "metodo": "significado"}, {"id": "clt-art-136", "nome": "CLT art. 136", "pontos": 0.6279, "metodo": "significado"}], "ms": 3959, "usd": 0.0111}, {"q": "O que fazer quando acontece um vazamento de dados?", "v2": true, "kind": "answerable", "expect": [], "outcome": "grounded", "right": true, "answer": "Quando o incidente de segurança puder acarretar risco ou dano relevante aos titulares, o controlador deve comunicá-lo à autoridade nacional e aos titulares, em prazo razoável definido pela autoridade [lgpd-art-48]. A comunicação deve informar, no mínimo, a natureza dos dados afetados, os titulares envolvidos, as medidas técnicas e de segurança usadas para proteger os dados, os riscos do incidente, os motivos de eventual demora e as medidas adotadas ou a adotar para reverter ou mitigar os prejuízos [lgpd-art-48]. A autoridade nacional pode determinar providências como a ampla divulgação do fato e medidas de mitigação, e, ao avaliar a gravidade, considera se os dados foram tornados ininteligíveis a terceiros não autorizados [lgpd-art-48]. Responde pelos danos o controlador ou o operador que, por não adotar as medidas de segurança exigidas, tiver causado o dano, ficando obrigado a repará-lo [lgpd-art-44][lgpd-art-42].", "cited": ["lgpd-art-48", "lgpd-art-44", "lgpd-art-42"], "hits": [{"id": "lgpd-art-48", "nome": "LGPD art. 48", "pontos": 0.5639, "metodo": "significado"}, {"id": "lgpd-art-42", "nome": "LGPD art. 42", "pontos": 0.5629, "metodo": "significado"}, {"id": "lgpd-art-44", "nome": "LGPD art. 44", "pontos": 0.5314, "metodo": "significado"}], "ms": 6137, "usd": 0.0161}];
+  const gravadas = new Map(V2_GRAVADAS.map((r) => [norm(r.q), r]));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const seg = (ms) => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
   const usd = (v) => 'US$ ' + v.toFixed(3).replace('.', ',');
@@ -545,7 +547,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     const top = qsTok.map((x) => { let c = 0; t.forEach((w) => { if (x.t.has(w)) c++; }); return { q: x.q, s: c / Math.sqrt(x.t.size * t.size) }; })
       .filter((x) => x.s > 0 && norm(x.q) !== norm(q)).sort((a, b) => b.s - a.s).slice(0, 3);
     if (!top.length) return '';
-    return '<div class="parecidas"><p>Parecidas, com resposta gravada:</p>' + top.map((x) => '<button class="chip" type="button" data-q="' + esc(x.q) + '">' + esc(x.q) + '</button>').join('') + '</div>';
+    return '<div class="parecidas"><p>Perguntas parecidas:</p>' + top.map((x) => '<button class="chip" type="button" data-q="' + esc(x.q) + '">' + esc(x.q) + '</button>').join('') + '</div>';
   }
   const achou = (n) => 'achou ' + n + (n === 1 ? ' trecho' : ' trechos');
 
@@ -575,7 +577,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     if (!hits.length) hits = locais(q);
     marcar([['ok', 'passou pelo filtro'], [hits.length ? 'ok' : 'aviso', hits.length ? achou(hits.length) : 'nenhum trecho'], ['', 'sem resposta da IA'], ['', '—']], true);
     saida.innerHTML = (aviso ? '<p class="nota"><b>' + esc(aviso) + '</b></p>' : '') +
-      '<p class="nota">Abaixo, o que a busca trouxe e perguntas parecidas com resposta gravada.</p>' + (meta ? '<p class="meta">' + esc(meta) + '</p>' : '') + parecidasHTML(q) +
+      '<p class="nota">Abaixo, o que a busca trouxe e perguntas parecidas.</p>' + (meta ? '<p class="meta">' + esc(meta) + '</p>' : '') + parecidasHTML(q) +
       '<p class="aviso-erro"><b>Isto não é a resposta.</b> A busca pode não trazer o artigo certo. Quem manda é a lei oficial: <a href="' + esc(D.meta.clt.url) + '">CLT</a> · <a href="' + esc(D.meta.lgpd.url) + '">LGPD</a> · <a href="' + esc(D.meta.nr1.url) + '">NR-1</a>.</p>' +
       trechosHTML(hits, { aberto: true });
     if (hits.length) folha(hits[0].id, qTokens, { rotulo: '1º trecho da busca' });
@@ -630,7 +632,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     saida.setAttribute('aria-busy', 'true');
     marcar([['ok', 'passou pelo filtro'], ['', 'buscando…'], ['', '—'], ['', '—']]);
     saida.innerHTML = '<p class="rotulo" id="v-rot">' + (MOCK ? 'Simulação local · ' : '') + 'buscando os trechos</p>' +
-      '<div class="resposta lapis" id="v-txt"><span class="espera">Esta pergunta não está entre as 40 gravadas.</span></div>' +
+      '<div class="resposta lapis" id="v-txt"><span class="espera">Perguntando à IA…</span></div>' +
       '<div id="v-selo"></div><p class="meta" id="v-meta" hidden></p><div id="v-trechos"></div>';
     folha(null, qTokens, { vazio: 'Os trechos da busca aparecem aqui assim que chegam.' });
 
@@ -835,16 +837,16 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     const r = gravadas.get(norm(q));
     if (!r && MODO === 'desligada') { desligada(q, qTokens); return; }
     if (!r) { aoVivo(q, qTokens); return; }
-    // as 40 gravadas: mesma lógica da v1 (busca no navegador, resposta da rodada de 08/12/2026)
-    const hits = locais(q);
-    if (!hits.length || hits[0].pontos < MIN || (r.outcome !== 'grounded' && r.outcome !== 'not_in_documents')) {
+    // gravadas da versão 2: trechos e resposta que o servidor devolveu em 23/12/2026
+    const hits = r.v2 ? r.hits : locais(q);
+    if (!hits.length || (!r.v2 && hits[0].pontos < MIN) || (r.outcome !== 'grounded' && r.outcome !== 'not_in_documents')) {
       marcar([['ok', 'passou pelo filtro'], ['aviso', 'nada parecido o bastante'], ['', 'a IA não foi chamada'], ['', 'custo zero']]);
       saida.innerHTML = '<p class="recusa">' + FORA + '</p>';
       folha(null, qTokens, { vazio: 'A busca não achou trecho parecido o bastante. Melhor dizer "não sei" do que inventar.' });
       return;
     }
     const rotulo = exemplo ? '<p class="exemplo">Exemplo gravado — escreva a sua pergunta acima</p>' : '';
-    const custo = r.ms ? 'resposta gravada em 08/12/2026 · ' + seg(r.ms) + ' · ' + usd(r.usd) + ' (preço de tabela)' : 'resposta gravada em 08/12/2026';
+    const custo = r.ms ? 'resposta gravada da versão 2, em 23/12/2026 · ' + seg(r.ms) + ' · ' + usd(r.usd) + ' (preço de tabela)' : 'resposta gravada da versão 2, em 23/12/2026';
     if (r.outcome === 'not_in_documents') {
       marcar([['ok', 'passou pelo filtro'], ['ok', achou(hits.length)], ['ok', 'a IA disse "não está nos documentos"'], ['ok', 'nada a conferir']]);
       const extra = r.kind === 'answerable' ? '<p class="aviso-ok">A busca não trouxe o artigo certo (' + r.expect.map(nome).join(' ou ') + '). A IA não inventou: recusou. É o comportamento seguro.</p>' : '';
