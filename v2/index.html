@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pergunte à lei · prévia v2 · Altair Garcia</title>
+<title>Pergunte à lei · versão 2 · Altair Garcia</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Prévia da versão 2: a resposta aparece enquanto é escrita, e o selo de citação conferida só vem depois da conferência. Projeto de Altair Garcia.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pergunte à lei · prévia v2 · Altair Garcia">
+<meta property="og:title" content="Pergunte à lei · versão 2 · Altair Garcia">
 <meta property="og:description" content="Uma IA que responde só com trechos da lei, mostra o artigo e diz quando a resposta não está lá. Prévia da versão 2.">
 <meta property="og:url" content="https://altairgarcia.github.io/ai-handbook-assistant/v2/">
 <meta property="og:image" content="https://altairgarcia.github.io/ai-handbook-assistant/assets/og.png">
@@ -63,7 +63,7 @@ button, select { font: inherit; }
 .versoes nav a:hover { color: var(--tinta); }
 .versoes nav a[aria-current="page"] { color: var(--tinta); font-weight: 500; background: var(--branco); box-shadow: inset 0 0 0 1px var(--linha); }
 .versoes .previa { margin: 0; font-size: 13.5px; color: var(--grafite); }
-.mudou { max-width: 860px; margin: 0 auto 56px; padding: 0 24px; }
+.mudou { max-width: 860px; margin: 56px auto 56px; padding: 0 24px; }
 .mudou h2 { font-size: 26px; margin: 0 0 6px; }
 .mudou .caso { color: var(--grafite); margin: 0 0 16px; }
 .mudou dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; }
@@ -251,13 +251,13 @@ footer .assina { font-size: 15px; color: var(--tinta); }
 </head>
 <body>
 <div class="versoes"><div class="in">
-  <nav aria-label="Versões da página"><a href="../">Versão 1 · 08/12 (atual)</a><a href="./" aria-current="page">Versão 2 · prévia</a></nav>
-  <p class="previa">Prévia no ar desde 23/12. As respostas da IA nesta versão ainda não foram medidas.</p>
+  <nav aria-label="Versões da página"><a href="../">Versão 1 · 08/12</a><a href="./" aria-current="page">Versão 2 · 23/12</a></nav>
+  <p class="previa">Em perguntas novas, o dobro de acertos da versão 1: 30 de 39, contra 15.</p>
 </div></div>
 
 <header class="topo"><div class="in">
   <a class="quem" href="#">Altair Garcia <span>· TI e IA · Porto Alegre</span></a>
-  <nav aria-label="Seções"><a href="#medi">O que medi</a><a href="#erra">Onde ela erra</a><a href="#porque">Por que é assim</a><a class="cod" href="https://github.com/AltairGarcia/ai-handbook-assistant">Código ↗</a></nav>
+  <nav aria-label="Seções"><a href="#medi">O que medi</a><a href="#erra">Onde ela erra</a><a href="#porque">Por que é assim</a><a class="cod" href="https://github.com/AltairGarcia/ai-handbook-assistant/tree/v2">Código ↗</a></nav>
 </div></header>
 
 <main>
@@ -265,21 +265,6 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     <h1>Pergunte à lei.</h1>
     <p class="tese">Fiz uma IA que responde dúvidas de trabalho só com trechos da CLT, da LGPD e da NR-1, mostra o artigo de onde tirou e diz quando a resposta não está lá.</p>
     <a class="cta" href="#demo" id="testar">Testar agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-  </section>
-
-  <section class="mudou" aria-labelledby="mudou-t">
-    <h2 id="mudou-t">O que mudou da versão 1</h2>
-    <p class="caso">Mesma pergunta nas duas: "O que fazer quando acontece um vazamento de dados?"</p>
-    <dl>
-      <div><dt>Versão 1</dt><dd><b>Citou o art. 52 da LGPD. Errado.</b>Ele trata das sanções. A busca só achava palavras iguais.</dd></div>
-      <div><dt>Versão 2</dt><dd><b>Citou o art. 48 da LGPD. Certo.</b>Ele manda comunicar o incidente. A busca compara o sentido.</dd></div>
-    </dl>
-    <ul>
-      <li><b>Resposta enquanto é escrita.</b> O selo de citação só aparece depois que o código confere os artigos citados.</li>
-      <li><b>Texto da lei corrigido.</b> Alguns artigos estavam com frases faltando.</li>
-      <li><b>O que falta.</b> Esse é um caso só. Ainda preciso medir a IA nas 40 perguntas e em perguntas novas.</li>
-    </ul>
-    <p><button class="link chip" type="button" data-q="Vazaram dados de clientes da empresa, o que a lei manda fazer?" data-sobe="1">Testar uma pergunta parecida na versão 2 ↓</button></p>
   </section>
 
   <div class="painel" id="demo">
@@ -290,7 +275,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
           <input id="q" type="text" placeholder="Ex.: quanto tempo de descanso entre duas jornadas?" maxlength="200">
           <button class="enviar" type="submit">Perguntar</button>
         </form>
-        <p class="privacidade"><span class="so-vivo">Pergunta nova vai ao servidor do portfólio (Cloudflare) e à IA (Anthropic); o código do servidor não grava o texto da pergunta, só quantas perguntas cada visitante fez no dia, ligadas a um código derivado do IP (HMAC com segredo) e apagadas na primeira pergunta de um novo dia.</span><span class="so-desligada">Nesta prévia a IA ao vivo ainda não está ligada: a pergunta não sai do seu navegador.</span><span class="so-sim">Simulação local: a pergunta não sai do seu navegador.</span></p>
+        <p class="privacidade"><span class="so-vivo">Sua pergunta vai à Cloudflare e à Anthropic. O servidor não grava o texto; só conta quantas perguntas cada visitante fez no dia, por um código derivado do IP.</span><span class="so-desligada">Nesta prévia a IA ao vivo ainda não está ligada: a pergunta não sai do seu navegador.</span><span class="so-sim">Simulação local: a pergunta não sai do seu navegador.</span></p>
       </div>
       <div class="corpo">
         <div class="lado">
@@ -330,47 +315,51 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     </label>
   </div>
 
-  <div class="prova">
-    <p><b>23 de 30</b> perguntas respondidas com o artigo certo. <b>10 de 10</b> recusadas quando a resposta não está na lei.</p>
-    <p class="fonte">Números da versão 1: uma rodada com o modelo real, em 08/12/2026. Na versão 2, só a busca foi medida até agora. O pior erro está logo abaixo, em "Onde ela erra".</p>
-  </div>
+  <section class="mudou" aria-labelledby="mudou-t">
+    <h2 id="mudou-t">O que melhorou da versão 1</h2>
+    <p class="caso">Mesma pergunta nas duas: "O que fazer quando acontece um vazamento de dados?"</p>
+    <dl>
+      <div><dt>Versão 1</dt><dd><b>Citou o art. 52 da LGPD. Errado.</b>Ele trata das sanções. A busca só achava palavras iguais.</dd></div>
+      <div><dt>Versão 2</dt><dd><b>Citou o art. 48 da LGPD. Certo.</b>Ele manda comunicar o incidente. A busca compara o sentido.</dd></div>
+    </dl>
+    <p><button class="link chip" type="button" data-q="O que fazer quando acontece um vazamento de dados?" data-sobe="1">Ver a resposta da versão 2 ↑</button> · <a href="../#q=O%20que%20fazer%20quando%20acontece%20um%20vazamento%20de%20dados%3F">Ver a da versão 1</a></p>
+  </section>
 
   <div class="miolo">
     <p class="honesto">Os três botões mostram respostas gravadas da versão 2, de 23/12/2026. <span class="so-sim">Nesta simulação local não há servidor: pergunta nova recebe uma simulação, sem IA, só para mostrar como a resposta vai chegar.</span><span class="so-desligada">Nesta prévia a IA ao vivo da versão 2 ainda não está ligada: pergunta nova mostra os trechos que a busca do seu navegador trouxe e perguntas parecidas com resposta gravada.</span><span class="so-vivo">Pergunta nova vai à IA na hora, com limite por dia, e a resposta só pode citar os trechos que a busca trouxe.</span></p>
     <section class="parte" id="medi">
       <h2>O que medi</h2>
       <div>
-        <p class="sub">Versão 1. 40 perguntas escritas antes de medir, com o artigo certo marcado: 30 têm resposta na lei e 10 não têm. Uma rodada com o modelo real, em 08/12/2026.</p>
+        <p class="sub">50 perguntas novas, escritas em linguagem do dia a dia. Publiquei as perguntas e as regras antes de rodar. As duas versões responderam às mesmas, em 23/12/2026.</p>
         <dl class="numeros">
-          <div><dt>23 de 30</dt><dd>respondidas com o artigo certo.</dd></div>
-          <div><dt>10 de 10</dt><dd>perguntas sem resposta na lei, recusadas.</dd></div>
-          <div class="ruim"><dt>2 de 30</dt><dd>erros perigosos: a resposta citou um artigo vizinho.</dd></div>
-          <div><dt>~5 s · US$ 0,03</dt><dd>por chamada ao modelo. Metade das respostas saiu em até ~5 s (4,6 s); quase todas, em até ~13 s (12,9 s). Custo médio de US$ 0,034, no máximo US$ 0,073, a preço de tabela.</dd></div>
-          <div class="v2"><dt>Versão 2</dt><dd><b>Busca: 29 de 30.</b> É em quantas perguntas o artigo certo ficou entre os 3 primeiros trechos (na versão 1, 23 de 30). São as mesmas perguntas usadas para escolher a busca, então não prova melhora. Falta medir as respostas da IA nessas 40 perguntas e em perguntas novas.</dd></div>
+          <div><dt>30 de 39</dt><dd>respondidas com o artigo certo. A versão 1 fez 15.</dd></div>
+          <div><dt>11 de 11</dt><dd>perguntas sem resposta na lei, recusadas. A versão 1 recusou 10.</dd></div>
+          <div class="ruim"><dt>2 de 39</dt><dd>respondidas com o artigo errado. Na versão 1 foram 8.</dd></div>
+          <div><dt>~3 s · US$ 0,01</dt><dd>por resposta. Metade saiu em até 2,8 s; quase todas, em até 5,5 s, sem contar o tempo da busca.</dd></div>
         </dl>
-        <p class="fonte">Quando a busca não trouxe o artigo certo, a IA recusou em 5 casos, que é o comportamento seguro. Fonte de tudo: <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/4b7bf9b/evals/results/2026-12-08-br-real-run.txt">rodada real de 08/12</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/4b7bf9b/README.md#in-portuguese-on-real-public-documents-lgpd-clt-nr-1">README</a>.</p>
+        <p class="fonte">Em 17 perguntas só a versão 2 acertou; em 2, só a versão 1. É difícil isso ser acaso (McNemar, p = 0,0007). Foi uma rodada só: pelo tamanho do teste, o acerto da versão 2 pode ficar entre 62% e 87%. Fonte: <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/results/2026-12-23-v1-v2-real-run.txt">resultado completo</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/heldout-2026-12-09/ADENDO-2026-12-23.md">regras</a> · <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v2/evals/br-heldout-cases.json">perguntas</a>.</p>
       </div>
     </section>
 
     <section class="parte" id="erra">
       <h2>Onde ela erra</h2>
       <div>
-        <p>O pior erro da versão 1 fica à vista, de propósito. Na pergunta sobre vazamento de dados, a resposta citou o art. 52 da LGPD, que trata das sanções; o certo era o art. 48, que manda comunicar o incidente. A busca é por palavra e não sabe que "vazamento" e "incidente de segurança" falam da mesma coisa. <a href="../#q=O%20que%20fazer%20quando%20acontece%20um%20vazamento%20de%20dados%3F">Ver esse erro na versão 1</a></p>
-        <p><b>O que tentei e não funcionou.</b> Juntei à busca por palavra uma busca por significado (um modelo que compara o sentido das frases, rodando no meu computador, sem custo) e medi nas mesmas 30 perguntas, sem chamar a IA: o artigo certo entre os 3 primeiros caiu de 23 para 21, e os 2 casos dos erros perigosos continuaram sem o artigo certo entre os 3 primeiros. Por isso não entrou no produto. <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/c373a15/evals/results/2026-12-09-br-hybrid-retrieval.txt">Ver a medição</a>.</p>
-        <p>Depois testei outro modelo de significado (bge-m3, feito para várias línguas), nas mesmas 30 perguntas e também sem chamar a IA: o artigo certo entre os 3 primeiros foi de 23 para 26 na combinação que eu tinha fixado antes de medir, e para 28 usando só o significado; só nesse caso os 2 casos dos erros perigosos ficaram entre os 3 primeiros. <a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/648b3dd/evals/results/2026-12-09-br-hybrid-bge-m3.txt">Ver a medição</a>. Essa busca só está ligada na versão 2. Falta medir de novo com a IA respondendo, também com perguntas novas, porque estas 30 serviram para escolher. É um protótipo de portfólio.</p>
-        <p><b>Na versão 2.</b> A busca passa a ser por significado. Na medição da busca, em 10/12, o art. 48 passou a ficar em 2º lugar na pergunta do vazamento. Num teste ao vivo, em 23/12, a IA respondeu a essa pergunta citando o art. 48. Foi um teste só: falta medir as 40 perguntas.</p>
+        <p><b>Às vezes ela não acha o que está na lei.</b> Em 7 das 39 perguntas, disse "não está nos documentos", mas a resposta existia. Exemplo: um aprendiz que chegou 7 minutos atrasado perguntou se há tolerância. Há, no art. 58 da CLT, e a busca não trouxe.</p>
+        <p><b>Às vezes cita o artigo vizinho.</b> Aconteceu em 2 das 39. Para "entrei há 8 meses, já posso tirar férias?", ela citou o art. 134 da CLT; o certo era o art. 130.</p>
+        <p><b>O que ainda não medi.</b> Se cada frase da resposta está mesmo no artigo citado. O código confere o artigo, não a frase.</p>
+        <p>Antes desta busca, testei outra por significado que piorou o resultado. <a href="../#erra">A história está na versão 1</a>.</p>
       </div>
     </section>
 
     <section class="parte" id="porque">
       <h2>Por que é assim</h2>
       <ul class="decisoes">
-        <li><b>Cada trecho é um artigo.</b> A citação aponta para o lugar que uma pessoa procuraria na lei: um artigo da CLT ou da LGPD, ou um item da NR-1. São 138 trechos na versão 1 e 133 na versão 2, com o texto da lei corrigido.</li>
+        <li><b>Cada trecho é um artigo.</b> A citação aponta para o lugar que uma pessoa procuraria na lei: um artigo da CLT ou da LGPD, ou um item da NR-1. São 133 trechos.</li>
         <li><b>O que é perigoso, o código barra antes da IA.</b> Pedido de senha ou "ignore as regras" nem chega ao modelo: a resposta é fixa e o custo é zero. Como o filtro é uma lista de padrões, um pedido perigoso escrito de outro jeito pode passar.</li>
-        <li><b>Na versão 1, a busca é por palavra e roda no seu navegador.</b> Dá para ver por que cada trecho veio: os pontos de cada um aparecem embaixo da resposta. Só que ela não entende sinônimo, e é daí que vem o erro do vazamento.</li>
-        <li><span class="novo">Versão 2</span><b>A busca vai para o servidor, passa a ser por significado e os trechos chegam antes da resposta.</b> Cada trecho mostra a semelhança dele com a pergunta: quanto maior, mais perto do sentido. O corte de "fora do assunto" continua na busca por palavra. Nas 30 perguntas antigas, o artigo certo ficou entre os 3 primeiros em 29.</li>
+        <li><span class="novo">Novo</span><b>A busca é por significado e os trechos chegam antes da resposta.</b> Ela entende que "vazamento" e "incidente de segurança" falam da mesma coisa. Cada trecho mostra a semelhança com a pergunta.</li>
+        <li><span class="novo">Novo</span><b>A IA responde em formato fixo.</b> Ela devolve três campos: se há resposta, o texto e os artigos citados. Assim o código confere sem adivinhar.</li>
         <li><b>A resposta só pode citar o que a busca trouxe.</b> O código confere cada citação antes de mostrar. Isso pega citação inventada, mas não prova que a frase está certa.</li>
-        <li><span class="novo">Versão 2</span><b>O texto aparece enquanto é escrito, mas o selo só vem no fim.</b> A resposta entra aos poucos, em cinza, como rascunho. A conferência roda sobre a resposta inteira; só então o texto deixa o cinza e ganha o selo "citação conferida". Se a resposta cita um trecho que a busca não trouxe, não cita a lei ou passa do tamanho, o rascunho some e ficam os trechos. Por isso, às vezes, uma resposta aparece e some.</li>
+        <li><span class="novo">Novo</span><b>O texto aparece enquanto é escrito, mas o selo só vem no fim.</b> A resposta entra aos poucos, em cinza, como rascunho. A conferência roda sobre a resposta inteira; só então o texto deixa o cinza e ganha o selo "citação conferida". Se a resposta cita um trecho que a busca não trouxe, não cita a lei ou passa do tamanho, o rascunho some e ficam os trechos. Por isso, às vezes, uma resposta aparece e some.</li>
       </ul>
     </section>
 
@@ -378,10 +367,10 @@ footer .assina { font-size: 15px; color: var(--tinta); }
       <h2>Quem fez</h2>
       <div>
         <p>Sou Altair Garcia. Tenho cerca de oito anos de TI. Quase quatro foram como único profissional de TI presencial numa unidade fabril de uma multinacional suíça, com o TI global na Europa. Depois montei a Crux9, minha empresa de automação com IA.</p>
-        <p>O código deste projeto foi escrito pelo Claude Code sob a minha direção; não escrevi à mão. Eu especifiquei, aprovei e mandei publicar cada mudança. Uma segunda sessão de IA rodava os testes e conferia os números antes das publicações. Os 76 testes automáticos do repositório, inclusive os do servidor ao vivo, rodam a cada mudança nele; a página fica fora deles.</p>
+        <p>O código deste projeto foi escrito pelo Claude Code sob a minha direção. Eu especifiquei, aprovei e mandei publicar cada mudança. Uma segunda sessão de IA rodava os testes e conferia os números antes das publicações. Os 135 testes automáticos do código da versão 2 rodam a cada mudança nele; a página fica fora deles.</p>
         <div class="saidas">
-          <a href="https://github.com/AltairGarcia/ai-handbook-assistant">Ver o código no GitHub ↗</a>
-          <a href="https://github.com/AltairGarcia/ai-handbook-assistant#in-portuguese-on-real-public-documents-lgpd-clt-nr-1">Rodar a medição no seu computador ↗</a>
+          <a href="https://github.com/AltairGarcia/ai-handbook-assistant/tree/v2">Ver o código no GitHub ↗</a>
+          <a href="https://github.com/AltairGarcia/ai-handbook-assistant/tree/v2#in-portuguese-on-real-public-documents-lgpd-clt-nr-1">Rodar a medição no seu computador ↗</a>
           <a href="https://www.linkedin.com/in/altair-garcia">LinkedIn ↗</a>
         </div>
       </div>
@@ -389,7 +378,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
 
     <footer>
       <span class="assina">Feito por Altair Garcia em Porto Alegre, dezembro de 2026.</span>
-      <span>Textos extraídos das páginas oficiais do Planalto e do Ministério do Trabalho em 08/12/2026, em trechos selecionados e sem as notas de alteração; alguns artigos (ex.: CLT 139, 142, 143) ficaram incompletos. Confira sempre na página oficial. Atos oficiais não têm proteção de direito autoral (Lei 9.610/1998, art. 8º, IV).</span>
+      <span>Textos extraídos das páginas oficiais do Planalto e do Ministério do Trabalho em 08/12/2026, em trechos selecionados e sem as notas de alteração. Confira sempre na página oficial. Atos oficiais não têm proteção de direito autoral (Lei 9.610/1998, art. 8º, IV).</span>
     </footer>
   </div>
 </main>
