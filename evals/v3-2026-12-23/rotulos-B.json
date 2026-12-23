@@ -1,0 +1,953 @@
+{
+ "rotulador": "B (opus)",
+ "rotulos": [
+  {
+   "id": "K001",
+   "ids": [
+    "clt-art-71"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "exatamente 6h: 15 minutos (§1º)"
+  },
+  {
+   "id": "K002",
+   "ids": [
+    "lgpd-art-18",
+    "lgpd-art-7"
+   ],
+   "sem_resposta": false,
+   "confianca": "baixa",
+   "nota": "consentimento livre, possibilidade de negar; nada específico sobre CPF ou desconto"
+  },
+  {
+   "id": "K003",
+   "ids": [
+    "clt-art-130"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "após 12 meses de contrato"
+  },
+  {
+   "id": "K004",
+   "ids": [
+    "nr1-1.4.2",
+    "nr1-1.4.1"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "EPI fornecido pelo empregador; NR-6 fora do corpus"
+  },
+  {
+   "id": "K005",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "valor do mínimo não consta"
+  },
+  {
+   "id": "K006",
+   "ids": [
+    "clt-art-66"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "mínimo de 11h entre jornadas; foram 7h"
+  },
+  {
+   "id": "K007",
+   "ids": [
+    "clt-art-134"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "até três períodos, com concordância"
+  },
+  {
+   "id": "K008",
+   "ids": [
+    "lgpd-art-11",
+    "lgpd-art-5"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "biometria é sensível; hipóteses com e sem consentimento"
+  },
+  {
+   "id": "K009",
+   "ids": [
+    "cf-art-7-xiii"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "42h desde 16/12/2026; 40h um ano depois"
+  },
+  {
+   "id": "K010",
+   "ids": [
+    "nr1-1.4.3"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "interromper atividade em risco grave e iminente"
+  },
+  {
+   "id": "K011",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "fora do assunto"
+  },
+  {
+   "id": "K012",
+   "ids": [
+    "clt-art-143"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "um terço do período"
+  },
+  {
+   "id": "K013",
+   "ids": [
+    "clt-art-59",
+    "cf-art-7-xvi"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "mínimo de 50% a mais"
+  },
+  {
+   "id": "K014",
+   "ids": [
+    "lgpd-art-18"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "eliminação, incisos IV e VI, com exceções"
+  },
+  {
+   "id": "K015",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "aviso prévio não consta"
+  },
+  {
+   "id": "K016",
+   "ids": [
+    "clt-art-59"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "seis meses ou um ano, conforme o acordo"
+  },
+  {
+   "id": "K017",
+   "ids": [
+    "nr1-1.5.3.1",
+    "nr1-1.5.7.1"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "PGR; dispensa para pequenas não consta nos trechos"
+  },
+  {
+   "id": "K018",
+   "ids": [
+    "lgpd-art-5"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "inciso II inclui convicção religiosa"
+  },
+  {
+   "id": "K019",
+   "ids": [
+    "clt-art-130"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "6 a 14 faltas: 24 dias"
+  },
+  {
+   "id": "K020",
+   "ids": [
+    "clt-art-73",
+    "cf-art-7-ix"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "adicional noturno de 20% no mínimo"
+  },
+  {
+   "id": "K021",
+   "ids": [
+    "lgpd-art-48"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "comunicar autoridade nacional e titulares"
+  },
+  {
+   "id": "K022",
+   "ids": [
+    "clt-art-74"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "obrigatório só com mais de 20 trabalhadores"
+  },
+  {
+   "id": "K023",
+   "ids": [
+    "nr1-1.5.6.2",
+    "nr1-1.5.5.5",
+    "nr1-1.4.1"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "primeiros socorros, encaminhamento e análise; CAT não consta"
+  },
+  {
+   "id": "K024",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "FGTS não consta"
+  },
+  {
+   "id": "K025",
+   "ids": [
+    "clt-art-139"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "férias coletivas permitidas"
+  },
+  {
+   "id": "K026",
+   "ids": [
+    "clt-art-71"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "§4º: período suprimido mais 50%"
+  },
+  {
+   "id": "K027",
+   "ids": [
+    "lgpd-art-11",
+    "lgpd-art-5"
+   ],
+   "sem_resposta": false,
+   "confianca": "baixa",
+   "nota": "dado de saúde é sensível; vedação específica do exame não consta"
+  },
+  {
+   "id": "K028",
+   "ids": [
+    "clt-art-145"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "até dois dias antes"
+  },
+  {
+   "id": "K029",
+   "ids": [
+    "clt-art-75-a",
+    "clt-art-62",
+    "clt-art-75-b"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "sim, salvo por produção ou tarefa"
+  },
+  {
+   "id": "K030",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "fora do assunto"
+  },
+  {
+   "id": "K031",
+   "ids": [
+    "nr1-1.4.2",
+    "nr1-1.4.1",
+    "nr1-1.5.5.1"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "medidas de prevenção e EPI; ruído específico não consta"
+  },
+  {
+   "id": "K032",
+   "ids": [
+    "lgpd-art-18",
+    "lgpd-art-19"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "acesso aos dados e cópia"
+  },
+  {
+   "id": "K033",
+   "ids": [
+    "clt-art-67",
+    "cf-art-7-xv"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "folga semanal; Emenda 141 prevê dois dias"
+  },
+  {
+   "id": "K034",
+   "ids": [
+    "clt-art-137"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "pagamento em dobro"
+  },
+  {
+   "id": "K035",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "seguro-desemprego não consta"
+  },
+  {
+   "id": "K036",
+   "ids": [
+    "lgpd-art-14"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "consentimento de um dos pais ou responsável"
+  },
+  {
+   "id": "K037",
+   "ids": [
+    "clt-art-59",
+    "clt-art-61"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "depende de acordo; exigível em necessidade imperiosa"
+  },
+  {
+   "id": "K038",
+   "ids": [
+    "nr1-1.7.1.2",
+    "nr1-1.4.4"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "treinamento inicial antes da função; informação na admissão"
+  },
+  {
+   "id": "K039",
+   "ids": [
+    "lgpd-art-7",
+    "lgpd-art-10"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "consentimento ou legítimo interesse; marketing não é citado"
+  },
+  {
+   "id": "K040",
+   "ids": [
+    "cf-art-7-xvii"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "um terço a mais"
+  },
+  {
+   "id": "K041",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "jornada de estagiário não consta"
+  },
+  {
+   "id": "K042",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "décimo terceiro não consta"
+  },
+  {
+   "id": "K043",
+   "ids": [
+    "clt-art-59-a"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "12x36 por acordo escrito ou coletivo"
+  },
+  {
+   "id": "K044",
+   "ids": [
+    "lgpd-art-52"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "2% do faturamento, até R$ 50 milhões por infração"
+  },
+  {
+   "id": "K045",
+   "ids": [
+    "nr1-1.4.3"
+   ],
+   "sem_resposta": false,
+   "confianca": "baixa",
+   "nota": "parar se risco grave; troca de EPI danificado não consta"
+  },
+  {
+   "id": "K046",
+   "ids": [
+    "clt-art-136"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "época conforme interesse do empregador"
+  },
+  {
+   "id": "K047",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "media",
+   "nota": "art. 58 só trata de variação no ponto; uniforme não consta"
+  },
+  {
+   "id": "K048",
+   "ids": [
+    "lgpd-art-41"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "encarregado; dispensa possível conforme o porte"
+  },
+  {
+   "id": "K049",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "licença-paternidade não consta"
+  },
+  {
+   "id": "K050",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "media",
+   "nota": "preferência pelo domingo consta; quantidade por mês, não"
+  },
+  {
+   "id": "K051",
+   "ids": [
+    "clt-art-134"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "§3º: vedado nos dois dias antes do repouso"
+  },
+  {
+   "id": "K052",
+   "ids": [
+    "nr1-1.5.5.1",
+    "nr1-1.5.3.2",
+    "clt-art-72"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "prevenção ergonômica; pausa de 10 minutos a cada 90"
+  },
+  {
+   "id": "K053",
+   "ids": [
+    "lgpd-art-9",
+    "lgpd-art-6",
+    "lgpd-art-11"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "dever de informar; biometria é dado sensível"
+  },
+  {
+   "id": "K054",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "media",
+   "nota": "art. 74 exige registro; adulteração e providência não constam"
+  },
+  {
+   "id": "K055",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "fora do assunto"
+  },
+  {
+   "id": "K056",
+   "ids": [
+    "clt-art-58-a",
+    "clt-art-130"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "§7º remete ao art. 130"
+  },
+  {
+   "id": "K057",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "vale-transporte não consta"
+  },
+  {
+   "id": "K058",
+   "ids": [
+    "clt-art-62"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "gerente excluído, salvo gratificação inferior a 40%"
+  },
+  {
+   "id": "K059",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "media",
+   "nota": "CAT não consta; NR-1 só manda empresa analisar acidentes"
+  },
+  {
+   "id": "K060",
+   "ids": [
+    "lgpd-art-8",
+    "lgpd-art-18"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "consentimento revogável a qualquer momento"
+  },
+  {
+   "id": "K061",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "baixa",
+   "nota": "art. 75-B §5º só cobre teletrabalho"
+  },
+  {
+   "id": "K062",
+   "ids": [
+    "clt-art-131",
+    "clt-art-133"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "só perde com mais de seis meses de auxílio"
+  },
+  {
+   "id": "K063",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "media",
+   "nota": "monitoramento de e-mail corporativo não consta"
+  },
+  {
+   "id": "K064",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "plano de saúde não consta"
+  },
+  {
+   "id": "K065",
+   "ids": [
+    "nr1-1.4.1",
+    "nr1-1.5.5.1",
+    "nr1-1.4.3"
+   ],
+   "sem_resposta": false,
+   "confianca": "baixa",
+   "nota": "regras gerais de risco; limite de calor não consta"
+  },
+  {
+   "id": "K066",
+   "ids": [
+    "clt-art-71"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "intervalo mínimo é obrigatório"
+  },
+  {
+   "id": "K067",
+   "ids": [
+    "clt-art-134"
+   ],
+   "sem_resposta": false,
+   "confianca": "baixa",
+   "nota": "período único, fracionamento só com concordância; interrupção não é citada"
+  },
+  {
+   "id": "K068",
+   "ids": [
+    "lgpd-art-7"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "obrigação legal e contrato dispensam consentimento"
+  },
+  {
+   "id": "K069",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "fora do assunto"
+  },
+  {
+   "id": "K070",
+   "ids": [
+    "clt-art-58"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "tolerância de 5 minutos, máximo 10 diários"
+  },
+  {
+   "id": "K071",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "media",
+   "nota": "exame admissional não consta; só remissão à NR-7"
+  },
+  {
+   "id": "K072",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "imposto de renda não consta"
+  },
+  {
+   "id": "K073",
+   "ids": [
+    "lgpd-art-9",
+    "lgpd-art-18",
+    "lgpd-art-19"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "direito a saber finalidade e tratamento"
+  },
+  {
+   "id": "K074",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "media",
+   "nota": "art. 70 só veda; pagamento em dobro não consta"
+  },
+  {
+   "id": "K075",
+   "ids": [
+    "clt-art-135"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "aviso escrito com 30 dias"
+  },
+  {
+   "id": "K076",
+   "ids": [
+    "lgpd-art-15",
+    "lgpd-art-16"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "até cumprir a finalidade; sem prazo fixo"
+  },
+  {
+   "id": "K077",
+   "ids": [
+    "nr1-1.7.2"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "treinamento previsto em NR é trabalho efetivo"
+  },
+  {
+   "id": "K078",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "media",
+   "nota": "CIPA só é citada; quando montar está na NR-5"
+  },
+  {
+   "id": "K079",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "desconto do INSS não consta"
+  },
+  {
+   "id": "K080",
+   "ids": [
+    "clt-art-75-c"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "contrato e aditivo"
+  },
+  {
+   "id": "K081",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "fora do assunto"
+  },
+  {
+   "id": "K082",
+   "ids": [
+    "clt-art-145"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "prazo descumprido; consequência não consta"
+  },
+  {
+   "id": "K083",
+   "ids": [
+    "lgpd-art-6"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "princípio da necessidade"
+  },
+  {
+   "id": "K084",
+   "ids": [
+    "clt-art-71"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "mínimo de 1h acima de 6h; exceções no artigo"
+  },
+  {
+   "id": "K085",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "estabilidade da gestante não consta"
+  },
+  {
+   "id": "K086",
+   "ids": [
+    "lgpd-art-14"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "consentimento de pai ou responsável"
+  },
+  {
+   "id": "K087",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "baixa",
+   "nota": "art. 136 só diz que empregador escolhe a época"
+  },
+  {
+   "id": "K088",
+   "ids": [
+    "nr1-1.4.2",
+    "nr1-1.4.1"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "EPI fornecido pelo empregador; NR-6 fora do corpus"
+  },
+  {
+   "id": "K089",
+   "ids": [
+    "clt-art-71",
+    "clt-art-66"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "intervalo até 2h salvo acordo; 11h entre jornadas"
+  },
+  {
+   "id": "K090",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "prova de vínculo não consta"
+  },
+  {
+   "id": "K091",
+   "ids": [
+    "lgpd-art-48",
+    "lgpd-art-46"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "incidente de segurança e dever de proteção"
+  },
+  {
+   "id": "K092",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "recesso de estagiário não consta"
+  },
+  {
+   "id": "K093",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "tempo de direção não consta"
+  },
+  {
+   "id": "K094",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "fora do assunto"
+  },
+  {
+   "id": "K095",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "estabilidade acidentária não consta"
+  },
+  {
+   "id": "K096",
+   "ids": [
+    "clt-art-67",
+    "cf-art-7-xv"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "domingo é a regra preferencial; escala de revezamento"
+  },
+  {
+   "id": "K097",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "media",
+   "nota": "câmera em vestiário não consta"
+  },
+  {
+   "id": "K098",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "desconto por atestado não consta; art. 131 só trata férias"
+  },
+  {
+   "id": "K099",
+   "ids": [
+    "clt-art-142"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "§3º: média dos 12 meses"
+  },
+  {
+   "id": "K100",
+   "ids": [
+    "clt-art-59",
+    "cf-art-7-xiii"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "compensação mediante acordo"
+  },
+  {
+   "id": "K101",
+   "ids": [
+    "nr1-1.4.2",
+    "nr1-1.4.1"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "EPI fornecido pelo empregador; motoboy não é citado"
+  },
+  {
+   "id": "K102",
+   "ids": [
+    "lgpd-art-18",
+    "lgpd-art-19"
+   ],
+   "sem_resposta": false,
+   "confianca": "alta",
+   "nota": "compartilhamento e origem dos dados"
+  },
+  {
+   "id": "K103",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "trabalho noturno de gestante não consta"
+  },
+  {
+   "id": "K104",
+   "ids": [
+    "clt-art-133"
+   ],
+   "sem_resposta": false,
+   "confianca": "baixa",
+   "nota": "inciso I, pelo texto; regra de rescisão não está no corpus"
+  },
+  {
+   "id": "K105",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "vale-refeição não consta"
+  },
+  {
+   "id": "K106",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "fora do assunto"
+  },
+  {
+   "id": "K107",
+   "ids": [
+    "lgpd-art-11",
+    "lgpd-art-5"
+   ],
+   "sem_resposta": false,
+   "confianca": "media",
+   "nota": "filiação sindical é sensível; exige consentimento ou hipótese legal"
+  },
+  {
+   "id": "K108",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "media",
+   "nota": "alteração de horário contratual não consta"
+  },
+  {
+   "id": "K109",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "media",
+   "nota": "periodicidade remetida à NR específica; prazo não consta"
+  },
+  {
+   "id": "K110",
+   "ids": [],
+   "sem_resposta": true,
+   "confianca": "alta",
+   "nota": "licença por luto não consta"
+  }
+ ]
+}

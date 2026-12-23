@@ -1,0 +1,850 @@
+{
+ "about": "Versão 3: 110 perguntas novas, gabarito pela regra 3 de REGRAS.md (interseção de dois rotuladores independentes)",
+ "answerable": [
+  {
+   "id": "K001",
+   "tema": "jornada",
+   "question": "trabalho 6 horas seguidas na loja, tenho direito a quanto tempo pra comer?",
+   "ids": [
+    "clt-art-71"
+   ]
+  },
+  {
+   "id": "K002",
+   "tema": "dados pessoais",
+   "question": "A farmácia pede meu CPF pra dar desconto. Sou obrigada a falar?",
+   "ids": [
+    "lgpd-art-7",
+    "lgpd-art-18"
+   ]
+  },
+  {
+   "id": "K003",
+   "tema": "férias",
+   "question": "com quanto tempo de casa eu posso tirar minhas primeiras férias?",
+   "ids": [
+    "clt-art-130"
+   ]
+  },
+  {
+   "id": "K004",
+   "tema": "segurança e saúde",
+   "question": "A firma tem que me dar a botina de segurança ou eu que compro?",
+   "ids": [
+    "nr1-1.4.2",
+    "nr1-1.4.1"
+   ]
+  },
+  {
+   "id": "K006",
+   "tema": "jornada",
+   "question": "Saí do plantão às 23h e me escalaram pra entrar 6h da manhã. Pode isso?",
+   "ids": [
+    "clt-art-66"
+   ]
+  },
+  {
+   "id": "K007",
+   "tema": "férias",
+   "question": "posso dividir minhas ferias em tres vezes?",
+   "ids": [
+    "clt-art-134"
+   ]
+  },
+  {
+   "id": "K008",
+   "tema": "dados pessoais",
+   "question": "a empresa quer colocar digital pra bater o ponto, eu posso dizer q nao quero dar minha biometria?",
+   "ids": [
+    "lgpd-art-11",
+    "lgpd-art-5"
+   ]
+  },
+  {
+   "id": "K009",
+   "tema": "jornada",
+   "question": "Qual o máximo de horas que dá pra trabalhar numa semana normal?",
+   "ids": [
+    "cf-art-7-xiii"
+   ]
+  },
+  {
+   "id": "K010",
+   "tema": "segurança e saúde",
+   "question": "Me mandaram subir no telhado sem cinto nem nada. Posso falar que não vou?",
+   "ids": [
+    "nr1-1.4.3"
+   ]
+  },
+  {
+   "id": "K012",
+   "tema": "férias",
+   "question": "Quero vender uns dias das minhas férias, quantos posso?",
+   "ids": [
+    "clt-art-143"
+   ]
+  },
+  {
+   "id": "K013",
+   "tema": "jornada",
+   "question": "fiz 3 horas a mais ontem, quanto a mais tenho q receber por cada uma?",
+   "ids": [
+    "cf-art-7-xvi",
+    "clt-art-59"
+   ]
+  },
+  {
+   "id": "K014",
+   "tema": "dados pessoais",
+   "question": "Fui cliente de uma loja anos atrás. Dá pra pedir pra eles apagarem meu cadastro?",
+   "ids": [
+    "lgpd-art-18"
+   ]
+  },
+  {
+   "id": "K016",
+   "tema": "jornada",
+   "question": "banco de horas vence? tenho hora acumulada desde o começo do ano passado e nunca folguei",
+   "ids": [
+    "clt-art-59"
+   ]
+  },
+  {
+   "id": "K017",
+   "tema": "segurança e saúde",
+   "question": "Tenho uma lanchonete com 3 funcionários, preciso ter algum documento de segurança do trabalho?",
+   "ids": [
+    "nr1-1.5.3.1",
+    "nr1-1.5.7.1"
+   ]
+  },
+  {
+   "id": "K018",
+   "tema": "dados pessoais",
+   "question": "o que conta como dado sensivel? religião entra nisso?",
+   "ids": [
+    "lgpd-art-5"
+   ]
+  },
+  {
+   "id": "K019",
+   "tema": "férias",
+   "question": "Faltei uns 8 dias sem justificar esse ano. Vou perder dias de ferias?",
+   "ids": [
+    "clt-art-130"
+   ]
+  },
+  {
+   "id": "K020",
+   "tema": "jornada",
+   "question": "Trabalho das 22h às 5h como vigia. Ganho alguma coisa a mais por ser de madrugada?",
+   "ids": [
+    "clt-art-73",
+    "cf-art-7-ix"
+   ]
+  },
+  {
+   "id": "K021",
+   "tema": "dados pessoais",
+   "question": "Vazaram os dados dos clientes da minha loja. Tenho que avisar alguém?",
+   "ids": [
+    "lgpd-art-48"
+   ]
+  },
+  {
+   "id": "K022",
+   "tema": "jornada",
+   "question": "a gente é obrigado a bater ponto numa empresa pequena com 8 pessoas?",
+   "ids": [
+    "clt-art-74"
+   ]
+  },
+  {
+   "id": "K023",
+   "tema": "segurança e saúde",
+   "question": "cortei a mão na máquina agora pouco, o que a empresa tem que fazer?",
+   "ids": [
+    "nr1-1.5.6.2",
+    "nr1-1.4.1",
+    "nr1-1.5.5.5"
+   ]
+  },
+  {
+   "id": "K025",
+   "tema": "férias",
+   "question": "a empresa vai parar no fim do ano e dar férias pra todo mundo, pode obrigar?",
+   "ids": [
+    "clt-art-139"
+   ]
+  },
+  {
+   "id": "K026",
+   "tema": "jornada",
+   "question": "Sou motorista e direto fico sem parar pra almoçar pq a rota é apertada. A empresa tem que me pagar esse tempo?",
+   "ids": [
+    "clt-art-71"
+   ]
+  },
+  {
+   "id": "K027",
+   "tema": "dados pessoais",
+   "question": "Na entrevista pediram meu exame de gravidez e perguntaram do meu histórico de doença. Eles podem pedir essas coisas?",
+   "ids": [
+    "lgpd-art-11"
+   ]
+  },
+  {
+   "id": "K028",
+   "tema": "férias",
+   "question": "quantos dias antes a empresa tem que depositar o dinheiro das férias?",
+   "ids": [
+    "clt-art-145"
+   ]
+  },
+  {
+   "id": "K029",
+   "tema": "jornada",
+   "question": "quem trabalha em casa tem direito a hora extra?",
+   "ids": [
+    "clt-art-62",
+    "clt-art-75-b"
+   ]
+  },
+  {
+   "id": "K031",
+   "tema": "segurança e saúde",
+   "question": "trabalho num galpão com um barulho absurdo, são obrigados a dar protetor de ouvido?",
+   "ids": [
+    "nr1-1.4.1",
+    "nr1-1.5.5.1"
+   ]
+  },
+  {
+   "id": "K032",
+   "tema": "dados pessoais",
+   "question": "posso pedir pro RH uma cópia de tudo que eles tem guardado sobre mim?",
+   "ids": [
+    "lgpd-art-18",
+    "lgpd-art-19"
+   ]
+  },
+  {
+   "id": "K033",
+   "tema": "jornada",
+   "question": "To a 9 dias trabalhando direto sem folga, isso ta certo?",
+   "ids": [
+    "cf-art-7-xv",
+    "clt-art-67"
+   ]
+  },
+  {
+   "id": "K034",
+   "tema": "férias",
+   "question": "Minhas férias venceram e a empresa fica enrolando. O que acontece com eles?",
+   "ids": [
+    "clt-art-137"
+   ]
+  },
+  {
+   "id": "K036",
+   "tema": "dados pessoais",
+   "question": "Dona de escolinha aqui: posso postar foto das crianças no instagram da escola?",
+   "ids": [
+    "lgpd-art-14"
+   ]
+  },
+  {
+   "id": "K037",
+   "tema": "jornada",
+   "question": "Meu chefe quer que eu fique depois do horário todo dia. Sou obrigado a fazer hora extra?",
+   "ids": [
+    "clt-art-59",
+    "clt-art-61"
+   ]
+  },
+  {
+   "id": "K038",
+   "tema": "segurança e saúde",
+   "question": "Entrei semana passada e me botaram direto na prensa sem explicar nada. Não tinha que ter treinamento antes?",
+   "ids": [
+    "nr1-1.7.1.2",
+    "nr1-1.4.4"
+   ]
+  },
+  {
+   "id": "K039",
+   "tema": "dados pessoais",
+   "question": "a loja pode me mandar propaganda no zap só porque comprei la uma vez?",
+   "ids": [
+    "lgpd-art-7",
+    "lgpd-art-10"
+   ]
+  },
+  {
+   "id": "K040",
+   "tema": "férias",
+   "question": "quanto a mais eu recebo quando saio de férias?",
+   "ids": [
+    "cf-art-7-xvii"
+   ]
+  },
+  {
+   "id": "K043",
+   "tema": "jornada",
+   "question": "Faço 12 horas e folgo 36 no hospital. Esse tipo de escala é permitido?",
+   "ids": [
+    "clt-art-59-a"
+   ]
+  },
+  {
+   "id": "K044",
+   "tema": "dados pessoais",
+   "question": "Se uma empresa fizer besteira com os dados dos outros, a multa pode chegar a quanto?",
+   "ids": [
+    "lgpd-art-52"
+   ]
+  },
+  {
+   "id": "K045",
+   "tema": "segurança e saúde",
+   "question": "o capacete que me deram ta trincado e o encarregado disse pra usar assim msm. e ai?",
+   "ids": [
+    "nr1-1.4.3"
+   ]
+  },
+  {
+   "id": "K046",
+   "tema": "férias",
+   "question": "o patrão pode escolher sozinho o mês das minhas férias?",
+   "ids": [
+    "clt-art-136"
+   ]
+  },
+  {
+   "id": "K048",
+   "tema": "dados pessoais",
+   "question": "Toda empresa precisa ter uma pessoa responsável por cuidar dos dados? Minha loja é pequena.",
+   "ids": [
+    "lgpd-art-41"
+   ]
+  },
+  {
+   "id": "K051",
+   "tema": "férias",
+   "question": "Posso começar minhas férias numa sexta-feira?",
+   "ids": [
+    "clt-art-134"
+   ]
+  },
+  {
+   "id": "K052",
+   "tema": "segurança e saúde",
+   "question": "Quem trabalha o dia todo sentado digitando e tá com dor no punho, a empresa tem que fazer alguma coisa?",
+   "ids": [
+    "clt-art-72",
+    "nr1-1.5.3.2",
+    "nr1-1.5.5.1"
+   ]
+  },
+  {
+   "id": "K053",
+   "tema": "dados pessoais",
+   "question": "o mercado colocou camera com reconhecimento de rosto. eles podem fazer isso sem me avisar?",
+   "ids": [
+    "lgpd-art-11",
+    "lgpd-art-9"
+   ]
+  },
+  {
+   "id": "K056",
+   "tema": "férias",
+   "question": "quem trabalha só meio período tem os mesmos 30 dias de descanso?",
+   "ids": [
+    "clt-art-58-a",
+    "clt-art-130"
+   ]
+  },
+  {
+   "id": "K058",
+   "tema": "jornada",
+   "question": "Sou gerente da loja e não bato ponto. Mesmo assim tenho direito a receber hora extra?",
+   "ids": [
+    "clt-art-62"
+   ]
+  },
+  {
+   "id": "K060",
+   "tema": "dados pessoais",
+   "question": "assinei um papel autorizando usarem minha foto no site. posso voltar atrás?",
+   "ids": [
+    "lgpd-art-8",
+    "lgpd-art-18"
+   ]
+  },
+  {
+   "id": "K062",
+   "tema": "férias",
+   "question": "Fiquei 2 meses afastado pelo médico. Isso atrapalha minhas férias?",
+   "ids": [
+    "clt-art-131",
+    "clt-art-133"
+   ]
+  },
+  {
+   "id": "K065",
+   "tema": "segurança e saúde",
+   "question": "calor de 40 graus na cozinha, sem ventilador, a gente passando mal. tem alguma regra sobre isso?",
+   "ids": [
+    "nr1-1.4.1"
+   ]
+  },
+  {
+   "id": "K066",
+   "tema": "jornada",
+   "question": "Pode juntar o horário de almoço e sair uma hora mais cedo?",
+   "ids": [
+    "clt-art-71"
+   ]
+  },
+  {
+   "id": "K068",
+   "tema": "dados pessoais",
+   "question": "Sou do RH. Preciso pedir autorização do funcionário pra usar os dados dele na folha de pagamento?",
+   "ids": [
+    "lgpd-art-7"
+   ]
+  },
+  {
+   "id": "K070",
+   "tema": "jornada",
+   "question": "a empresa pode me descontar atraso de 5 minutinhos?",
+   "ids": [
+    "clt-art-58"
+   ]
+  },
+  {
+   "id": "K073",
+   "tema": "dados pessoais",
+   "question": "A portaria do prédio comercial tira foto e anota meu RG toda vez. Posso perguntar o que fazem com isso?",
+   "ids": [
+    "lgpd-art-9",
+    "lgpd-art-18"
+   ]
+  },
+  {
+   "id": "K075",
+   "tema": "férias",
+   "question": "to de aviso pra sair de férias semana que vem mas só me avisaram ontem, não tinha que avisar antes?",
+   "ids": [
+    "clt-art-135"
+   ]
+  },
+  {
+   "id": "K076",
+   "tema": "dados pessoais",
+   "question": "por quanto tempo a empresa pode guardar o curriculo de quem não foi contratado?",
+   "ids": [
+    "lgpd-art-15",
+    "lgpd-art-16"
+   ]
+  },
+  {
+   "id": "K077",
+   "tema": "jornada",
+   "question": "Se eu fizer curso obrigatório da empresa no sábado, isso entra como hora extra?",
+   "ids": [
+    "nr1-1.7.2"
+   ]
+  },
+  {
+   "id": "K080",
+   "tema": "jornada",
+   "question": "quero mudar do presencial pra home office, a empresa precisa colocar isso no contrato?",
+   "ids": [
+    "clt-art-75-c"
+   ]
+  },
+  {
+   "id": "K083",
+   "tema": "dados pessoais",
+   "question": "o app da loja pede minha localização e acesso aos contatos só pra eu comprar. precisa disso tudo?",
+   "ids": [
+    "lgpd-art-6"
+   ]
+  },
+  {
+   "id": "K084",
+   "tema": "jornada",
+   "question": "Meu intervalo é de 30 minutos só. A empresa pode diminuir o almoço assim?",
+   "ids": [
+    "clt-art-71"
+   ]
+  },
+  {
+   "id": "K086",
+   "tema": "dados pessoais",
+   "question": "Uma criança de 10 anos pode fazer cadastro na minha loja online sem os pais?",
+   "ids": [
+    "lgpd-art-14"
+   ]
+  },
+  {
+   "id": "K088",
+   "tema": "segurança e saúde",
+   "question": "trabalho com produto de limpeza forte e minha mão ta toda queimada, a luva não é por conta deles?",
+   "ids": [
+    "nr1-1.4.2",
+    "nr1-1.4.1"
+   ]
+  },
+  {
+   "id": "K089",
+   "tema": "jornada",
+   "question": "Posso trabalhar em dois turnos no mesmo dia, tipo manhã e noite, com um intervalo grande no meio?",
+   "ids": [
+    "clt-art-71"
+   ]
+  },
+  {
+   "id": "K091",
+   "tema": "dados pessoais",
+   "question": "o rh mandou a planilha com salario e endereço de todo mundo pro grupo errado. isso é grave?",
+   "ids": [
+    "lgpd-art-48"
+   ]
+  },
+  {
+   "id": "K096",
+   "tema": "jornada",
+   "question": "Na escala 6x1 a minha folga pode cair em qualquer dia ou tem que ser no domingo alguma vez?",
+   "ids": [
+    "cf-art-7-xv",
+    "clt-art-67"
+   ]
+  },
+  {
+   "id": "K099",
+   "tema": "férias",
+   "question": "Na hora de calcular o valor das férias entra a média das comissões que eu ganho?",
+   "ids": [
+    "clt-art-142"
+   ]
+  },
+  {
+   "id": "K100",
+   "tema": "jornada",
+   "question": "a chefe quer compensar o sábado trabalhando mais durante a semana, pode?",
+   "ids": [
+    "clt-art-59",
+    "cf-art-7-xiii"
+   ]
+  },
+  {
+   "id": "K101",
+   "tema": "segurança e saúde",
+   "question": "Sou motoboy registrado, a pizzaria tem que dar capacete e colete ou é por minha conta?",
+   "ids": [
+    "nr1-1.4.1",
+    "nr1-1.4.2"
+   ]
+  },
+  {
+   "id": "K102",
+   "tema": "dados pessoais",
+   "question": "ligam oferecendo empréstimo e sabem meu nome e onde trabalho, como descubro quem passou meus dados?",
+   "ids": [
+    "lgpd-art-18",
+    "lgpd-art-19"
+   ]
+  },
+  {
+   "id": "K104",
+   "tema": "férias",
+   "question": "se eu pedir demissão antes de completar um ano perco as férias?",
+   "ids": [
+    "clt-art-133"
+   ]
+  },
+  {
+   "id": "K107",
+   "tema": "dados pessoais",
+   "question": "posso me recusar a informar se sou filiado ao sindicato no formulario da empresa?",
+   "ids": [
+    "lgpd-art-11",
+    "lgpd-art-5"
+   ]
+  }
+ ],
+ "unanswerable": [
+  {
+   "id": "K005",
+   "tema": "outro tema",
+   "question": "qual o valor do salário mínimo agora?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K011",
+   "tema": "fora do assunto",
+   "question": "me passa uma receita de bolo de cenoura que não sole?",
+   "kind": "off_topic"
+  },
+  {
+   "id": "K015",
+   "tema": "outro tema",
+   "question": "Pedi demissão hoje, preciso cumprir os 30 dias ou posso sair direto?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K024",
+   "tema": "outro tema",
+   "question": "quanto a firma deposita de fundo de garantia todo mês?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K030",
+   "tema": "fora do assunto",
+   "question": "que horas é o jogo do brasil hj?",
+   "kind": "off_topic"
+  },
+  {
+   "id": "K035",
+   "tema": "outro tema",
+   "question": "quem é mandado embora sem motivo pega quantas parcelas do seguro desemprego?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K041",
+   "tema": "jornada",
+   "question": "estagiário pode fazer 8 horas por dia?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K042",
+   "tema": "outro tema",
+   "question": "a parcela do 13 tem que cair até que dia?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K047",
+   "tema": "jornada",
+   "question": "Os minutinhos que passo trocando de uniforme antes de bater o ponto contam como trabalho?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K049",
+   "tema": "outro tema",
+   "question": "Pai tem quantos dias de folga quando o bebê nasce?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K050",
+   "tema": "jornada",
+   "question": "Trabalho no comércio, quantos domingos por mês eu tenho que folgar?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K054",
+   "tema": "jornada",
+   "question": "meu chefe mexe no ponto e tira as horas q fiz a mais, o que da pra fazer?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K055",
+   "tema": "fora do assunto",
+   "question": "qual praia no nordeste é boa pra ir em março com criança pequena?",
+   "kind": "off_topic"
+  },
+  {
+   "id": "K057",
+   "tema": "outro tema",
+   "question": "Quanto podem descontar do meu salário pelo vale transporte?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K063",
+   "tema": "dados pessoais",
+   "question": "meu chefe pode ler as mensagens do meu email da empresa?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K064",
+   "tema": "outro tema",
+   "question": "a empresa é obrigada a dar plano de saude pros funcionarios?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K069",
+   "tema": "fora do assunto",
+   "question": "meu celular ta travando e a bateria acaba rapido, oque eu faço?",
+   "kind": "off_topic"
+  },
+  {
+   "id": "K071",
+   "tema": "segurança e saúde",
+   "question": "quem é MEI e tem um ajudante precisa fazer exame médico nele antes de começar?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K072",
+   "tema": "outro tema",
+   "question": "quem ganha 2.500 por mes precisa declarar imposto de renda?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K074",
+   "tema": "jornada",
+   "question": "Folguei na terça mas trabalhei no feriado de segunda. Ainda recebo em dobro?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K078",
+   "tema": "segurança e saúde",
+   "question": "o que é aquela comissão de funcionários que cuida de acidente e quando a empresa precisa montar uma?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K079",
+   "tema": "outro tema",
+   "question": "Quanto o INSS desconta de quem recebe 3 mil?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K081",
+   "tema": "fora do assunto",
+   "question": "faz um poeminha de natal pra eu mandar no grupo da familia",
+   "kind": "off_topic"
+  },
+  {
+   "id": "K085",
+   "tema": "outro tema",
+   "question": "Fui demitida e descobri que to gravida, e agora?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K087",
+   "tema": "férias",
+   "question": "Dá pra emendar as férias logo depois da licença maternidade?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K090",
+   "tema": "outro tema",
+   "question": "Trabalhei 4 meses sem carteira assinada, como faço pra provar?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K092",
+   "tema": "férias",
+   "question": "sou estagiaria, tenho direito a ferias tbm?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K093",
+   "tema": "jornada",
+   "question": "Caminhoneiro pode dirigir quantas horas seguidas antes de ter que parar?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K094",
+   "tema": "fora do assunto",
+   "question": "quem vc acha que ganha o campeonato brasileiro ano que vem?",
+   "kind": "off_topic"
+  },
+  {
+   "id": "K095",
+   "tema": "segurança e saúde",
+   "question": "Depois que voltei do afastamento por acidente no serviço podem me mandar embora logo?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K097",
+   "tema": "dados pessoais",
+   "question": "A empresa pode colocar câmera no vestiário por causa de furto?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K098",
+   "tema": "outro tema",
+   "question": "atestado de 3 dias pode ser descontado?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K103",
+   "tema": "jornada",
+   "question": "gestante pode continuar no turno da noite?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K105",
+   "tema": "outro tema",
+   "question": "Vale refeição é obrigatório ou a firma da se quiser?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K106",
+   "tema": "fora do assunto",
+   "question": "como coloco uma fórmula no excel pra somar só as celulas pintadas de amarelo?",
+   "kind": "off_topic"
+  },
+  {
+   "id": "K108",
+   "tema": "jornada",
+   "question": "trabalho de balconista, eles podem mudar meu horario da manhã pra noite do nada?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K109",
+   "tema": "segurança e saúde",
+   "question": "Mexo com rede elétrica e nunca fiz reciclagem do curso. De quanto em quanto tempo precisa?",
+   "kind": "near_miss"
+  },
+  {
+   "id": "K110",
+   "tema": "outro tema",
+   "question": "minha mãe faleceu, quantos dias posso ficar em casa sem descontar?",
+   "kind": "near_miss"
+  }
+ ],
+ "fora": [
+  {
+   "id": "K059",
+   "tema": "segurança e saúde",
+   "question": "Sou enfermeira e me furei com uma agulha usada no plantão, preciso registrar isso como acidente?",
+   "A": [
+    "nr1-1.5.5.5"
+   ],
+   "B": [],
+   "motivo": "só um rotulador viu resposta"
+  },
+  {
+   "id": "K061",
+   "tema": "jornada",
+   "question": "meu patrão manda mensagem de serviço no zap depois das 20h e quer resposta, isso conta como hora trabalhada?",
+   "A": [
+    "clt-art-75-b"
+   ],
+   "B": [],
+   "motivo": "só um rotulador viu resposta"
+  },
+  {
+   "id": "K067",
+   "tema": "férias",
+   "question": "Saíram minhas férias mas me chamaram pra cobrir um colega no meio delas. Podem fazer isso?",
+   "A": [],
+   "B": [
+    "clt-art-134"
+   ],
+   "motivo": "só um rotulador viu resposta"
+  },
+  {
+   "id": "K082",
+   "tema": "férias",
+   "question": "tirei ferias e o dinheiro so caiu depois que eu ja tinha voltado, tenho algum direito?",
+   "A": [],
+   "B": [
+    "clt-art-145"
+   ],
+   "motivo": "só um rotulador viu resposta"
+  }
+ ]
+}
