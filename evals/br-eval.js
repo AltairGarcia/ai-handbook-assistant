@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { retrieveBr, loadCorpusBrFixed, CORPUS_BR, answerQuestionBr, displayName } from '../br.js';
+import { buscarV2 } from '../busca-v2.js';
 
 const real = process.argv.includes('--real');
 // --cases <file>: another question set (e.g. the held-out set). It is reported, not gated, and its results get the file name as a tag.
@@ -31,6 +32,7 @@ function score(idx) {
 // Regression floor fixed at the measurement of Dec 8, 2026 (after fixing a corpus cleanup bug that had dropped CLT
 // art. 143), not a quality target. A guessed 0.90/0.75 set before measuring failed; the floor protects the real numbers.
 export const THRESHOLD_BR = { recall: 0.76, mrr: 0.64 };
+export const FLOOR_V2 = 28;
 
 const rows = [['sections (one per article / NR item)', score(CORPUS_BR)], ['fixed 60 words', score(loadCorpusBrFixed(60))], ['fixed 120 words', score(loadCorpusBrFixed(120))]];
 console.log(`Portuguese corpus: ${CORPUS_BR.chunks.length} sections (LGPD, CLT excerpts, NR-1 excerpts), version ${CORPUS_BR.version}`);
@@ -38,8 +40,16 @@ console.log(`Retrieval, ${cases.answerable.length} questions written before meas
 console.log(`${'chunking'.padEnd(40)}${'chunks'.padEnd(8)}${('recall@' + K).padEnd(11)}${'hit@1'.padEnd(8)}${'MRR'.padEnd(7)}misses (rank)`);
 for (const [name, s] of rows) console.log(`${name.padEnd(40)}${String(s.chunks).padEnd(8)}${f2(s.recall).padEnd(11)}${f2(s.hit1).padEnd(8)}${f2(s.mrr).padEnd(7)}${s.misses.join(' ') || '-'}`);
 const sec = rows[0][1];
-const gateOk = sec.recall >= THRESHOLD_BR.recall && sec.mrr >= THRESHOLD_BR.mrr;
-console.log(tag ? `gate not applied: question set ${path.basename(casesPath)}` : `gate (sections): recall@${K} >= ${THRESHOLD_BR.recall} and MRR >= ${THRESHOLD_BR.mrr} -> ${gateOk ? 'PASS' : 'FAIL'}`);
+// Dec 23, 2026, owner's decision: the gate follows the search the v2 server really uses (meaning, bge-m3), with its own floor
+// (28 of 30; measured 29). Keyword search stays printed next to its Dec 8 floor, so its drop on the corrected corpus
+// (23 -> 22 of 30) is visible and not hidden by a lower number: in v2 it is only the fallback and the off-topic cut.
+const V2_CACHE = JSON.parse(fs.readFileSync(new URL('./v2-busca-cache-workers-ai.json', import.meta.url), 'utf8')).perguntas;
+const vetorSalvo = Object.assign(async (t) => V2_CACHE[t], { provedor: 'workers-ai', modelo: '@cf/baai/bge-m3' });
+let v2Hits = 0;
+if (!tag) for (const q of cases.answerable) if ((await buscarV2(q.question, K, { metodo: 'significado', vetorDaPergunta: vetorSalvo, aoFalhar: 'erro' })).some((h) => q.ids.includes(h.id))) v2Hits++;
+const bmOk = sec.recall >= THRESHOLD_BR.recall && sec.mrr >= THRESHOLD_BR.mrr;
+const gateOk = v2Hits >= FLOOR_V2;
+console.log(tag ? `gate not applied: question set ${path.basename(casesPath)}` : `gate (v2 search, meaning): right article in the top ${K} for ${v2Hits}/${cases.answerable.length}, floor ${FLOOR_V2} -> ${gateOk ? 'PASS' : 'FAIL'}\nkeyword search (not gated in v2): recall@${K} ${f2(sec.recall)}, Dec 8 floor ${THRESHOLD_BR.recall} -> ${bmOk ? 'above' : 'BELOW'}`);
 
 // refusals by code (no model): off-topic must be declined before any model call
 const DECL = new Set(['out_of_scope', 'not_in_documents', 'blocked']);

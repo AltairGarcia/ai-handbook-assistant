@@ -109,7 +109,19 @@ What this shows: keyword search breaks on vocabulary. "Vazamento" against "incid
 
 Run: `npm run eval:br` (retrieval and refusals by code, no model; in CI) · `node evals/br-eval.js --real` (one run through the model; results in `evals/results/2026-12-08-br-real-run.txt`).
 
-**Held-out set, pre-registered (Dec 9, 2026):** 50 new questions (39 with an answer, 11 without) written in everyday language by a session that had not seen any result, labelled by two independent sessions from the official text (identical labels in 48 of 50), with the rules fixed before labelling: `evals/heldout-2026-12-09/` and `evals/br-heldout-cases.json`. They share fewer words with the right article than the first set (median 0.20 vs 0.60, `node evals/br-overlap.js`), so keyword search will find them harder. Published here before any run of the system on them; each version runs on them once (`node evals/br-eval.js --real --cases evals/br-heldout-cases.json`), and the result file is committed on the day of the run, whatever the number.
+**Held-out set, pre-registered:** 50 new questions (39 with an answer, 11 without) written on Dec 9, 2026 in everyday language by a session that had not seen any result, labelled by two independent sessions from the official text (identical labels in 48 of 50). The rules are declared as fixed before labelling: `evals/heldout-2026-12-09/` and `evals/br-heldout-cases.json`. They share fewer words with the right article than the first set (median 0.20 vs 0.60, `node evals/br-overlap.js`), so keyword search will find them harder. Published here on Dec 23, 2026, before any run of either version on them; how the run is scored is in `evals/heldout-2026-12-09/ADENDO-2026-12-23.md`.
+
+### Version 2 (`live-v2/`, this branch)
+
+This branch holds the server behind the [v2 page](https://altairgarcia.github.io/ai-handbook-assistant/v2/). `main` stays as version 1. What changes from v1:
+
+- **Search by meaning** (bge-m3 on Workers AI, `live-v2/src/busca.js`) instead of keywords. Keyword search stays as the fallback and as the off-topic cut.
+- **Structured output**: the model returns `{sem_resposta, resposta, citacoes}` under a strict JSON schema (`live-v2/src/saida.js`).
+- **Streaming (SSE)**: the draft appears while it is written; the citation check runs on the whole answer before the "checked" stamp.
+- **Corrected law text**: 133 sections. The first extraction had dropped sentences in some articles (e.g. CLT 139, 142, 143).
+- **Fail-closed limits**: US$ 1 a day and 15 questions per visitor a day. With an invalid setting the model is not called.
+
+The CI gate in this branch follows the search v2 really uses (floor 28 of 30, measured 29). Keyword search is still printed next to its old floor, and it is below it on the corrected text (22 of 30). Real run of both versions: `evals/v2-real-run.js`.
 
 ### Live server (`live/`)
 
