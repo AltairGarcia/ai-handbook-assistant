@@ -2,7 +2,7 @@
 
 **IA que responde dúvidas de trabalho só com trechos da CLT, da LGPD e da NR-1, mostra o artigo de onde tirou e diz quando a resposta não está lá.**
 
-[Testar a versão 2](https://altairgarcia.github.io/ai-handbook-assistant/v2/) · [Decisões](docs/decisoes.md) · [Resultado completo](evals/results/2026-12-23-v1-v2-real-run.txt) · [Histórico e versão 1](docs/README-historico.md)
+[Testar a versão 2](https://altairgarcia.github.io/ai-handbook-assistant/) · [Decisões](docs/decisoes.md) · [Resultado completo](evals/results/2026-12-23-v1-v2-real-run.txt) · [Histórico e versão 1](docs/README-historico.md)
 
 *English: a Q&A assistant over Brazilian labor and privacy law that answers only from retrieved articles, checks every cited article in code, and declines when the law text has no answer. On 50 held-out questions published before the run, v2 cited the right article in 30 of 39, against 15 for v1.*
 

@@ -2,6 +2,18 @@
 
 O que foi decidido, por quê e o que mudaria a decisão. Mais recente primeiro.
 
+## 12. A versão 2 virou a página principal · 23/12/2026
+- **Decisão:** o endereço principal agora abre a versão 2. A versão 1 continua inteira em [`/v1/`](https://altairgarcia.github.io/ai-handbook-assistant/v1/), com link no topo.
+- **Por quê:** quem recebe o link deve ver a melhor versão. Isto substitui a decisão 6.
+- **Custo:** quem já tinha o link vê outra página. O topo diz qual versão é e leva à anterior.
+
+## 11. O amarelo marca a lei, não a pergunta · 23/12/2026
+- **Problema:** a página marcava no artigo as palavras da pergunta. Não ajudava a conferir a resposta.
+- **Decisão:** dividir o artigo em caput, parágrafos, incisos e alíneas, e marcar a parte mais parecida com a frase que cita. O artigo comprido abre só nessa parte.
+- **Como:** conta de palavras no navegador, sem IA e sem custo. Palavra rara vale mais; número por extenso vale o mesmo que em algarismo.
+- **Limite:** mostra onde olhar, não prova que a frase está certa. Quando nada se parece o bastante, a página diz isso.
+- **Por que não a citação exata da API:** ela não funciona junto com a [saída em formato fixo](https://platform.claude.com/docs/en/build-with-claude/citations), que sustenta a conferência.
+
 ## 10. Não trocar ainda para o modelo mais barato · 23/12/2026
 - **Medido:** nas 50 perguntas novas, Claude Opus 5.5 (no ar), Sonnet 5.6 e Haiku 5.5 acertaram o artigo nas mesmas 30 de 39. O Haiku custou cerca de 35 vezes menos e levou perto da metade do tempo.
 - **Decisão:** manter o modelo no ar.
@@ -31,6 +43,7 @@ O que foi decidido, por quê e o que mudaria a decisão. Mais recente primeiro.
 - **Revejo se:** o modelo de busca ou o texto da lei mudar. O número só vale para este par.
 
 ## 6. A versão 1 continua como página principal · 23/12/2026
+*Substituída pela decisão 12, no mesmo dia.*
 - **Decisão:** a versão 2 ganhou, mas o link já enviado continua abrindo a versão 1, com a 2 no menu.
 - **Por quê:** não mudar às escondidas o conteúdo de um link que alguém já recebeu.
 
