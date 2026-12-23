@@ -1,6 +1,8 @@
 // Acompanhamento: o que o servidor conta por dia, e a prova de que nenhum texto de pergunta fica guardado.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { registerHooks } from 'node:module';
 import { criarApp } from '../src/app.js';
 import { RegrasLimites, MAX_SEM_RESERVA } from '../src/limites.js';
 import { VETORES } from '../src/vetores.js';
@@ -50,10 +52,12 @@ test('cada desfecho é contado, com tempo, custo e quedas da busca', async () =>
   const semAI = { ...amb.env, AI: { run: async () => { throw new Error('fora do ar'); } } };
   await perguntar(app(RESPONDE), semAI, 'Posso dividir minhas férias em três períodos?');
 
+  await perguntar(app(RESPONDE), { ...amb.env, ANTHROPIC_API_KEY: '' }, 'Posso dividir minhas férias?');
+
   const n = JSON.parse((await ler(amb.env)).corpo);
   assert.equal(n.desde, '2026-12-23');
-  assert.deepEqual(n.total.desfechos, { respondida: 3, sem_resposta: 1, retirada: 1, erro: 1, saiu: 0, fora_do_assunto: 1, barrada: 1, limite: 1 });
-  assert.equal(n.total.perguntas, 9);
+  assert.deepEqual(n.total.desfechos, { respondida: 3, sem_resposta: 1, retirada: 1, erro: 1, saiu: 0, fora_do_assunto: 1, barrada: 1, limite: 1, desligada: 1 });
+  assert.equal(n.total.perguntas, 10);
   assert.deepEqual(n.total.tempo, { medidas: 6, metade_ate_ms: 2500, p95_ate_ms: 6500 });   // 2,3 s cai na faixa até 2,5; 6,1 s na até 6,5
   assert.equal(n.total.usd, 0.1);   // 5 respostas de 0,01 + a queda, que conta a reserva inteira (0,05)
   assert.equal(n.total.quedas_da_busca, 1);
@@ -73,6 +77,11 @@ test('nenhum texto de pergunta é guardado: nem em chave, nem em valor, nem na s
   ];
   for (const [a, q] of perguntas) await perguntar(a, amb.env, q);
   await perguntar(app(RESPONDE), { ...amb.env, MAX_POR_VISITANTE: '1' }, `${MARCA} férias`);
+  await perguntar(app(RESPONDE), { ...amb.env, ANTHROPIC_API_KEY: '' }, `${MARCA} férias`);
+  await perguntar(app(RESPONDE), { ...amb.env, AI: { run: async () => { throw new Error(MARCA); } } }, `receita de bolo de ${MARCA}`);   // busca caída + fora do assunto
+  const { total } = JSON.parse((await ler(amb.env)).corpo);   // a prova só vale se cada caminho rodou mesmo
+  assert.deepEqual(total.desfechos, { respondida: 1, sem_resposta: 1, retirada: 1, erro: 1, saiu: 0, fora_do_assunto: 1, barrada: 1, limite: 1, desligada: 1 });
+  assert.equal(total.quedas_da_busca, 1);
   const guardado = JSON.stringify(amb.gravacoes).toLowerCase();   // TODAS as gravações, não só o que sobrou no fim
   assert.ok(amb.gravacoes.length >= 10);
   assert.ok(!guardado.includes(MARCA), 'texto da pergunta ou da resposta no armazenamento');
@@ -106,11 +115,55 @@ test('as somas ficam quando o dia vira; o código do visitante é apagado', asyn
   assert.deepEqual([n.total.perguntas, n.total.usd, n.total.tempo.metade_ate_ms, n.total.tempo.p95_ate_ms], [2, 0.03, 1000, 3000]);
 });
 
-test('barrada e limite param de gravar em 1000 por dia; sem nenhuma pergunta a rota responde zeros', async () => {
+test('barrada, limite e desligada param de gravar em 1000 por dia, cada uma; sem nenhuma pergunta a rota responde zeros', async () => {
   const { env, regras, gravacoes } = ambiente();
   const { res, corpo } = await ler(env);
   assert.equal(res.headers.get('cache-control'), 'public, max-age=60');
   assert.deepEqual([JSON.parse(corpo).total.perguntas, JSON.parse(corpo).total.tempo.metade_ate_ms, JSON.parse(corpo).dias], [0, null, []]);
-  for (let i = 0; i < MAX_SEM_RESERVA + 20; i++) await regras.anotar('2026-12-23', { desfecho: 'barrada' });
-  assert.equal(gravacoes.length, MAX_SEM_RESERVA);
+  for (const [k, desfecho] of ['barrada', 'limite', 'desligada'].entries()) {
+    for (let i = 0; i < MAX_SEM_RESERVA + 20; i++) await regras.anotar('2026-12-23', { desfecho });
+    assert.equal(gravacoes.length, (k + 1) * MAX_SEM_RESERVA, desfecho);
+  }
+});
+
+test('quem fecha a página: se a resposta termina, vale o desfecho dela; se não termina, conta como saiu e sem tempo', async () => {
+  for (const [termina, esperado, medidas] of [[true, 'respondida', 1], [false, 'saiu', 0]]) {
+    const { env } = ambiente();
+    let soltar, chamou;
+    const chamada = new Promise((r) => { chamou = r; }), espera = new Promise((r) => { soltar = r; });
+    const modelo = { ...modeloFalso(RESPONDE), abrir: () => ({ cortar() {}, custoDaFalha: () => 0.05, ler: async () => { chamou(); await espera; if (!termina) throw new Error('cortada'); return { saida: RESPONDE, recusou: false, usd: 0.01, modelo: 'falso' }; } }) };
+    const esperas = [];
+    const res = await criarApp({ modelo, criarCliente: () => ({}) }).fetch(new Request('https://v2.exemplo/v2/perguntar', { method: 'POST', headers: { Origin: ORIGEM }, body: JSON.stringify({ pergunta: 'Posso dividir minhas férias?' }) }), env, { waitUntil: (p) => esperas.push(p) });
+    await chamada;
+    await res.body.cancel();
+    await new Promise((r) => setTimeout(r, 5));
+    soltar();
+    await Promise.all(esperas);
+    const { total } = JSON.parse((await ler(env)).corpo);
+    assert.deepEqual([total.perguntas, total.desfechos[esperado], total.tempo.medidas], [1, 1, medidas], esperado);
+  }
+});
+
+test('virada do dia: um pedido de ontem que chega atrasado não apaga a contagem nem a reserva de hoje', async () => {
+  const { regras, m } = ambiente();
+  await regras.reservar('2026-12-24', 'bb', 1, 5, 0.05);
+  await regras.reservar('2026-12-23', 'aa', 1, 5, 0.05);
+  assert.equal(m.get('v:2026-12-24:bb'), 1);
+  assert.equal(m.get('reserva:2026-12-24'), 0.05);
+});
+
+test('index.js: o Durable Object oferece ao servidor todos os métodos que app.js chama (senão a contagem falharia calada)', async () => {
+  const falso = (js) => 'data:text/javascript,' + encodeURIComponent(js);
+  registerHooks({ resolve: (s, ctx, next) => (s === 'cloudflare:workers' ? { url: falso('export class DurableObject{constructor(c,e){this.ctx=c;this.env=e}}'), shortCircuit: true }
+    : s === '@anthropic-ai/sdk' ? { url: falso('export default class{}'), shortCircuit: true } : next(s, ctx)) });
+  const { LimitesV2 } = await import('../src/index.js');
+  const usados = new Set([...fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8').matchAll(/\blimites\.(\w+)\(/g)].map((x) => x[1]));
+  assert.deepEqual([...usados].sort(), ['anotar', 'estado', 'numeros', 'registrar', 'reservar']);
+  const m = new Map();
+  const obj = new LimitesV2({ storage: { get: async (k) => m.get(k), put: async (a, b) => { for (const [k, v] of typeof a === 'string' ? [[a, b]] : Object.entries(a)) m.set(k, v); }, list: async ({ prefix }) => new Map([...m].filter(([k]) => k.startsWith(prefix))), delete: async () => {} } }, {});
+  await obj.reservar('2026-12-23', 'aa', 1, 5, 0.05);
+  await obj.registrar('2026-12-23', 0.01, 0.05, { desfecho: 'respondida', ms: 900, quedaBusca: false });
+  await obj.anotar('2026-12-23', { desfecho: 'barrada' });
+  assert.equal((await obj.numeros()).total.perguntas, 2);
+  assert.equal((await obj.estado('2026-12-23')).gasto, 0.01);
 });

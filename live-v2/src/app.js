@@ -163,7 +163,7 @@ async function responder({ pergunta, req, env, limites, cfg, enviar, modelo, res
   if (guardBr(pergunta)) { enviar('barrado', { outcome: 'blocked', texto: BLOCKED_BR }); return anotar(limites, d, 'barrada'); }
 
   // 2. limites antes de gastar: sem chave, sem sal ou com config inválida não há como cobrar nem contar o visitante
-  if (!cfg.ok || !env[modelo.chave] || !env.SAL_VISITANTE) { enviar('limite', { motivo: 'sem_chave' }); return anotar(limites, d, 'limite'); }
+  if (!cfg.ok || !env[modelo.chave] || !env.SAL_VISITANTE) { enviar('limite', { motivo: 'sem_chave' }); return anotar(limites, d, 'desligada'); }
   const visitante = await hashVisitante(chaveVisitante(req.headers.get('CF-Connecting-IP')), d, env.SAL_VISITANTE);
   const reservaUsd = reservaMax;
   const reserva = await limites.reservar(d, visitante, cfg.teto, cfg.maxVis, reservaUsd);
@@ -186,7 +186,7 @@ async function responder({ pergunta, req, env, limites, cfg, enviar, modelo, res
     const r = await perguntarAoModelo({ prompt, ids: hits.map((h) => h.id), env, modelo, criarCliente, enviar, reservaUsd, saida, prazoModeloMs: prazos.modeloMs });
     usd = r.usd;
     const ms = agora() - t0;   // da reserva ao fim da resposta: inclui a busca
-    // quem fechou a página antes do fim conta à parte: não é erro da IA, e o tempo dele não diz nada
+    // Sem resposta porque a pessoa fechou a página: conta à parte, sem tempo. Se ela saiu e a resposta terminou mesmo assim, vale o desfecho da resposta.
     if (r.fim.outcome === 'error' && saida.saiu()) nota.desfecho = 'saiu';
     else Object.assign(nota, { desfecho: DESFECHO[r.fim.outcome], ms });
     // `motivo` só em citation_failed (adendo do contrato): fora_da_busca | sem_citacao | longa_demais

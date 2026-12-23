@@ -15,11 +15,11 @@
 | Respondeu com o artigo certo (39 com resposta) | 15 | **30** |
 | Respondeu com o artigo errado | 8 | **2** |
 | Disse que não sabia, mas a resposta existia | 16 | 7 |
-| Recusou o que não está na lei (11 sem resposta) | 10 | **11** |
+| Recusou o que não está nos trechos (11 sem resposta) | 10 | **11** |
 
-Só a versão 2 acertou em 17 perguntas; só a versão 1, em 2 (McNemar exato, p = 0,0007). O acerto da versão 2 fica entre 62% e 87% (intervalo de 95%). As versões diferem na busca, no texto da lei, no prompt e no formato da resposta: a comparação é entre as versões inteiras. Metade das respostas saiu em até 2,8 s, sem contar o vetor da pergunta, a US$ 0,012 cada.
+Só a versão 2 acertou em 17 perguntas; só a versão 1, em 2 (McNemar exato, p = 0,0007). O acerto da versão 2 fica entre 62% e 87% (intervalo de 95%). As versões diferem na busca, no texto da lei, no prompt e no formato da resposta: a comparação é entre as versões inteiras. Metade das respostas saiu em até 2,8 s, sem contar o vetor da pergunta, a US$ 0,012 em média.
 
-Depois da rodada, a única mudança que mexe em resposta foi o filtro de fora do assunto. Ele não muda nenhuma das 39.
+Depois da rodada, a única mudança que mexe em resposta foi o filtro de fora do assunto. Ele não barra nenhuma das 39.
 
 ## O caminho de uma pergunta
 
@@ -42,7 +42,9 @@ O selo garante que o artigo citado veio da busca. **Ele não garante que a frase
 
 ## O que acontece no ar
 
-Desde 23/12/2026 o servidor soma, por dia: como cada pergunta terminou, quanto demorou (com a busca), quanto custou e quantas vezes a busca por sentido falhou. A página conta isso em uma frase, e as somas são públicas: [`/v2/numeros`](https://ai-handbook-live-v2.altair-pessoal.workers.dev/v2/numeros). Nenhum texto de pergunta é guardado; [um teste](live-v2/test/numeros.test.js) olha tudo o que foi gravado, em cinco desfechos diferentes e no limite, e falha se achar.
+Desde 23/12/2026 o servidor soma, por dia: como cada pergunta terminou, quanto demorou (com a busca), quanto custou e quantas vezes a busca por sentido falhou. A página conta isso em um parágrafo, e as somas são públicas: [`/v2/numeros`](https://ai-handbook-live-v2.altair-pessoal.workers.dev/v2/numeros). O servidor não guarda o texto de nenhuma pergunta: [um teste](live-v2/test/numeros.test.js) passa por oito desfechos, olha tudo o que foi gravado e falha se achar.
+
+O que as somas não mostram: resposta errada com citação válida conta como respondida. Barradas e paradas no limite param de somar em 1.000 por dia, para ninguém gastar a cota do servidor repetindo pedido.
 
 ## Por onde ler o código
 

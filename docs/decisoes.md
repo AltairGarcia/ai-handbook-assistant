@@ -4,21 +4,22 @@ O que foi decidido, por quê e o que mudaria a decisão. Mais recente primeiro.
 
 ## 9. Contar o que acontece no ar, sem guardar pergunta · 23/12/2026
 - **Problema:** eu sabia medir a IA uma vez, mas não sabia dizer o que ela fez ontem.
-- **Decisão:** o servidor guarda uma linha por dia, só com somas: desfechos, tempo, custo e quedas da busca.
-- **Por quê:** o texto da pergunta pode ter dado pessoal, e para operar bastam as somas. O tempo entra em faixas de meio segundo, então dá a mediana sem guardar cada medida.
-- **Custo:** quando uma resposta sai ruim, não tenho a pergunta para investigar. Só vejo que o número mudou.
+- **Decisão:** o acompanhamento guarda uma linha por dia, só com somas: desfechos, tempo, custo e quedas da busca.
+- **Por quê:** o texto da pergunta pode ter dado pessoal, e para operar bastam as somas. O tempo entra em faixas de meio segundo, então dá a mediana aproximada sem guardar cada medida.
+- **Custo:** quando uma resposta sai ruim, não tenho a pergunta para investigar. E se ela sai errada com citação válida, nenhum número muda.
 - **Revejo se:** precisar investigar caso a caso. Aí o caminho é pedir permissão a quem pergunta, não gravar calado.
 
 ## 8. A IA em um só ponto de troca · 23/12/2026
 - **Problema:** o nome, o preço e o formato da API estavam espalhados pelo servidor. Trocar de modelo era mexer em tudo.
-- **Decisão:** [`modelo.js`](../live-v2/src/modelo.js) concentra nome, preço, pedido e leitura da resposta. O resto do servidor não conhece nenhum campo da API.
-- **Como sei que nada mudou:** gravei o pedido, a reserva, o custo e a resposta de 4 perguntas antes da mudança. [O teste](../live-v2/test/modelo.test.js) compara com os de depois, byte a byte.
+- **Decisão:** [`modelo.js`](../live-v2/src/modelo.js) concentra nome, preço, pedido e leitura da resposta. O `app.js`, que conduz a pergunta, não conhece nenhum campo da API; só a linha que cria o cliente fica no `index.js`.
+- **Como sei que nada mudou:** gravei o pedido, a reserva, o custo e a resposta de 4 perguntas antes da mudança. [O teste](../live-v2/test/modelo.test.js) compara com os de depois; o pedido, byte a byte.
 - **Limite:** o teste de troca usa um modelo de mentira. Nenhum outro fornecedor foi ligado de verdade, e trocar o que está no ar pede 50 perguntas novas.
 
 ## 7. O filtro de "fora do assunto" olha o sentido · 23/12/2026
 - **Problema:** o filtro contava palavras iguais e barrou "Trabalho de noite, ganho a mais por isso?". A resposta está no art. 73 da CLT.
 - **Decisão:** barrar quando a semelhança do primeiro trecho fica abaixo de 0,44.
 - **Por quê:** nas 40 perguntas antigas, as fora do assunto sem trecho útil iam até 0,413 e as com resposta começavam em 0,462. Conferido depois nas 50 novas: até 0,404 e desde 0,458.
+- **Limite:** o corte se apoia em poucos casos. Uma pergunta sobre o refeitório, também sem resposta, fica em 0,538 e passa; quem recusa é a IA.
 - **Custo:** a busca roda antes do filtro, então pergunta fora do assunto conta no limite do visitante.
 - **Revejo se:** o modelo de busca ou o texto da lei mudar. O número só vale para este par.
 

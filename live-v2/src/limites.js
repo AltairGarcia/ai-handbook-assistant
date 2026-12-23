@@ -3,14 +3,14 @@
 // Antes de chamar o modelo, reserva o pior caso; depois, troca a reserva pelo gasto medido.
 
 // Acompanhamento: uma linha por dia, só com somas. Nunca entra texto de pergunta, IP nem código de visitante, então as linhas não são apagadas.
-//   desfechos   { respondida, sem_resposta, retirada, erro, saiu, fora_do_assunto, barrada, limite }
+//   desfechos   { respondida, sem_resposta, retirada, erro, saiu, fora_do_assunto, barrada, limite, desligada }; saiu = a pessoa fechou a página e a resposta não terminou
 //   tempos      quantas perguntas terminaram em cada faixa de 0,5 s ("9" = de 4,0 a 4,5 s; a última é 30 s ou mais): dá a mediana sem guardar cada tempo
-//   usd         o mesmo valor que entra no gasto do dia
+//   usd         o mesmo valor que entra no gasto do dia: o medido ou, se a chamada caiu no meio, a reserva inteira
 //   quedas      quantas vezes a busca por sentido falhou e entrou a por palavra
-export const DESFECHOS = ['respondida', 'sem_resposta', 'retirada', 'erro', 'saiu', 'fora_do_assunto', 'barrada', 'limite'];
+export const DESFECHOS = ['respondida', 'sem_resposta', 'retirada', 'erro', 'saiu', 'fora_do_assunto', 'barrada', 'limite', 'desligada'];
 export const FAIXA_MS = 500;
 const ULTIMA_FAIXA = 60;
-// Barrada e limite não gastam reserva, então nada segura quem repetir: a contagem para aqui, para não gastar a cota de escrita do dia.
+// Barrada, limite e desligada não gastam reserva, então nada segura quem repetir: a contagem para aqui, para não gastar a cota de escrita do dia.
 export const MAX_SEM_RESERVA = 1000;
 
 const vazio = () => ({ desfechos: {}, tempos: {}, usd: 0, quedas: 0 });
@@ -51,7 +51,7 @@ export class RegrasLimites {
   }
   // Contagem por visitante só do dia: os dias anteriores são apagados na 1ª pergunta de cada dia (LGPD: guardar o mínimo pelo menor tempo).
   async limpar(d) {
-    if ((await this.storage.get('limpo')) === d) return;
+    if (((await this.storage.get('limpo')) ?? '') >= d) return;   // >=: um pedido de antes da meia-noite que chega depois não apaga o dia novo
     const velhos = [...(await this.storage.list({ prefix: 'v:' })).keys()].filter((k) => !k.startsWith(`v:${d}:`));
     const reservas = [...(await this.storage.list({ prefix: 'reserva:' })).keys()].filter((k) => k !== `reserva:${d}`);
     for (let i = 0; i < velhos.length + reservas.length; i += 128) await this.storage.delete([...velhos, ...reservas].slice(i, i + 128));
@@ -76,7 +76,7 @@ export class RegrasLimites {
     if (nota) { try { op = { [`op:${d}`]: somar(await this.storage.get(`op:${d}`), nota, usd) }; } catch { /* contar é opcional */ } }
     await this.storage.put({ [`gasto:${d}`]: +(gasto + usd).toFixed(6), [`reserva:${d}`]: Math.max(0, +(reservado - reservaUsd).toFixed(6)), ...op });
   }
-  // Pergunta que terminou sem reserva (barrada pelo porteiro ou no limite).
+  // Pergunta que terminou sem reserva (barrada pelo porteiro, no limite ou com a IA desligada).
   async anotar(d, nota) {
     const op = await this.storage.get(`op:${d}`);
     if ((op?.desfechos?.[nota.desfecho] || 0) >= MAX_SEM_RESERVA) return;
