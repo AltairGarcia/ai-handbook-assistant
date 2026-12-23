@@ -10,11 +10,11 @@ compatibility_flags = ["nodejs_compat"]
 #   npx wrangler dev --var ORIGENS:http://localhost:8788
 ORIGENS = "https://altairgarcia.github.io"
 # Teto próprio da v2: somado aos US$ 2 da v1, o total fica em US$ 3 por dia.
-# Os dois precisam ser número > 0 (TETO com ponto decimal, MAX inteiro) e (MAX + 1) × reserva (US$ 0,0503) ≤ TETO:
-# um visitante sozinho não enche o teto. Com 1.00, MAX vai até 18; fica 18 (era 15 até 23/12). Valor inválido ou ausente = a IA não é chamada
+# Os dois precisam ser número > 0 (TETO com ponto decimal, MAX inteiro) e (MAX + 1) × reserva (US$ 0,06 com 5 trechos) ≤ TETO:
+# um visitante sozinho não enche o teto. Com 1.00, MAX vai até 15 (na v2, com 3 trechos, eram 18). Valor inválido ou ausente = a IA não é chamada
 # (a pergunta sai `limite sem_chave` e /v2/saude mostra config_ok:false): falha fechada, nunca sem teto.
 TETO_USD_DIA = "1.00"
-MAX_POR_VISITANTE = "18"
+MAX_POR_VISITANTE = "15"
 
 # Busca da v2 (método significado, bge-m3 do Workers AI, src/busca.js): o vetor da pergunta vem deste binding.
 # Os vetores do corpus vão no código (src/vetores.js). Sem o binding, a busca cai para o BM25 (metodo 'palavra').

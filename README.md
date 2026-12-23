@@ -6,6 +6,8 @@
 
 *English: a Q&A assistant over Brazilian labor and privacy law that answers only from retrieved articles, checks every cited article in code, and declines when the law text has no answer. On 50 held-out questions published before the run, v2 cited the right article in 30 of 39, against 15 for v1.*
 
+> **Ramo da versão 3, em medição.** As regras, as 110 perguntas novas e a escolha da busca foram gravadas aqui antes da rodada com a IA: [`evals/v3-2026-12-23/`](evals/v3-2026-12-23/). O que está no ar é a versão 2, e os números abaixo são dela.
+
 ## Resultado
 
 50 perguntas novas, em linguagem do dia a dia, publicadas com as regras antes de rodar. Uma rodada, em 23/12/2026, com as duas versões pela API.
@@ -83,7 +85,7 @@ Precisa de Node 22.15 ou mais novo.
 ```bash
 npm test                          # todos os testes do repositório, sem chamar a IA
 npm run eval:br                   # mede a busca nas 40 perguntas antigas, sem chamar a IA
-node evals/v2-busca-eval.js       # compara 5 formas de buscar, com os vetores salvos
+node evals/v3-busca-eval.js       # escolhe a busca da versão 3, com os vetores salvos
 ```
 
 A medição com a IA real pede chave própria: `cd live-v2 && npm ci`, e depois o comando no topo de `evals/v2-real-run.js`.

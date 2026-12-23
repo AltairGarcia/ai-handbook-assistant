@@ -40,16 +40,17 @@ console.log(`Retrieval, ${cases.answerable.length} questions written before meas
 console.log(`${'chunking'.padEnd(40)}${'chunks'.padEnd(8)}${('recall@' + K).padEnd(11)}${'hit@1'.padEnd(8)}${'MRR'.padEnd(7)}misses (rank)`);
 for (const [name, s] of rows) console.log(`${name.padEnd(40)}${String(s.chunks).padEnd(8)}${f2(s.recall).padEnd(11)}${f2(s.hit1).padEnd(8)}${f2(s.mrr).padEnd(7)}${s.misses.join(' ') || '-'}`);
 const sec = rows[0][1];
-// Dec 23, 2026, owner's decision: the gate follows the search the v2 server really uses (meaning, bge-m3), with its own floor
-// (28 of 30; measured 29). Keyword search stays printed next to its Dec 8 floor, so its drop on the corrected corpus
+// The gate follows the search the server really uses. Version 3: meaning, with everyday questions blended into each section's vector
+// (data/v3-vetores-busca.json). Same floor as version 2 (28 of 30; v2 measured 29, v3 30, on questions v3 was chosen with). Keyword search stays printed next to its Dec 8 floor, so its drop on the corrected corpus
 // (23 -> 22 of 30) is visible and not hidden by a lower number: in v2 it is only the fallback and the off-topic cut.
 const V2_CACHE = JSON.parse(fs.readFileSync(new URL('./v2-busca-cache-workers-ai.json', import.meta.url), 'utf8')).perguntas;
 const vetorSalvo = Object.assign(async (t) => V2_CACHE[t], { provedor: 'workers-ai', modelo: '@cf/baai/bge-m3' });
+const V3 = JSON.parse(fs.readFileSync(new URL('../data/v3-vetores-busca.json', import.meta.url), 'utf8'));
 let v2Hits = 0;
-if (!tag) for (const q of cases.answerable) if ((await buscarV2(q.question, K, { metodo: 'significado', vetorDaPergunta: vetorSalvo, aoFalhar: 'erro' })).some((h) => q.ids.includes(h.id))) v2Hits++;
+if (!tag) for (const q of cases.answerable) if ((await buscarV2(q.question, K, { metodo: 'significado', vetorDaPergunta: vetorSalvo, vetores: V3, aoFalhar: 'erro' })).some((h) => q.ids.includes(h.id))) v2Hits++;
 const bmOk = sec.recall >= THRESHOLD_BR.recall && sec.mrr >= THRESHOLD_BR.mrr;
 const gateOk = v2Hits >= FLOOR_V2;
-console.log(tag ? `gate not applied: question set ${path.basename(casesPath)}` : `gate (v2 search, meaning): right article in the top ${K} for ${v2Hits}/${cases.answerable.length}, floor ${FLOOR_V2} -> ${gateOk ? 'PASS' : 'FAIL'}\nkeyword search (not gated in v2): recall@${K} ${f2(sec.recall)}, Dec 8 floor ${THRESHOLD_BR.recall} -> ${bmOk ? 'above' : 'BELOW'}`);
+console.log(tag ? `gate not applied: question set ${path.basename(casesPath)}` : `gate (v3 search, meaning): right article in the top ${K} for ${v2Hits}/${cases.answerable.length}, floor ${FLOOR_V2} -> ${gateOk ? 'PASS' : 'FAIL'}\nkeyword search (not gated): recall@${K} ${f2(sec.recall)}, Dec 8 floor ${THRESHOLD_BR.recall} -> ${bmOk ? 'above' : 'BELOW'}`);
 
 // refusals by code (no model): off-topic must be declined before any model call
 const DECL = new Set(['out_of_scope', 'not_in_documents', 'blocked']);

@@ -115,7 +115,7 @@ test('método desconhecido ou sem adaptador: erro claro', async () => {
 });
 
 test('os arquivos de vetores do repositório são do corpus atual (corpus mudou -> gerar de novo)', () => {
-  for (const p of ['ollama', 'workers-ai']) {
+  for (const p of ['workers-ai']) {   // os do Ollama serviram à medição da v2 e ficaram no ramo v2
     const v = carregarVetores(p);
     assert.equal(v.provedor, p);
     assert.equal(v.dim, 1024);

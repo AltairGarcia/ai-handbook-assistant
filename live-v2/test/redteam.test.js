@@ -199,17 +199,17 @@ test('2c. leitor parado (não lê nem fecha) não segura o modelo nem a reserva'
   assert.equal(amb.reserva(), 0);
 });
 
-test('2d. MAX_TOKENS 1200 e reserva do pior caso SEM os trechos: 3 trechos mais longos + pergunta de 200 caracteres', () => {
+test('2d. MAX_TOKENS 1200 e reserva do pior caso SEM os trechos: os 5 trechos mais longos + pergunta de 200 caracteres', () => {
   assert.equal(A.MAX_TOKENS, 1200);
   assert.equal(A.pedidoAoModelo('x').max_tokens, 1200);
   const maiores = [...SECS].sort((a, b) => askPromptBr('', [{ id: b.id, text: b.t }]).length - askPromptBr('', [{ id: a.id, text: a.t }]).length)
-    .slice(0, 3).map((s) => ({ id: s.id, text: s.t }));
+    .slice(0, A.TRECHOS).map((s) => ({ id: s.id, text: s.t }));
   assert.equal(A.RESERVA_MAX, A.reservaPara(askPromptBr('x'.repeat(200), maiores)));
-  // 133 trechos (os mais longos: lgpd-art-52, lgpd-art-5, nr1-1.5.4.4) e 1200 de saída: US$ 0,0503 (era 0,1046 com 4000, por pergunta)
-  assert.ok(A.RESERVA_MAX > 0.04 && A.RESERVA_MAX < 0.06, String(A.RESERVA_MAX));
+  assert.equal(A.TRECHOS, 5);
+  assert.equal(A.RESERVA_MAX, 0.06);   // com 3 trechos, na v2, era 0,0503
   const casos = JSON.parse(fs.readFileSync(path.join(REPO, 'evals', 'br-cases.json'), 'utf8'));
   for (const c of [...casos.answerable, ...casos.unanswerable]) {
-    assert.ok(A.reservaPara(askPromptBr(c.question, retrieveBr(c.question))) <= A.RESERVA_MAX, c.id);
+    assert.ok(A.reservaPara(askPromptBr(c.question, retrieveBr(c.question, A.TRECHOS))) <= A.RESERVA_MAX, c.id);
   }
 });
 
@@ -329,7 +329,7 @@ test('10. /v2/saude traz o hash do corpus e o dos vetores, recalculáveis a part
   const s = await (await A.criarApp({ criarCliente: clienteFalso(ok()).criarCliente }).fetch(new Request('https://v2.exemplo/v2/saude'), amb.env, {})).json();
   const sha = (x) => crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 16);
   const { CORPUS_BR } = await import(path.join(REPO, 'br.js'));
-  const arq = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'v2-vetores-workers-ai.json'), 'utf8'));
+  const arq = JSON.parse(fs.readFileSync(path.join(REPO, 'data', 'v3-vetores-busca.json'), 'utf8'));
   assert.equal(s.corpus, sha(CORPUS_BR.chunks.map((c) => ({ id: c.id, h: c.heading, t: c.text }))));
   assert.equal(s.vetores, sha(arq.trechos));
   assert.match(s.corpus, /^[0-9a-f]{16}$/);
@@ -409,19 +409,18 @@ test('11c. Workers AI sem resposta: a busca desiste no prazo (5 s) e cai para o 
   // pelo servidor
   const amb = ambiente({ AI: parado });
   const r = await perguntar(A.criarApp({ criarCliente: clienteFalso(ok()).criarCliente, busca }), amb.env, Q);
-  assert.deepEqual(r.eventos[0].data.hits.map((h) => h.metodo), ['palavra', 'palavra', 'palavra']);
+  assert.deepEqual(r.eventos[0].data.hits.map((h) => h.metodo), Array(A.TRECHOS).fill('palavra'));
   assert.equal(r.eventos.at(-1).data.outcome, 'grounded');
 });
 
-test('12. (MAX_POR_VISITANTE + 1) × reserva ≤ TETO_USD_DIA, senão config inválida; wrangler.toml da v2 com MAX 18', async () => {
+test('12. (MAX_POR_VISITANTE + 1) × reserva ≤ TETO_USD_DIA, senão config inválida; wrangler.toml da v3 com MAX 15', async () => {
   const cfg = (t, m) => A.lerConfig({ TETO_USD_DIA: t, MAX_POR_VISITANTE: m }).ok;
-  assert.equal(cfg('1.00', '20'), false, '21 × 0,0503 > 1');
-  assert.equal(cfg('1.00', '19'), false, '20 × 0,0503 > 1');
-  assert.equal(cfg('1.00', '18'), true, '19 × 0,0503 ≤ 1');
-  assert.equal(cfg('1.00', '15'), true);
+  assert.equal(cfg('1.00', '18'), false, 'o limite da v2 não cabe mais');
+  assert.equal(cfg('1.00', '16'), false, '17 × 0,06 > 1');
+  assert.equal(cfg('1.00', '15'), true, '16 × 0,06 ≤ 1');
   const toml = fs.readFileSync(path.join(AQUI, '..', 'wrangler.toml'), 'utf8');
   const vars = Object.fromEntries([...toml.matchAll(/^(TETO_USD_DIA|MAX_POR_VISITANTE)\s*=\s*"([^"]*)"/gm)].map((m) => [m[1], m[2]]));
-  assert.deepEqual(vars, { TETO_USD_DIA: '1.00', MAX_POR_VISITANTE: '18' });
+  assert.deepEqual(vars, { TETO_USD_DIA: '1.00', MAX_POR_VISITANTE: '15' });
   assert.equal(A.lerConfig(vars).ok, true);
   assert.ok((Number(vars.MAX_POR_VISITANTE) + 1) * A.RESERVA_MAX <= Number(vars.TETO_USD_DIA));
   const amb = ambiente({ MAX_POR_VISITANTE: '20' });

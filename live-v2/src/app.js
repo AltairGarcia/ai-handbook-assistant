@@ -4,7 +4,7 @@
 // O que muda: a resposta sai aos poucos (SSE) e o modelo devolve saída estruturada {sem_resposta, resposta, citacoes}.
 // Este arquivo não importa o SDK nem o runtime da Cloudflare: o cliente do modelo entra por criarCliente, para testar com um SDK falso.
 import { guardBr, askPromptBr, retrieveBr, MIN_SCORE_BR, NOT_IN_BR, OUT_OF_SCOPE_BR, BLOCKED_BR } from './br.js';
-import { BUSCA, textoDoTrecho } from './busca.js';
+import { BUSCA, CORTE_SIGNIFICADO, textoDoTrecho } from './busca.js';
 import { SECS, SHA_CORPUS } from './corpus.js';
 import { SHA_VETORES } from './vetores.js';
 import { conferirV2 } from './saida.js';
@@ -12,15 +12,12 @@ import { MODELO, MODEL, MAX_TOKENS, reservaPara, custoUsd, custoDoErro, pedidoAo
 
 export { MODEL, MAX_TOKENS, reservaPara, custoUsd, custoDoErro, pedidoAoModelo };   // moram em modelo.js; quem importava daqui segue igual
 
-// Corte de "fora do assunto" (23/12/2026): pela MESMA busca que escolheu os trechos.
-// - método significado: o cosseno do 1º trecho abaixo de CORTE_SIGNIFICADO. O valor saiu só das 40 perguntas antigas: as de fora
-//   do assunto sem trecho útil ficam até 0,413 e as com resposta começam em 0,462. Conferido depois nas 50 novas: até 0,404 × desde 0,458.
-// - se o Workers AI cair, os trechos vêm do BM25 e vale o limiar 2,0 da v1.
-// Antes o corte era sempre o BM25 e barrava pergunta boa com outras palavras ("Trabalho de noite, ganho a mais por isso?").
+// Corte de "fora do assunto": pela MESMA busca que escolheu os trechos. O valor mora na busca (busca.corte), porque depende dos vetores dela.
+// Se o Workers AI cair, os trechos vêm do BM25 e vale o limiar 2,0 da v1.
 // Como precisa da busca, ele roda DEPOIS do limite por visitante e antes do modelo.
-export const CORTE_SIGNIFICADO = 0.44;
-export const semTrechoUtil = (pergunta, hits, fora = foraDoAssunto) =>
-  !hits.length || (hits[0].metodo === 'significado' ? hits[0].pontos < CORTE_SIGNIFICADO : fora(pergunta));
+export { CORTE_SIGNIFICADO };
+export const semTrechoUtil = (pergunta, hits, fora = foraDoAssunto, corte = CORTE_SIGNIFICADO) =>
+  !hits.length || (hits[0].metodo === 'significado' ? hits[0].pontos < corte : fora(pergunta));
 export const foraDoAssunto = (pergunta) => {
   const topo = retrieveBr(pergunta, 1)[0];
   return !topo || topo.score < MIN_SCORE_BR;
@@ -36,9 +33,9 @@ export const MAX_PERGUNTA = 200;
 // Corpo do POST em bytes: {"pergunta": até 200 caracteres}, mesmo com cada um escapado como \uXXXX (6 bytes), cabe com folga.
 export const MAX_CORPO = 4096;
 // A reserva sai ANTES da busca (que gasta Workers AI), então não conhece os trechos: vale o pior caso de qualquer pergunta,
-// o prompt com os 3 trechos que mais o alongam e uma pergunta de 200 caracteres. O prompt soma um bloco por trecho, então
-// ordenar pelo bloco de cada trecho sozinho dá o máximo. No corpus de 133 trechos (lgpd-art-52, lgpd-art-5, nr1-1.5.4.4) e com
-// 1200 tokens de saída: US$ 0,0503 por pergunta (com 4000 e os trechos da pergunta, eram ~US$ 0,10).
+// o prompt com os TRECHOS que mais o alongam e uma pergunta de 200 caracteres. O prompt soma um bloco por trecho, então
+// ordenar pelo bloco de cada trecho sozinho dá o máximo. Com 5 trechos e 1200 tokens de saída:
+// US$ 0,06 por pergunta (com 3 trechos, na v2, eram US$ 0,0503).
 // Quantos trechos a IA recebe. Eram 3 até a versão 2 (herdados da v1, nunca medidos); a versão 3 mede 5 em perguntas novas: evals/v3-2026-12-23.
 export const TRECHOS = 5;
 const MAIORES = [...SECS].map((s) => ({ id: s.id, text: s.t }))
@@ -50,7 +47,7 @@ export const RESERVA_MAX = MODELO.reserva(piorPrompt(TRECHOS));
 // como sem chave: a página já mostra "A IA ao vivo não está ligada agora" e os trechos locais; /v2/saude diz config_ok:false).
 // TETO_USD_DIA: decimal com ponto, > 0 ("1.00"). MAX_POR_VISITANTE: inteiro > 0 ("15"). Ausente, vazio, "1,00" ou "vinte" = inválido.
 // E (MAX_POR_VISITANTE + 1) × RESERVA_MAX ≤ TETO_USD_DIA: um visitante sozinho, com todas as perguntas do dia abertas ao mesmo
-// tempo, não enche o teto, e sobra lugar para mais uma reserva. Com 1.00 e US$ 0,0503: no máximo 18 (o que o wrangler.toml usa).
+// tempo, não enche o teto, e sobra lugar para mais uma reserva. Com 1.00 e US$ 0,06: no máximo 15 (o que o wrangler.toml usa).
 export function lerConfig(env, reservaMax = RESERVA_MAX) {
   const t = String(env?.TETO_USD_DIA ?? '').trim();
   const m = String(env?.MAX_POR_VISITANTE ?? '').trim();
@@ -180,7 +177,7 @@ async function responder({ pergunta, req, env, limites, cfg, enviar, modelo, res
     const hits = (await busca.buscar(pergunta, trechos, env)).map(({ id, nome, pontos, metodo }) => ({ id, nome, pontos, metodo }));
     nota.quedaBusca = caiuPara(busca, hits);
     // 4. fora do assunto: não chama o modelo, e a reserva volta inteira
-    if (semTrechoUtil(pergunta, hits, fora)) { nota.desfecho = 'fora_do_assunto'; return enviar('barrado', { outcome: 'out_of_scope', texto: OUT_OF_SCOPE_BR }); }
+    if (semTrechoUtil(pergunta, hits, fora, busca.corte)) { nota.desfecho = 'fora_do_assunto'; return enviar('barrado', { outcome: 'out_of_scope', texto: OUT_OF_SCOPE_BR }); }
     enviar('trechos', { hits, porteiro: 'ok' });
 
     // 5. o modelo, sem nova tentativa automática: uma pergunta = no máximo uma cobrança

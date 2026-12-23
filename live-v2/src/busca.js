@@ -1,9 +1,10 @@
 // A busca da v2 em UM ponto de troca: o objeto BUSCA = { metodo, provedor, buscar(pergunta, k, env) }.
 // buscar devolve [{id, nome, pontos, metodo}] (contrato da v2); `pontos` e `metodo` vão como vieram para o evento `trechos`.
 //
-// Busca escolhida (adendo do contrato, 10/12; medição nas 40 perguntas antigas: 29/30 no top 3): método significado,
-// bge-m3 do Workers AI (binding [ai] do wrangler.toml). O vetor da pergunta vem de env.AI na hora; os do corpus vêm de
-// vetores.js, gerados pelo MESMO provedor e modelo, e conferidos contra o corpus de corpus.js (versão e ids, abaixo).
+// Busca da versão 3: por sentido (bge-m3 do Workers AI), como na v2, mas o vetor de cada trecho junta o texto da lei com 8 perguntas
+// de gente comum sobre ele ("botina" chega em "equipamento de proteção"). As perguntas entram só no vetor: a IA que responde lê só a lei.
+// Escolhida nas 90 perguntas antigas: 68 de 69 no top 5 e MRR 0,865, contra 66 e 0,784 (evals/v3-busca-eval.js).
+// O vetor da pergunta vem de env.AI na hora; os do corpus vêm de vetores.js, conferidos contra corpus.js (versão e ids, abaixo).
 // Se o Workers AI falhar (ou o binding faltar), buscarV2 cai para o BM25 e os trechos saem com metodo 'palavra'.
 //
 // O corte de "fora do assunto" mora em app.js (semTrechoUtil): pela semelhança desta busca ou, na queda para o BM25, pelo limiar 2,0 da v1.
@@ -29,11 +30,16 @@ const comPrazo = (vetorDaPergunta, ms) => Object.assign(async (texto) => {
   }
 }, { provedor: vetorDaPergunta.provedor, modelo: vetorDaPergunta.modelo });
 
-export function criarBusca({ prazoAiMs = PRAZO_AI_MS } = {}) {
+// Corte de "fora do assunto": semelhança do 1º trecho abaixo disto não chama a IA. Vale só para ESTES vetores: trocou o vetor, refaça a conta.
+// 0,575 = meio do caminho, nas 90 perguntas antigas, entre a fora do assunto mais parecida (0,533) e a com resposta menos parecida (0,616).
+export const CORTE_SIGNIFICADO = 0.575;
+
+export function criarBusca({ prazoAiMs = PRAZO_AI_MS, vetores = VETORES, corte = CORTE_SIGNIFICADO } = {}) {
   return {
     metodo: 'significado',
     provedor: 'workers-ai',
-    buscar: async (pergunta, k = 3, env) => buscarNoCorpus(pergunta, k, { metodo: 'significado', vetorDaPergunta: comPrazo(adaptadorWorkersAI(env?.AI), prazoAiMs), vetores: VETORES }),
+    corte,
+    buscar: async (pergunta, k = 3, env) => buscarNoCorpus(pergunta, k, { metodo: 'significado', vetorDaPergunta: comPrazo(adaptadorWorkersAI(env?.AI), prazoAiMs), vetores }),
   };
 }
 export const BUSCA = criarBusca();

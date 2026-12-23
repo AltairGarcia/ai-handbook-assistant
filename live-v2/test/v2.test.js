@@ -2,7 +2,7 @@
 // O stream falso imita a sequência real do Claude Opus 5.5 (bloco de pensamento vazio antes do texto, eventos de mensagem, finalMessage()).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { criarApp, MODEL, RESERVA_MAX, custoUsd, foraDoAssunto } from '../src/app.js';
+import { criarApp, MODEL, TRECHOS, RESERVA_MAX, custoUsd, foraDoAssunto } from '../src/app.js';
 import { RegrasLimites } from '../src/limites.js';
 import { buscarV2, textoDoTrecho } from '../src/busca.js';
 import { SCHEMA, SYSTEM_V2, lerParcial, respostaVisivel, lerSaidaFinal, conferirV2, MOTIVOS } from '../src/saida.js';
@@ -123,7 +123,7 @@ async function perguntar(app, env, pergunta, { origem = ORIGEM, ip = '203.0.113.
 }
 
 async function idsDe(pergunta) {
-  return (await buscarV2(pergunta, 3)).map((h) => h.id);
+  return (await buscarV2(pergunta, TRECHOS)).map((h) => h.id);
 }
 
 test('saúde: GET /v2/saude devolve os campos do contrato', async () => {
@@ -132,7 +132,7 @@ test('saúde: GET /v2/saude devolve os campos do contrato', async () => {
   const res = await app.fetch(new Request('https://v2.exemplo/v2/saude', { headers: { Origin: ORIGEM } }), env, {});
   const s = await res.json();
   assert.deepEqual(Object.keys(s).sort(), ['busca', 'chave', 'config_ok', 'corpus', 'disponivel_hoje', 'modelo', 'ok', 'sal', 'teto_usd_dia', 'versao', 'vetores']);
-  assert.equal(s.versao, 'v2');
+  assert.equal(s.versao, 'v3');
   assert.equal(s.config_ok, true);
   assert.match(s.corpus, /^[0-9a-f]{16}$/);
   assert.match(s.vetores, /^[0-9a-f]{16}$/);
@@ -159,7 +159,8 @@ test('ordem dos eventos: trechos → delta… → final, e o pedido ao modelo é
 
   const trechos = eventos[0].data;
   assert.equal(trechos.porteiro, 'ok');
-  assert.equal(trechos.hits.length, 3);
+  assert.equal(TRECHOS, 5);
+  assert.equal(trechos.hits.length, TRECHOS);
   for (const h of trechos.hits) assert.deepEqual(Object.keys(h).sort(), ['id', 'metodo', 'nome', 'pontos']);
 
   assert.equal(eventos.filter((e) => e.ev === 'delta').map((e) => e.data.texto).join(''), resposta);
@@ -170,7 +171,7 @@ test('ordem dos eventos: trechos → delta… → final, e o pedido ao modelo é
   assert.equal(fim.resposta, resposta);
   assert.deepEqual(fim.citacoes, [{ id: ids[0], nome: displayName(ids[0]) }]);
   assert.equal(fim.modelo, MODEL);
-  assert.equal(fim.versao, 'v2');
+  assert.equal(fim.versao, 'v3');
   assert.equal(fim.usd, +(900 * 4e-6 + 150 * 20e-6).toFixed(4));
   // nada fala em "conferido" antes do final
   for (const e of eventos.slice(0, -1)) assert.ok(!('conferido' in e.data), e.ev);
@@ -185,7 +186,7 @@ test('ordem dos eventos: trechos → delta… → final, e o pedido ao modelo é
   assert.equal(SCHEMA.additionalProperties, false);
   assert.deepEqual(SCHEMA.required, ['sem_resposta', 'resposta', 'citacoes']);
   assert.equal(p.system, SYSTEM_V2);
-  assert.equal(p.messages[0].content, askPromptBr(Q, retrieveBr(Q)));
+  assert.equal(p.messages[0].content, askPromptBr(Q, retrieveBr(Q, TRECHOS)));
 
   // a reserva do pior caso virou o gasto medido
   const d = hoje();
@@ -407,7 +408,7 @@ test('busca injetada (método significado, pontos em cosseno): trechos vêm dela
   const r = await perguntar(app, env, Q);
   assert.deepEqual(r.eventos[0].data.hits, ids.map((id, i) => ({ id, nome: displayName(id), pontos: pontos[i], metodo: 'significado' })));
   assert.equal(r.eventos.at(-1).data.outcome, 'grounded');
-  assert.equal(chamadas[0].k, 3);
+  assert.equal(chamadas[0].k, TRECHOS);
   assert.equal(chamadas[0].env, env, 'a busca recebe o env (binding AI)');
   assert.equal(cli.chamadas[0].messages[0].content, askPromptBr(Q, ids.map((id) => ({ id, text: textoDoTrecho(id) }))), 'o modelo vê os trechos da busca escolhida');
 

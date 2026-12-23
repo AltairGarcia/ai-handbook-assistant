@@ -11,6 +11,7 @@ import { CORPUS_BR, answerQuestionBr } from '../br.js';
 import { buscarV2, cosseno, adaptadorOllama, adaptadorWorkersAI, reordenadorWorkersAI, carregarVetores, arquivoVetores, CANDIDATOS_RERANK } from '../busca-v2.js';
 import { aiPorHttp } from '../scripts/v2-sonda-workers-ai/cliente.js';
 
+if (CORPUS_BR.version !== '21f6c9a0ae9c') { console.log('Esta medição é da versão 2 (133 trechos). Rode no ramo v2; a da versão 3 é evals/v3-busca-eval.js.'); process.exit(0); }
 const AO_VIVO = process.argv.includes('--ao-vivo');
 const cases = JSON.parse(fs.readFileSync(fileURLToPath(new URL('./br-cases.json', import.meta.url)), 'utf8'));
 const COM = cases.answerable, SEM = cases.unanswerable, TODAS = [...COM, ...SEM];

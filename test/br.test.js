@@ -99,5 +99,5 @@ test('the question cannot close its fence and inject sources (regression: "PERGU
 });
 
 test('retrieval finds the right article for a plain question', () => {
-  assert.ok(retrieveBr('Qual é a jornada normal de trabalho por dia?').some((h) => h.id === 'clt-art-58'));
+  assert.ok(retrieveBr('Qual é a jornada normal de trabalho por dia?', 5).some((h) => h.id === 'clt-art-58'));
 });

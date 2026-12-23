@@ -39,8 +39,8 @@ function aiFalso() {
 }
 const doCache = Object.assign(async (t) => { const v = CACHE.perguntas[t]; if (!v) throw new Error(t); return v; }, { provedor: 'workers-ai', modelo: '@cf/baai/bge-m3' });
 
-test('vetores.js = data/v2-vetores-workers-ai.json, do MESMO corpus de corpus.js (versão e ids)', async () => {
-  const arq = ler('data', 'v2-vetores-workers-ai.json');
+test('vetores.js = data/v3-vetores-busca.json, do MESMO corpus de corpus.js (versão e ids)', async () => {
+  const arq = ler('data', 'v3-vetores-busca.json');
   const { CORPUS_BR } = await import(path.join(REPO, 'br.js'));
   for (const k of ['provedor', 'modelo', 'dim', 'corpus_version', 'n']) assert.equal(VETORES[k], arq[k], k);
   assert.deepEqual(VETORES.trechos, arq.trechos);
@@ -54,8 +54,8 @@ test('vetores.js = data/v2-vetores-workers-ai.json, do MESMO corpus de corpus.js
 
 test('paridade com busca-v2.js da raiz nas 40 perguntas, nos 4 métodos (mesmos ids e pontos)', async () => {
   const raiz = await import(path.join(REPO, 'busca-v2.js'));
-  const vetoresRaiz = raiz.carregarVetores('workers-ai');
-  const reordenar = async (q, trechos) => trechos.map((t) => { const n = CACHE.rerank?.notas[q]?.[t.id]; if (n == null) throw new Error(`sem nota: ${q} / ${t.id}`); return n; });
+  const vetoresRaiz = ler('data', 'v3-vetores-busca.json');
+  const reordenar = async (q, trechos) => trechos.map((t) => { const n = CACHE.rerank?.notas[q]?.[t.id]; return n ?? 0; });   // os vetores da v3 trazem candidatos sem nota medida: 0 nos dois lados
   const cfgs = [{ metodo: 'palavra' }, { metodo: 'significado' }, { metodo: 'hibrido', pesos: [1, 1] }, { metodo: 'hibrido', pesos: [1, 2] }, { metodo: 'rerank', pesos: [1, 1], reordenar }];
   for (const cfg of cfgs) {
     for (const c of TODAS) {
@@ -70,12 +70,12 @@ test('paridade com busca-v2.js da raiz nas 40 perguntas, nos 4 métodos (mesmos 
     await raiz.buscarV2(q, SECS.length, { metodo: 'significado', vetorDaPergunta: doCache, vetores: vetoresRaiz }));
 });
 
-test('BUSCA do Worker com env.AI falso reproduz a medição: 29/30 no top 3 (só B03 fora), hit@1 25, tudo rotulado significado', async () => {
+test('BUSCA do Worker com env.AI falso reproduz a medição: 30/30 no top 3, hit@1 26, tudo rotulado significado', async () => {
   const ai = aiFalso();
   const env = { AI: ai };
   assert.deepEqual({ metodo: BUSCA.metodo, provedor: BUSCA.provedor }, { metodo: 'significado', provedor: 'workers-ai' });
   const raiz = await import(path.join(REPO, 'busca-v2.js'));
-  const vetoresRaiz = raiz.carregarVetores('workers-ai');
+  const vetoresRaiz = ler('data', 'v3-vetores-busca.json');
   let top3 = 0, hit1 = 0;
   const erros = [];
   for (const c of TODAS) {
@@ -95,12 +95,12 @@ test('BUSCA do Worker com env.AI falso reproduz a medição: 29/30 no top 3 (só
     if (c.ids.includes(hits[0].id)) hit1++;
   }
   assert.equal(ai.chamadas.length, 40, 'uma chamada ao Workers AI por pergunta');
-  assert.equal(top3, 29);
-  assert.deepEqual(erros, ['B03']);
-  assert.equal(hit1, 25);
+  assert.deepEqual(erros, []);
+  assert.equal(top3, 30);
+  assert.equal(hit1, 26);
 });
 
-test('pelo servidor: sem chave, as 40 saem só `limite` sem Workers AI; com chave, N09 e N10 saem barradas pelo sentido e as outras têm os trechos da medição', async () => {
+test('pelo servidor: sem chave, as 40 saem só `limite` sem Workers AI; com chave, N07, N09 e N10 saem barradas pelo sentido e as outras têm os trechos da medição', async () => {
   const pedir = async (app, env, q) => {
     const promessas = [];
     const res = await app.fetch(new Request('https://v2.exemplo/v2/perguntar', { method: 'POST', headers: { Origin: ORIGEM, 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.7' }, body: JSON.stringify({ pergunta: q }) }), env, { waitUntil: (p) => promessas.push(p) });
@@ -138,9 +138,9 @@ test('pelo servidor: sem chave, as 40 saem só `limite` sem Workers AI; com chav
   }) } } }) });
   for (const c of TODAS) {
     const ev = await pedir(comModelo, env, c.question);
-    if (['N09', 'N10'].includes(c.id)) { assert.deepEqual(ev.map((e) => e.ev), ['barrado'], c.id); continue; }
+    if (['N07', 'N09', 'N10'].includes(c.id)) { assert.deepEqual(ev.map((e) => e.ev), ['barrado'], c.id); continue; }
     assert.deepEqual(ev.map((e) => e.ev), ['trechos', 'final'], c.id);
-    assert.deepEqual(ev[0].data.hits, await BUSCA.buscar(c.question, 3, { AI: aiFalso() }), c.id);
+    assert.deepEqual(ev[0].data.hits, await BUSCA.buscar(c.question, 5, { AI: aiFalso() }), c.id);
   }
   assert.equal(ai.chamadas.length, 40, 'uma busca por pergunta');
 });
@@ -163,7 +163,7 @@ test('vetores de outro corpus, faltando trecho ou de outro modelo: buscarV2 recu
   await assert.rejects(op(VETORES, Object.assign(async () => [], { provedor: 'workers-ai', modelo: '@cf/baai/bge-large-en-v1.5' })), /modelo/);
 });
 
-test('corte por sentido: escolhido nas 40 antigas, confere nas 50 novas (todas as com resposta passam, todas as fora do assunto não)', async () => {
+test('corte por sentido, nas 90 perguntas em que foi escolhido: todas as com resposta passam, todas as fora do assunto não', async () => {
   const { CORTE_SIGNIFICADO } = await import('../src/app.js');
   const { buscarV2: buscar } = await import('../src/busca-v2.js');
   const { VETORES } = await import('../src/vetores.js');

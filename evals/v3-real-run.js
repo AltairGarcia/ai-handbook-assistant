@@ -1,7 +1,8 @@
 // Rodada real da versão 3, com a IA, pelo mesmo caminho da v2 (evals/v2-real-run.js): o código dos servidores, pela API.
 //   ANTHROPIC_API_KEY=... node evals/v3-real-run.js <pasta com o código da versão 2> [--teste]
-// Três sistemas nas mesmas perguntas: v2 (no ar), v3k3 (com a Constituição, 3 trechos), v3 (com a Constituição, 5 trechos).
-// Regras: evals/v3-2026-12-23/REGRAS.md. Só o runtime da Cloudflare é trocado; o vetor da pergunta vem do cache gravado com o Workers AI.
+// Três sistemas nas mesmas perguntas: v2 (no ar: 3 trechos, sem a Constituição), v3lei (5 trechos, com a Constituição, busca da v2) e
+// v3 (o mesmo, com a busca nova, que junta perguntas de gente comum ao vetor de cada trecho).
+// Regras: evals/v3-2026-12-23/REGRAS.md e ADENDO-busca.md. Só o runtime da Cloudflare é trocado; o vetor da pergunta vem do cache gravado com o Workers AI.
 import fs from 'node:fs';
 import path from 'node:path';
 import { registerHooks } from 'node:module';
@@ -16,9 +17,11 @@ registerHooks({ resolve(s, ctx, next) { return s === '@anthropic-ai/sdk' ? next(
 const { default: Anthropic } = await import('@anthropic-ai/sdk');
 const app2 = await import(pathToFileURL(path.join(V2, 'live-v2/src/app.js')).href), app3 = await import('../live-v2/src/app.js');
 
+const { criarBusca } = await import('../live-v2/src/busca.js');
+const LEI = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/v2-vetores-workers-ai.json'), 'utf8'));   // só o texto da lei, como na v2
 const TETO_RODADA_USD = 6, PARALELO = 8;
 const criarCliente = (e) => new Anthropic({ apiKey: e.ANTHROPIC_API_KEY, timeout: 25_000, maxRetries: 0 });
-const SISTEMAS = { v2: app2.criarApp({ criarCliente }), v3k3: app3.criarApp({ criarCliente, trechos: 3 }), v3: app3.criarApp({ criarCliente }) };
+const SISTEMAS = { v2: app2.criarApp({ criarCliente }), v3lei: app3.criarApp({ criarCliente, busca: criarBusca({ vetores: LEI, corte: 0.44 }) }), v3: app3.criarApp({ criarCliente }) };
 const cache = JSON.parse(fs.readFileSync(path.join(RAIZ, 'evals/v3-cache-workers-ai.json'), 'utf8')).perguntas;
 let gasto = 0;
 const limites = { reservar: async () => (gasto < TETO_RODADA_USD ? { ok: true } : { ok: false, motivo: 'teto' }), registrar: async (d, usd) => { gasto += usd; }, anotar: async () => {}, estado: async () => ({ gasto }) };
@@ -72,7 +75,7 @@ const R = Object.fromEntries(resumo.map((r) => [r.v, r]));
 const decisao = { acerta_mais: R.v3.artigo_certo > R.v2.artigo_certo, recusas_ok: R.v3.recusou >= R.v2.recusou - 1, errado_ok: R.v3.artigo_errado <= R.v2.artigo_errado + 1 };
 decisao.vai_ao_ar = decisao.acerta_mais && decisao.recusas_ok && decisao.errado_ok;   // regra 6
 linhas.sort((a, b) => (a.v + a.id).localeCompare(b.v + b.id));
-const out = { data: new Date().toISOString(), regras: 'evals/v3-2026-12-23/REGRAS.md', resumo, pares: { 'v2 x v3': par('v2', 'v3'), 'v3k3 x v3': par('v3k3', 'v3'), 'v2 x v3k3': par('v2', 'v3k3') }, decisao, usd_total: +gasto.toFixed(4) };
+const out = { data: new Date().toISOString(), regras: 'evals/v3-2026-12-23/REGRAS.md', resumo, pares: { 'v2 x v3': par('v2', 'v3'), 'v3lei x v3': par('v3lei', 'v3'), 'v2 x v3lei': par('v2', 'v3lei') }, decisao, usd_total: +gasto.toFixed(4) };
 const nome = path.join(RAIZ, 'evals/results', TESTE ? 'teste-v3' : '2026-12-23-v3-real-run');
 fs.writeFileSync(nome + '.json', JSON.stringify({ ...out, linhas }, null, 1) + '\n');
 fs.writeFileSync(nome + '.txt', [`Versão 3, rodada real pela API, ${out.data}`, ...linhas.map((l) => `${l.v.padEnd(6)}${l.id.padEnd(6)}${l.kind.padEnd(12)}${l.outcome.padEnd(18)}${(l.right === null ? (l.answered ? 'RESPONDEU' : 'recusou') : l.right ? 'artigo certo' : l.answered ? 'ARTIGO ERRADO' : 'nao respondeu').padEnd(15)}busca:${l.na_busca === null ? '-' : l.na_busca ? 's' : 'n'}  citou: ${l.cited.join(', ') || '-'}${l.expect.length ? '  gabarito: ' + l.expect.join(', ') : ''}`), '', JSON.stringify(out, null, 2)].join('\n') + '\n');

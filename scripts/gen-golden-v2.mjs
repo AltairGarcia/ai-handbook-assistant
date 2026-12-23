@@ -1,6 +1,7 @@
 // Grava o que o servidor da v2 manda à IA e devolve à página, para provar que uma refatoração não mudou nada.
 //   node scripts/gen-golden-v2.mjs <pasta live-v2 de referência> <saida.json>
-// O arquivo em live-v2/test/v2-pedido-golden.json saiu do código de 498ed75, ANTES de o modelo virar um ponto único de troca (modelo.js).
+// live-v2/test/v2-pedido-golden.json saiu do código de 498ed75, ANTES de o modelo virar um ponto único de troca (modelo.js).
+// live-v2/test/v3-pedido-golden.json é o da versão 3 (5 trechos, corpus com a Constituição).
 // SDK e Workers AI falsos: nenhuma chamada de rede. O vetor da pergunta é o do trecho indicado, então a busca é a de verdade.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +14,7 @@ export const CASOS = [
   { pergunta: 'x'.repeat(200), vetorDe: 'nr1-1.5.4.4' },
 ];
 
-export async function gravar(src) {
+export async function gravar(src, max = '15') {   // o da v2 foi gravado com 18: com 3 trechos cabia
   const imp = (f) => import(pathToFileURL(path.join(src, 'src', f)).href);
   const [A, { VETORES }] = [await imp('app.js'), await imp('vetores.js')];
   const casos = [];
@@ -34,7 +35,7 @@ export async function gravar(src) {
       };
     } } } });
     const contas = [];
-    const env = { ORIGENS: 'https://teste.local', TETO_USD_DIA: '1.00', MAX_POR_VISITANTE: '18', ANTHROPIC_API_KEY: 'falsa', SAL_VISITANTE: 'falso',
+    const env = { ORIGENS: 'https://teste.local', TETO_USD_DIA: '1.00', MAX_POR_VISITANTE: max, ANTHROPIC_API_KEY: 'falsa', SAL_VISITANTE: 'falso',
       AI: { run: async () => ({ data: [VETORES.trechos[vetorDe]] }) },
       LIMITES: { idFromName: () => 0, get: () => ({
         reservar: async (d, v, teto, max, usd) => { contas.push({ teto, max, reserva: usd }); return { ok: true, restantes: 1 }; },

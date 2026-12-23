@@ -8,13 +8,24 @@ import { criarApp, RESERVA_MAX } from '../src/app.js';
 import { MODELO } from '../src/modelo.js';
 import { VETORES } from '../src/vetores.js';
 
-const GOLDEN = JSON.parse(fs.readFileSync(new URL('./v2-pedido-golden.json', import.meta.url), 'utf8'));
+const lerJson = (f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url), 'utf8'));
+const V2 = lerJson('./v2-pedido-golden.json'), GOLDEN = lerJson('./v3-pedido-golden.json');
 
-test('o pedido à IA, a reserva, o custo e o que a página recebe são idênticos aos de antes da separação (gravado em 498ed75)', async () => {
+test('o pedido à IA, a reserva, o custo e o que a página recebe são os gravados: mudar qualquer um exige gravar de novo, de propósito', async () => {
   const agora = JSON.parse(JSON.stringify(await gravar(fileURLToPath(new URL('..', import.meta.url)))));
   assert.equal(GOLDEN.casos.length, 4);
   for (const [i, c] of agora.casos.entries()) assert.equal(JSON.stringify(c.pedidos), JSON.stringify(GOLDEN.casos[i].pedidos), c.pergunta);   // byte a byte, com a ordem dos campos
   assert.deepEqual(agora, GOLDEN);
+});
+
+test('da versão 2 para a 3 só mudaram os trechos: modelo, instruções, formato e reserva de modelo são idênticos aos gravados em 498ed75', () => {
+  assert.deepEqual([GOLDEN.modelo, GOLDEN.max_tokens, GOLDEN.custo_1000_100, GOLDEN.custo_modelo_reserva], [V2.modelo, V2.max_tokens, V2.custo_1000_100, V2.custo_modelo_reserva]);
+  for (const [i, c] of GOLDEN.casos.entries()) {
+    const [{ messages, ...novo }] = c.pedidos[0], [{ messages: antes, ...velho }] = V2.casos[i].pedidos[0];
+    assert.equal(JSON.stringify(novo), JSON.stringify(velho));
+    const casca = (m) => m[0].content.replace(/<<<FONTES[\s\S]*?FONTES>>>/, '');
+    assert.equal(casca(messages), casca(antes), 'fora das FONTES, o prompt é o mesmo');
+  }
 });
 
 test('app.js não conhece a API de nenhum fornecedor', () => {
