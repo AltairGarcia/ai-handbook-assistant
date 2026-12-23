@@ -6,8 +6,7 @@
 // vetores.js, gerados pelo MESMO provedor e modelo, e conferidos contra o corpus de corpus.js (versão e ids, abaixo).
 // Se o Workers AI falhar (ou o binding faltar), buscarV2 cai para o BM25 e os trechos saem com metodo 'palavra'.
 //
-// O corte de "fora do assunto" NÃO mora aqui: ele segue no BM25 (foraDoAssunto, em app.js), sobre o MESMO corpus, porque no
-// método significado `pontos` é cosseno (máx. ~0,75) e o limiar 2,0 da v1 recusaria tudo.
+// O corte de "fora do assunto" mora em app.js (semTrechoUtil): pela semelhança desta busca ou, na queda para o BM25, pelo limiar 2,0 da v1.
 import { SECS, VERSAO_CORPUS } from './corpus.js';
 import { VETORES } from './vetores.js';
 import { buscarV2 as buscarNoCorpus, adaptadorWorkersAI, conferirVetores } from './busca-v2.js';

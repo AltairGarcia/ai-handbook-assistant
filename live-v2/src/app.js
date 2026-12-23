@@ -86,7 +86,7 @@ export const pedidoAoModelo = (prompt) => ({
 // como sem chave: a página já mostra "A IA ao vivo não está ligada agora" e os trechos locais; /v2/saude diz config_ok:false).
 // TETO_USD_DIA: decimal com ponto, > 0 ("1.00"). MAX_POR_VISITANTE: inteiro > 0 ("15"). Ausente, vazio, "1,00" ou "vinte" = inválido.
 // E (MAX_POR_VISITANTE + 1) × RESERVA_MAX ≤ TETO_USD_DIA: um visitante sozinho, com todas as perguntas do dia abertas ao mesmo
-// tempo, não enche o teto, e sobra lugar para mais uma reserva. Com 1.00 e US$ 0,0503: no máximo 18 (o wrangler.toml usa 15).
+// tempo, não enche o teto, e sobra lugar para mais uma reserva. Com 1.00 e US$ 0,0503: no máximo 18 (o que o wrangler.toml usa).
 export function lerConfig(env) {
   const t = String(env?.TETO_USD_DIA ?? '').trim();
   const m = String(env?.MAX_POR_VISITANTE ?? '').trim();
