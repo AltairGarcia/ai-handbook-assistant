@@ -63,6 +63,18 @@ button, select { font: inherit; }
 .versoes nav a:hover { color: var(--tinta); }
 .versoes nav a[aria-current="page"] { color: var(--tinta); font-weight: 500; background: var(--branco); box-shadow: inset 0 0 0 1px var(--linha); }
 .versoes .previa { margin: 0; font-size: 13.5px; color: var(--grafite); }
+.mudou { max-width: 860px; margin: 0 auto 56px; padding: 0 24px; }
+.mudou h2 { font-size: 26px; margin: 0 0 6px; }
+.mudou .caso { color: var(--grafite); margin: 0 0 16px; }
+.mudou dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; }
+.mudou dl div { padding: 16px 18px; background: var(--folha); }
+.mudou dl div + div { border-left: 1px solid var(--linha); background: var(--branco); }
+.mudou dt { font-size: 14px; color: var(--grafite); }
+.mudou dd { margin: 4px 0 0; }
+.mudou dd b { display: block; font-size: 20px; }
+.mudou ul { margin: 20px 0 0; padding-left: 20px; }
+.mudou li { margin: 8px 0; }
+@media (max-width: 620px) { .mudou dl { grid-template-columns: 1fr; } .mudou dl div + div { border-left: 0; border-top: 1px solid var(--linha); } }
 
 .topo { border-bottom: 1px solid var(--linha); }
 .topo .in { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; }
@@ -240,7 +252,7 @@ footer .assina { font-size: 15px; color: var(--tinta); }
 <body>
 <div class="versoes"><div class="in">
   <nav aria-label="Versões da página"><a href="../">Versão 1 · 08/12 (atual)</a><a href="./" aria-current="page">Versão 2 · prévia</a></nav>
-  <p class="previa">Prévia de mudanças da próxima versão; os números abaixo ainda são da versão 1 até a nova medição.</p>
+  <p class="previa">Prévia no ar desde 23/12. As respostas da IA nesta versão ainda não foram medidas.</p>
 </div></div>
 
 <header class="topo"><div class="in">
@@ -253,6 +265,21 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     <h1>Pergunte à lei.</h1>
     <p class="tese">Fiz uma IA que responde dúvidas de trabalho só com trechos da CLT, da LGPD e da NR-1, mostra o artigo de onde tirou e diz quando a resposta não está lá.</p>
     <a class="cta" href="#demo" id="testar">Testar agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+  </section>
+
+  <section class="mudou" aria-labelledby="mudou-t">
+    <h2 id="mudou-t">O que mudou da versão 1</h2>
+    <p class="caso">Mesma pergunta nas duas: "O que fazer quando acontece um vazamento de dados?"</p>
+    <dl>
+      <div><dt>Versão 1</dt><dd><b>Citou o art. 52 da LGPD. Errado.</b>Ele trata das sanções. A busca só achava palavras iguais.</dd></div>
+      <div><dt>Versão 2</dt><dd><b>Citou o art. 48 da LGPD. Certo.</b>Ele manda comunicar o incidente. A busca compara o sentido.</dd></div>
+    </dl>
+    <ul>
+      <li><b>Resposta enquanto é escrita.</b> O selo de citação só aparece depois que o código confere os artigos citados.</li>
+      <li><b>Texto da lei corrigido.</b> Alguns artigos estavam com frases faltando.</li>
+      <li><b>O que falta.</b> Esse é um caso só. Ainda preciso medir a IA nas 40 perguntas e em perguntas novas.</li>
+    </ul>
+    <p><button class="link chip" type="button" data-q="Vazaram dados de clientes da empresa, o que a lei manda fazer?" data-sobe="1">Testar uma pergunta parecida na versão 2 ↓</button></p>
   </section>
 
   <div class="painel" id="demo">
