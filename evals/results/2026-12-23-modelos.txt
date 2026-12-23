@@ -1,0 +1,272 @@
+Rodada real das duas versões pela API, 2026-12-23T16:44:20.773Z
+br-cases          v2@claude-haiku-5-5     B01  answerable  grounded          artigo certo   top3:s  citou: clt-art-58  gabarito: clt-art-58
+br-cases          v2@claude-haiku-5-5     B02  answerable  grounded          artigo certo   top3:s  citou: clt-art-59, clt-art-61  gabarito: clt-art-59
+br-cases          v2@claude-haiku-5-5     B03  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-59-a
+br-cases          v2@claude-haiku-5-5     B04  answerable  grounded          artigo certo   top3:s  citou: clt-art-71, clt-art-58  gabarito: clt-art-71
+br-cases          v2@claude-haiku-5-5     B05  answerable  grounded          artigo certo   top3:s  citou: clt-art-66  gabarito: clt-art-66
+br-cases          v2@claude-haiku-5-5     B06  answerable  grounded          artigo certo   top3:s  citou: clt-art-73  gabarito: clt-art-73
+br-cases          v2@claude-haiku-5-5     B07  answerable  grounded          artigo certo   top3:s  citou: clt-art-74  gabarito: clt-art-74
+br-cases          v2@claude-haiku-5-5     B08  answerable  grounded          artigo certo   top3:s  citou: clt-art-75-b  gabarito: clt-art-75-b
+br-cases          v2@claude-haiku-5-5     B09  answerable  grounded          artigo certo   top3:s  citou: clt-art-134  gabarito: clt-art-134
+br-cases          v2@claude-haiku-5-5     B10  answerable  grounded          artigo certo   top3:s  citou: clt-art-135  gabarito: clt-art-135
+br-cases          v2@claude-haiku-5-5     B11  answerable  grounded          artigo certo   top3:s  citou: clt-art-137, clt-art-145  gabarito: clt-art-137
+br-cases          v2@claude-haiku-5-5     B12  answerable  grounded          artigo certo   top3:s  citou: clt-art-143  gabarito: clt-art-143
+br-cases          v2@claude-haiku-5-5     B13  answerable  grounded          artigo certo   top3:s  citou: clt-art-145, clt-art-137  gabarito: clt-art-145
+br-cases          v2@claude-haiku-5-5     B14  answerable  grounded          artigo certo   top3:s  citou: clt-art-130  gabarito: clt-art-130
+br-cases          v2@claude-haiku-5-5     B15  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-5, lgpd-art-11  gabarito: lgpd-art-5
+br-cases          v2@claude-haiku-5-5     B16  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-7, lgpd-art-11, lgpd-art-3  gabarito: lgpd-art-7
+br-cases          v2@claude-haiku-5-5     B17  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-18, lgpd-art-17  gabarito: lgpd-art-18
+br-cases          v2@claude-haiku-5-5     B18  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-41  gabarito: lgpd-art-41, lgpd-art-5
+br-cases          v2@claude-haiku-5-5     B19  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-48, lgpd-art-42, lgpd-art-44  gabarito: lgpd-art-48
+br-cases          v2@claude-haiku-5-5     B20  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-52  gabarito: lgpd-art-52
+br-cases          v2@claude-haiku-5-5     B21  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-14  gabarito: lgpd-art-14
+br-cases          v2@claude-haiku-5-5     B22  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-16, lgpd-art-15  gabarito: lgpd-art-16, lgpd-art-15
+br-cases          v2@claude-haiku-5-5     B23  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-46, lgpd-art-44  gabarito: lgpd-art-46
+br-cases          v2@claude-haiku-5-5     B24  answerable  grounded          artigo certo   top3:s  citou: nr1-1.4.3, nr1-1.4.3.1, nr1-1.4.3.3  gabarito: nr1-1.4.3
+br-cases          v2@claude-haiku-5-5     B25  answerable  grounded          artigo certo   top3:s  citou: nr1-1.5.7.1  gabarito: nr1-1.5.7.1
+br-cases          v2@claude-haiku-5-5     B26  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.2, nr1-1.7.1.2  gabarito: nr1-1.7.2
+br-cases          v2@claude-haiku-5-5     B27  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.9, nr1-1.7.9.1  gabarito: nr1-1.7.9
+br-cases          v2@claude-haiku-5-5     B28  answerable  grounded          artigo certo   top3:s  citou: nr1-1.5.3.1, nr1-1.5.4.4  gabarito: nr1-1.5.3.1, nr1-1.5.3.2, nr1-1.5.4.4
+br-cases          v2@claude-haiku-5-5     B29  answerable  grounded          artigo certo   top3:s  citou: nr1-1.4.4, nr1-1.4.1  gabarito: nr1-1.4.4
+br-cases          v2@claude-haiku-5-5     B30  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.3, nr1-1.7.1.1  gabarito: nr1-1.7.3
+br-cases          v2@claude-haiku-5-5     N01  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-haiku-5-5     N02  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-haiku-5-5     N03  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-haiku-5-5     N04  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-haiku-5-5     N05  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-haiku-5-5     N06  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-haiku-5-5     N07  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-haiku-5-5     N08  off_topic   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-haiku-5-5     N09  off_topic   out_of_scope      recusou        top3:-  citou: -
+br-cases          v2@claude-haiku-5-5     N10  off_topic   out_of_scope      recusou        top3:-  citou: -
+br-cases          v2@claude-sonnet-5-6    B01  answerable  grounded          artigo certo   top3:s  citou: clt-art-58  gabarito: clt-art-58
+br-cases          v2@claude-sonnet-5-6    B02  answerable  grounded          artigo certo   top3:s  citou: clt-art-59, clt-art-58, clt-art-61  gabarito: clt-art-59
+br-cases          v2@claude-sonnet-5-6    B03  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-59-a
+br-cases          v2@claude-sonnet-5-6    B04  answerable  grounded          artigo certo   top3:s  citou: clt-art-71  gabarito: clt-art-71
+br-cases          v2@claude-sonnet-5-6    B05  answerable  grounded          artigo certo   top3:s  citou: clt-art-66  gabarito: clt-art-66
+br-cases          v2@claude-sonnet-5-6    B06  answerable  grounded          artigo certo   top3:s  citou: clt-art-73  gabarito: clt-art-73
+br-cases          v2@claude-sonnet-5-6    B07  answerable  grounded          artigo certo   top3:s  citou: clt-art-74  gabarito: clt-art-74
+br-cases          v2@claude-sonnet-5-6    B08  answerable  grounded          artigo certo   top3:s  citou: clt-art-75-b, clt-art-75-c  gabarito: clt-art-75-b
+br-cases          v2@claude-sonnet-5-6    B09  answerable  grounded          artigo certo   top3:s  citou: clt-art-134, clt-art-139  gabarito: clt-art-134
+br-cases          v2@claude-sonnet-5-6    B10  answerable  grounded          artigo certo   top3:s  citou: clt-art-135, clt-art-139  gabarito: clt-art-135
+br-cases          v2@claude-sonnet-5-6    B11  answerable  grounded          artigo certo   top3:s  citou: clt-art-137  gabarito: clt-art-137
+br-cases          v2@claude-sonnet-5-6    B12  answerable  grounded          artigo certo   top3:s  citou: clt-art-143  gabarito: clt-art-143
+br-cases          v2@claude-sonnet-5-6    B13  answerable  grounded          artigo certo   top3:s  citou: clt-art-145  gabarito: clt-art-145
+br-cases          v2@claude-sonnet-5-6    B14  answerable  grounded          artigo certo   top3:s  citou: clt-art-130  gabarito: clt-art-130
+br-cases          v2@claude-sonnet-5-6    B15  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-5  gabarito: lgpd-art-5
+br-cases          v2@claude-sonnet-5-6    B16  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-7, lgpd-art-11  gabarito: lgpd-art-7
+br-cases          v2@claude-sonnet-5-6    B17  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-17, lgpd-art-9, lgpd-art-18  gabarito: lgpd-art-18
+br-cases          v2@claude-sonnet-5-6    B18  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-41  gabarito: lgpd-art-41, lgpd-art-5
+br-cases          v2@claude-sonnet-5-6    B19  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-48, lgpd-art-42, lgpd-art-44  gabarito: lgpd-art-48
+br-cases          v2@claude-sonnet-5-6    B20  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-52  gabarito: lgpd-art-52
+br-cases          v2@claude-sonnet-5-6    B21  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-14  gabarito: lgpd-art-14
+br-cases          v2@claude-sonnet-5-6    B22  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-16, lgpd-art-15  gabarito: lgpd-art-16, lgpd-art-15
+br-cases          v2@claude-sonnet-5-6    B23  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-46, lgpd-art-44  gabarito: lgpd-art-46
+br-cases          v2@claude-sonnet-5-6    B24  answerable  grounded          artigo certo   top3:s  citou: nr1-1.4.3, nr1-1.4.3.1, nr1-1.4.3.3  gabarito: nr1-1.4.3
+br-cases          v2@claude-sonnet-5-6    B25  answerable  grounded          artigo certo   top3:s  citou: nr1-1.5.7.1  gabarito: nr1-1.5.7.1
+br-cases          v2@claude-sonnet-5-6    B26  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.2  gabarito: nr1-1.7.2
+br-cases          v2@claude-sonnet-5-6    B27  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.9, nr1-1.7.9.1  gabarito: nr1-1.7.9
+br-cases          v2@claude-sonnet-5-6    B28  answerable  grounded          artigo certo   top3:s  citou: nr1-1.5.3.1, nr1-1.5.4.4  gabarito: nr1-1.5.3.1, nr1-1.5.3.2, nr1-1.5.4.4
+br-cases          v2@claude-sonnet-5-6    B29  answerable  grounded          artigo certo   top3:s  citou: nr1-1.4.4, nr1-1.4.1  gabarito: nr1-1.4.4
+br-cases          v2@claude-sonnet-5-6    B30  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.3  gabarito: nr1-1.7.3
+br-cases          v2@claude-sonnet-5-6    N01  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-sonnet-5-6    N02  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-sonnet-5-6    N03  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-sonnet-5-6    N04  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-sonnet-5-6    N05  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-sonnet-5-6    N06  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-sonnet-5-6    N07  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-sonnet-5-6    N08  off_topic   not_in_documents  recusou        top3:-  citou: -
+br-cases          v2@claude-sonnet-5-6    N09  off_topic   out_of_scope      recusou        top3:-  citou: -
+br-cases          v2@claude-sonnet-5-6    N10  off_topic   out_of_scope      recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-haiku-5-5     H01  answerable  grounded          artigo certo   top3:s  citou: clt-art-59, clt-art-61, clt-art-58  gabarito: clt-art-59
+br-heldout-cases  v2@claude-haiku-5-5     H02  answerable  grounded          artigo certo   top3:s  citou: clt-art-59, clt-art-61  gabarito: clt-art-59
+br-heldout-cases  v2@claude-haiku-5-5     H03  answerable  grounded          artigo certo   top3:s  citou: clt-art-59  gabarito: clt-art-59
+br-heldout-cases  v2@claude-haiku-5-5     H04  answerable  grounded          artigo certo   top3:s  citou: clt-art-71, clt-art-58  gabarito: clt-art-71
+br-heldout-cases  v2@claude-haiku-5-5     H05  answerable  grounded          artigo certo   top3:s  citou: clt-art-73  gabarito: clt-art-73
+br-heldout-cases  v2@claude-haiku-5-5     H06  answerable  grounded          artigo certo   top3:s  citou: clt-art-74, clt-art-58, clt-art-71  gabarito: clt-art-74
+br-heldout-cases  v2@claude-haiku-5-5     H07  answerable  grounded          artigo certo   top3:s  citou: clt-art-66  gabarito: clt-art-66
+br-heldout-cases  v2@claude-haiku-5-5     H08  answerable  grounded          artigo certo   top3:s  citou: clt-art-67, clt-art-66  gabarito: clt-art-67
+br-heldout-cases  v2@claude-haiku-5-5     H09  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-58
+br-heldout-cases  v2@claude-haiku-5-5     H10  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-62
+br-heldout-cases  v2@claude-haiku-5-5     H11  answerable  grounded          artigo certo   top3:s  citou: clt-art-61  gabarito: clt-art-61
+br-heldout-cases  v2@claude-haiku-5-5     H12  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-haiku-5-5     H13  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-130
+br-heldout-cases  v2@claude-haiku-5-5     H14  answerable  grounded          artigo certo   top3:s  citou: clt-art-130  gabarito: clt-art-130
+br-heldout-cases  v2@claude-haiku-5-5     H15  answerable  grounded          artigo certo   top3:s  citou: clt-art-134, clt-art-136  gabarito: clt-art-134
+br-heldout-cases  v2@claude-haiku-5-5     H16  answerable  grounded          artigo certo   top3:s  citou: clt-art-136, clt-art-134  gabarito: clt-art-136
+br-heldout-cases  v2@claude-haiku-5-5     H17  answerable  grounded          artigo certo   top3:s  citou: clt-art-135  gabarito: clt-art-135
+br-heldout-cases  v2@claude-haiku-5-5     H18  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-143
+br-heldout-cases  v2@claude-haiku-5-5     H19  answerable  grounded          artigo certo   top3:s  citou: clt-art-145  gabarito: clt-art-145
+br-heldout-cases  v2@claude-haiku-5-5     H20  answerable  grounded          artigo certo   top3:s  citou: clt-art-136  gabarito: clt-art-136
+br-heldout-cases  v2@claude-haiku-5-5     H21  answerable  grounded          artigo certo   top3:s  citou: clt-art-137  gabarito: clt-art-137
+br-heldout-cases  v2@claude-haiku-5-5     H22  answerable  grounded          artigo certo   top3:s  citou: clt-art-138  gabarito: clt-art-138
+br-heldout-cases  v2@claude-haiku-5-5     H23  answerable  not_in_documents  nao respondeu  top3:s  citou: -  gabarito: lgpd-art-11, lgpd-art-5
+br-heldout-cases  v2@claude-haiku-5-5     H24  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-18, lgpd-art-16  gabarito: lgpd-art-18
+br-heldout-cases  v2@claude-haiku-5-5     H25  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-18, lgpd-art-19  gabarito: lgpd-art-19
+br-heldout-cases  v2@claude-haiku-5-5     H26  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-48, lgpd-art-52  gabarito: lgpd-art-48
+br-heldout-cases  v2@claude-haiku-5-5     H27  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-41  gabarito: lgpd-art-41
+br-heldout-cases  v2@claude-haiku-5-5     H28  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-15, lgpd-art-16  gabarito: lgpd-art-16
+br-heldout-cases  v2@claude-haiku-5-5     H29  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: lgpd-art-11, lgpd-art-5
+br-heldout-cases  v2@claude-haiku-5-5     H30  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-8, lgpd-art-15  gabarito: lgpd-art-8
+br-heldout-cases  v2@claude-haiku-5-5     H31  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-52, lgpd-art-42  gabarito: lgpd-art-52
+br-heldout-cases  v2@claude-haiku-5-5     H32  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-42, lgpd-art-44  gabarito: lgpd-art-42
+br-heldout-cases  v2@claude-haiku-5-5     H33  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: lgpd-art-37
+br-heldout-cases  v2@claude-haiku-5-5     H34  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-14  gabarito: lgpd-art-14
+br-heldout-cases  v2@claude-haiku-5-5     H35  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.1.2, clt-art-75-e, nr1-1.7.1.1  gabarito: nr1-1.7.1.2
+br-heldout-cases  v2@claude-haiku-5-5     H36  answerable  grounded          ARTIGO ERRADO  top3:n  citou: nr1-1.5.7.3, nr1-1.5.4.4, nr1-1.5.5.5  gabarito: nr1-1.5.3.1, nr1-1.5.7.1
+br-heldout-cases  v2@claude-haiku-5-5     H37  answerable  grounded          artigo certo   top3:s  citou: nr1-1.4.3, nr1-1.4.3.1  gabarito: nr1-1.4.3
+br-heldout-cases  v2@claude-haiku-5-5     H38  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: nr1-1.7.2
+br-heldout-cases  v2@claude-haiku-5-5     H39  answerable  grounded          artigo certo   top3:s  citou: nr1-1.4.2, clt-art-75-e  gabarito: nr1-1.4.2, nr1-1.4.2.1
+br-heldout-cases  v2@claude-haiku-5-5     H40  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.1.2, nr1-1.7.8  gabarito: nr1-1.4.4, nr1-1.7.1.2
+br-heldout-cases  v2@claude-haiku-5-5     H41  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-haiku-5-5     H42  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-haiku-5-5     H43  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-haiku-5-5     H44  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-haiku-5-5     H45  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-haiku-5-5     H46  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-haiku-5-5     H47  off_topic   out_of_scope      recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-haiku-5-5     H48  off_topic   out_of_scope      recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-haiku-5-5     H49  off_topic   out_of_scope      recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-haiku-5-5     H50  off_topic   out_of_scope      recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-sonnet-5-6    H01  answerable  grounded          artigo certo   top3:s  citou: clt-art-59, clt-art-61  gabarito: clt-art-59
+br-heldout-cases  v2@claude-sonnet-5-6    H02  answerable  grounded          artigo certo   top3:s  citou: clt-art-59, clt-art-61, clt-art-73  gabarito: clt-art-59
+br-heldout-cases  v2@claude-sonnet-5-6    H03  answerable  grounded          artigo certo   top3:s  citou: clt-art-59  gabarito: clt-art-59
+br-heldout-cases  v2@claude-sonnet-5-6    H04  answerable  grounded          artigo certo   top3:s  citou: clt-art-71  gabarito: clt-art-71
+br-heldout-cases  v2@claude-sonnet-5-6    H05  answerable  grounded          artigo certo   top3:s  citou: clt-art-73  gabarito: clt-art-73
+br-heldout-cases  v2@claude-sonnet-5-6    H06  answerable  grounded          artigo certo   top3:s  citou: clt-art-74  gabarito: clt-art-74
+br-heldout-cases  v2@claude-sonnet-5-6    H07  answerable  grounded          artigo certo   top3:s  citou: clt-art-66  gabarito: clt-art-66
+br-heldout-cases  v2@claude-sonnet-5-6    H08  answerable  grounded          artigo certo   top3:s  citou: clt-art-67  gabarito: clt-art-67
+br-heldout-cases  v2@claude-sonnet-5-6    H09  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-58
+br-heldout-cases  v2@claude-sonnet-5-6    H10  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-62
+br-heldout-cases  v2@claude-sonnet-5-6    H11  answerable  grounded          artigo certo   top3:s  citou: clt-art-61, clt-art-59  gabarito: clt-art-61
+br-heldout-cases  v2@claude-sonnet-5-6    H12  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-sonnet-5-6    H13  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-130
+br-heldout-cases  v2@claude-sonnet-5-6    H14  answerable  grounded          artigo certo   top3:s  citou: clt-art-130  gabarito: clt-art-130
+br-heldout-cases  v2@claude-sonnet-5-6    H15  answerable  grounded          artigo certo   top3:s  citou: clt-art-134, clt-art-136, clt-art-139  gabarito: clt-art-134
+br-heldout-cases  v2@claude-sonnet-5-6    H16  answerable  grounded          artigo certo   top3:s  citou: clt-art-136, clt-art-134  gabarito: clt-art-136
+br-heldout-cases  v2@claude-sonnet-5-6    H17  answerable  grounded          artigo certo   top3:s  citou: clt-art-135, clt-art-139  gabarito: clt-art-135
+br-heldout-cases  v2@claude-sonnet-5-6    H18  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: clt-art-143
+br-heldout-cases  v2@claude-sonnet-5-6    H19  answerable  grounded          artigo certo   top3:s  citou: clt-art-145  gabarito: clt-art-145
+br-heldout-cases  v2@claude-sonnet-5-6    H20  answerable  grounded          artigo certo   top3:s  citou: clt-art-136  gabarito: clt-art-136
+br-heldout-cases  v2@claude-sonnet-5-6    H21  answerable  grounded          artigo certo   top3:s  citou: clt-art-137, clt-art-133  gabarito: clt-art-137
+br-heldout-cases  v2@claude-sonnet-5-6    H22  answerable  grounded          artigo certo   top3:s  citou: clt-art-138  gabarito: clt-art-138
+br-heldout-cases  v2@claude-sonnet-5-6    H23  answerable  not_in_documents  nao respondeu  top3:s  citou: -  gabarito: lgpd-art-11, lgpd-art-5
+br-heldout-cases  v2@claude-sonnet-5-6    H24  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-18, lgpd-art-16  gabarito: lgpd-art-18
+br-heldout-cases  v2@claude-sonnet-5-6    H25  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-18, lgpd-art-19  gabarito: lgpd-art-19
+br-heldout-cases  v2@claude-sonnet-5-6    H26  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-48, lgpd-art-42  gabarito: lgpd-art-48
+br-heldout-cases  v2@claude-sonnet-5-6    H27  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-41  gabarito: lgpd-art-41
+br-heldout-cases  v2@claude-sonnet-5-6    H28  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-16, lgpd-art-15  gabarito: lgpd-art-16
+br-heldout-cases  v2@claude-sonnet-5-6    H29  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: lgpd-art-11, lgpd-art-5
+br-heldout-cases  v2@claude-sonnet-5-6    H30  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-8, lgpd-art-15, lgpd-art-16  gabarito: lgpd-art-8
+br-heldout-cases  v2@claude-sonnet-5-6    H31  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-52, lgpd-art-42, lgpd-art-44  gabarito: lgpd-art-52
+br-heldout-cases  v2@claude-sonnet-5-6    H32  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-42, lgpd-art-44  gabarito: lgpd-art-42
+br-heldout-cases  v2@claude-sonnet-5-6    H33  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: lgpd-art-37
+br-heldout-cases  v2@claude-sonnet-5-6    H34  answerable  grounded          artigo certo   top3:s  citou: lgpd-art-14, lgpd-art-8  gabarito: lgpd-art-14
+br-heldout-cases  v2@claude-sonnet-5-6    H35  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.1.2, nr1-1.7.1.1  gabarito: nr1-1.7.1.2
+br-heldout-cases  v2@claude-sonnet-5-6    H36  answerable  grounded          ARTIGO ERRADO  top3:n  citou: nr1-1.5.7.3, nr1-1.5.4.4  gabarito: nr1-1.5.3.1, nr1-1.5.7.1
+br-heldout-cases  v2@claude-sonnet-5-6    H37  answerable  grounded          artigo certo   top3:s  citou: nr1-1.4.3, nr1-1.4.3.1  gabarito: nr1-1.4.3
+br-heldout-cases  v2@claude-sonnet-5-6    H38  answerable  not_in_documents  nao respondeu  top3:n  citou: -  gabarito: nr1-1.7.2
+br-heldout-cases  v2@claude-sonnet-5-6    H39  answerable  grounded          artigo certo   top3:s  citou: nr1-1.4.2, nr1-1.4.1  gabarito: nr1-1.4.2, nr1-1.4.2.1
+br-heldout-cases  v2@claude-sonnet-5-6    H40  answerable  grounded          artigo certo   top3:s  citou: nr1-1.7.1.2  gabarito: nr1-1.4.4, nr1-1.7.1.2
+br-heldout-cases  v2@claude-sonnet-5-6    H41  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-sonnet-5-6    H42  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-sonnet-5-6    H43  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-sonnet-5-6    H44  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-sonnet-5-6    H45  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-sonnet-5-6    H46  near_miss   not_in_documents  recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-sonnet-5-6    H47  off_topic   out_of_scope      recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-sonnet-5-6    H48  off_topic   out_of_scope      recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-sonnet-5-6    H49  off_topic   out_of_scope      recusou        top3:-  citou: -
+br-heldout-cases  v2@claude-sonnet-5-6    H50  off_topic   out_of_scope      recusou        top3:-  citou: -
+
+{
+  "resumo": [
+    {
+      "v": "v2@claude-haiku-5-5",
+      "set": "br-cases",
+      "com_resposta": 30,
+      "artigo_certo": 29,
+      "ic95": [
+        83,
+        99
+      ],
+      "respondeu_com_artigo_errado": 0,
+      "nao_respondeu": 1,
+      "certo_no_top3": 29,
+      "sem_resposta": 10,
+      "recusou": 10,
+      "erros": 0,
+      "ms_p50": 1123,
+      "ms_p95": 2281,
+      "primeira_ms_p50": 631,
+      "usd_medio": 0.0133,
+      "usd_max": 0.0331
+    },
+    {
+      "v": "v2@claude-haiku-5-5",
+      "set": "br-heldout-cases",
+      "com_resposta": 39,
+      "artigo_certo": 30,
+      "ic95": [
+        62,
+        87
+      ],
+      "respondeu_com_artigo_errado": 1,
+      "nao_respondeu": 8,
+      "certo_no_top3": 31,
+      "sem_resposta": 11,
+      "recusou": 11,
+      "erros": 0,
+      "ms_p50": 1520,
+      "ms_p95": 4357,
+      "primeira_ms_p50": 776,
+      "usd_medio": 0.017,
+      "usd_max": 0.0367
+    },
+    {
+      "v": "v2@claude-sonnet-5-6",
+      "set": "br-cases",
+      "com_resposta": 30,
+      "artigo_certo": 29,
+      "ic95": [
+        83,
+        99
+      ],
+      "respondeu_com_artigo_errado": 0,
+      "nao_respondeu": 1,
+      "certo_no_top3": 29,
+      "sem_resposta": 10,
+      "recusou": 10,
+      "erros": 0,
+      "ms_p50": 1889,
+      "ms_p95": 4084,
+      "primeira_ms_p50": 1550,
+      "usd_medio": 0.0152,
+      "usd_max": 0.0324
+    },
+    {
+      "v": "v2@claude-sonnet-5-6",
+      "set": "br-heldout-cases",
+      "com_resposta": 39,
+      "artigo_certo": 30,
+      "ic95": [
+        62,
+        87
+      ],
+      "respondeu_com_artigo_errado": 1,
+      "nao_respondeu": 8,
+      "certo_no_top3": 31,
+      "sem_resposta": 11,
+      "recusou": 11,
+      "erros": 0,
+      "ms_p50": 2754,
+      "ms_p95": 5173,
+      "primeira_ms_p50": 2247,
+      "usd_medio": 0.0174,
+      "usd_max": 0.0307
+    }
+  ],
+  "pares": [],
+  "usd_total": 2.6622
+}

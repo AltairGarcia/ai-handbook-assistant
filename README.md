@@ -21,6 +21,24 @@ Só a versão 2 acertou em 17 perguntas; só a versão 1, em 2 (McNemar exato, p
 
 Depois da rodada, a única mudança que mexe em resposta foi o filtro de fora do assunto. Ele não barra nenhuma das 39.
 
+## Repetindo, e com modelos mais baratos
+
+As mesmas 50 perguntas, no mesmo dia, com [regras publicadas antes](evals/heldout-2026-12-09/ADENDO-2-2026-12-23.md). Serve para descrever o sistema, não para escolher nada nele.
+
+| | Artigo certo (39) | Artigo errado | Recusou (11) | Metade em até | Custo médio |
+|---|---|---|---|---|---|
+| No ar: Claude Opus 5.5, rodada 1 | 30 | 2 | 11 | 2,8 s | US$ 0,0121 |
+| Rodada 2 | 30 | 2 | 10 | | |
+| Rodada 3 | 30 | 2 | 10 | | |
+| Claude Sonnet 5.6 | 30 | 1 | 11 | 2,8 s | US$ 0,0069 |
+| Claude Haiku 5.5 | 30 | 1 | 11 | 1,5 s | US$ 0,0003 |
+
+- **Constância:** as 39 com resposta terminaram igual nas três rodadas. O que mudou foi uma das 11 sem resposta: perguntada sobre o limite de horas por semana, ela recusou na primeira e, nas outras duas, disse que os trechos não trazem o limite, mas seguiu com regras vizinhas e ganhou o selo.
+- **Outros modelos:** os três acertam as mesmas 30. O artigo certo só estava entre os 3 trechos em 31 das 39, então quem limita o acerto aqui é a busca, não o modelo.
+- **O que isto não diz:** se as frases do modelo barato são tão boas. A conta olha o artigo citado, não o texto. Por isso o modelo no ar não mudou.
+
+Rodou com o código [`498ed75`](https://github.com/AltairGarcia/ai-handbook-assistant/tree/498ed75); um teste mostra que o pedido à IA continua o mesmo. Nos outros modelos, sem o modelo reserva. Custo pela [tabela oficial](https://platform.claude.com/docs/en/about-claude/pricing) de 23/12/2026, com os tokens de cada resposta. Dados: [constância](evals/results/2026-12-23-constancia.txt), [modelos](evals/results/2026-12-23-modelos.txt). No arquivo dos modelos, o campo `usd` usa o preço do modelo do ar; vale o campo `tokens`.
+
 ## O caminho de uma pergunta
 
 ```mermaid
@@ -73,7 +91,6 @@ A medição com a IA real pede chave própria: `cd live-v2 && npm ci`, e depois 
 ## O que falta
 
 - **Uma pessoa conferir as respostas:** se cada frase está na lei e se nenhuma condição importante ficou de fora.
-- **Constância:** foi uma rodada só. Não medi se repetir dá o mesmo resultado.
 - **Aviso quando algo piora:** o servidor soma os números, mas ninguém é avisado se eles mudarem.
 - **A busca ainda perde artigos:** em 8 dos 9 erros, o artigo certo não estava entre os 3 trechos.
 - **É um protótipo.** Não tem login, histórico nem envio de documentos.

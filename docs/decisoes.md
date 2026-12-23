@@ -2,6 +2,13 @@
 
 O que foi decidido, por quê e o que mudaria a decisão. Mais recente primeiro.
 
+## 10. Não trocar ainda para o modelo mais barato · 23/12/2026
+- **Medido:** nas 50 perguntas novas, Claude Opus 5.5 (no ar), Sonnet 5.6 e Haiku 5.5 acertaram o artigo nas mesmas 30 de 39. O Haiku custou cerca de 40 vezes menos e levou perto da metade do tempo.
+- **Decisão:** manter o modelo no ar.
+- **Por quê:** a conta olha só o artigo citado. Não sei se as frases do modelo barato são tão boas. E as regras, publicadas antes, dizem que estas perguntas não servem para escolher.
+- **O que aprendi:** o artigo certo só estava entre os 3 trechos em 31 das 39. Para acertar mais, o caminho é a busca, não um modelo mais caro.
+- **Revejo se:** uma pessoa conferir as frases dos dois e 50 perguntas novas derem o mesmo resultado.
+
 ## 9. Contar o que acontece no ar, sem guardar pergunta · 23/12/2026
 - **Problema:** eu sabia medir a IA uma vez, mas não sabia dizer o que ela fez ontem.
 - **Decisão:** o acompanhamento guarda uma linha por dia, só com somas: desfechos, tempo, custo e quedas da busca.
@@ -28,7 +35,7 @@ O que foi decidido, por quê e o que mudaria a decisão. Mais recente primeiro.
 - **Por quê:** não mudar às escondidas o conteúdo de um link que alguém já recebeu.
 
 ## 5. Perguntas e regras publicadas antes de rodar · 09 e 23/12/2026
-- **Decisão:** 50 perguntas novas, escritas por uma sessão que não viu resultados, com gabarito de duas sessões independentes. Cada versão roda uma vez.
+- **Decisão:** 50 perguntas novas, escritas por uma sessão que não viu resultados, com gabarito de duas sessões independentes. Para o resultado, cada versão roda uma vez.
 - **Por quê:** as 40 antigas ajudaram a escolher a busca. Medir nelas favorece a versão nova.
 - **Limite:** depois de usadas, elas não servem para escolher a próxima versão. Vou precisar de outras.
 

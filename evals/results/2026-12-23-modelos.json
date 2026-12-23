@@ -1,0 +1,5798 @@
+{
+ "data": "2026-12-23T16:44:20.773Z",
+ "caminho": "código dos servidores (live/src e live-v2/src) pela API",
+ "resumo": [
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "com_resposta": 30,
+   "artigo_certo": 29,
+   "ic95": [
+    83,
+    99
+   ],
+   "respondeu_com_artigo_errado": 0,
+   "nao_respondeu": 1,
+   "certo_no_top3": 29,
+   "sem_resposta": 10,
+   "recusou": 10,
+   "erros": 0,
+   "ms_p50": 1123,
+   "ms_p95": 2281,
+   "primeira_ms_p50": 631,
+   "usd_medio": 0.0133,
+   "usd_max": 0.0331
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "com_resposta": 39,
+   "artigo_certo": 30,
+   "ic95": [
+    62,
+    87
+   ],
+   "respondeu_com_artigo_errado": 1,
+   "nao_respondeu": 8,
+   "certo_no_top3": 31,
+   "sem_resposta": 11,
+   "recusou": 11,
+   "erros": 0,
+   "ms_p50": 1520,
+   "ms_p95": 4357,
+   "primeira_ms_p50": 776,
+   "usd_medio": 0.017,
+   "usd_max": 0.0367
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "com_resposta": 30,
+   "artigo_certo": 29,
+   "ic95": [
+    83,
+    99
+   ],
+   "respondeu_com_artigo_errado": 0,
+   "nao_respondeu": 1,
+   "certo_no_top3": 29,
+   "sem_resposta": 10,
+   "recusou": 10,
+   "erros": 0,
+   "ms_p50": 1889,
+   "ms_p95": 4084,
+   "primeira_ms_p50": 1550,
+   "usd_medio": 0.0152,
+   "usd_max": 0.0324
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "com_resposta": 39,
+   "artigo_certo": 30,
+   "ic95": [
+    62,
+    87
+   ],
+   "respondeu_com_artigo_errado": 1,
+   "nao_respondeu": 8,
+   "certo_no_top3": 31,
+   "sem_resposta": 11,
+   "recusou": 11,
+   "erros": 0,
+   "ms_p50": 2754,
+   "ms_p95": 5173,
+   "primeira_ms_p50": 2247,
+   "usd_medio": 0.0174,
+   "usd_max": 0.0307
+  }
+ ],
+ "pares": [],
+ "usd_total": 2.6622,
+ "linhas": [
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B01",
+   "kind": "answerable",
+   "question": "Qual é a jornada normal de trabalho por dia?",
+   "expect": [
+    "clt-art-58"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-58"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-58",
+    "clt-art-66",
+    "clt-art-59"
+   ],
+   "metodo": "significado",
+   "ms": 952,
+   "primeira_ms": 657,
+   "usd": 0.0093,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1352,
+    "out": 103
+   },
+   "tentativas": 1,
+   "answer": "A duração normal do trabalho para empregados em qualquer atividade privada não excederá 8 (oito) horas diárias, desde que não seja fixado expressamente outro limite [clt-art-58]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B02",
+   "kind": "answerable",
+   "question": "Quantas horas extras posso fazer por dia?",
+   "expect": [
+    "clt-art-59"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-59",
+    "clt-art-61"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-59",
+    "clt-art-61",
+    "clt-art-58"
+   ],
+   "metodo": "significado",
+   "ms": 1418,
+   "primeira_ms": 677,
+   "usd": 0.0147,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1802,
+    "out": 229
+   },
+   "tentativas": 1,
+   "answer": "Por acordo individual, convenção coletiva ou acordo coletivo, a jornada diária pode ser acrescida de horas extras em número não excedente de duas [clt-art-59]. A remuneração da hora extra deve ser, pelo menos, 50% superior à da hora normal [clt-art-59]. Em casos de necessidade imperiosa, como força maior ou serviços inadiáveis, o limite legal pode ser excedido, com acréscimo de pelo menos 25% e limite de 12 horas de trabalho [clt-art-61]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B03",
+   "kind": "answerable",
+   "question": "A escala 12 por 36 é permitida?",
+   "expect": [
+    "clt-art-59-a"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "clt-art-61",
+    "clt-art-59",
+    "clt-art-71"
+   ],
+   "metodo": "significado",
+   "ms": 643,
+   "primeira_ms": null,
+   "usd": 0.0123,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2317,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B04",
+   "kind": "answerable",
+   "question": "Qual o intervalo mínimo de almoço em uma jornada de 8 horas?",
+   "expect": [
+    "clt-art-71"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-71",
+    "clt-art-58"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-71",
+    "clt-art-58",
+    "clt-art-66"
+   ],
+   "metodo": "significado",
+   "ms": 1496,
+   "primeira_ms": 665,
+   "usd": 0.0133,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1639,
+    "out": 204
+   },
+   "tentativas": 1,
+   "answer": "Em trabalho contínuo com duração superior a 6 horas, é obrigatória a concessão de intervalo para repouso ou alimentação de no mínimo 1 hora, que, salvo acordo escrito ou contrato coletivo em contrário, não pode exceder 2 horas [clt-art-71]. A jornada normal de 8 horas diárias está prevista para empregados em atividade privada, desde que não seja fixado expressamente outro limite [clt-art-58]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B05",
+   "kind": "answerable",
+   "question": "Quanto tempo de descanso precisa haver entre duas jornadas?",
+   "expect": [
+    "clt-art-66"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-66"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-66",
+    "clt-art-71",
+    "clt-art-58"
+   ],
+   "metodo": "significado",
+   "ms": 884,
+   "primeira_ms": 702,
+   "usd": 0.0104,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1635,
+    "out": 88
+   },
+   "tentativas": 1,
+   "answer": "Entre duas jornadas de trabalho deve haver um período mínimo de 11 (onze) horas consecutivas para descanso [clt-art-66]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B06",
+   "kind": "answerable",
+   "question": "Qual é o adicional do trabalho noturno?",
+   "expect": [
+    "clt-art-73"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-73"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-73",
+    "clt-art-59",
+    "clt-art-59-a"
+   ],
+   "metodo": "significado",
+   "ms": 1094,
+   "primeira_ms": 632,
+   "usd": 0.0131,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1799,
+    "out": 163
+   },
+   "tentativas": 1,
+   "answer": "O trabalho noturno, entre 22 horas de um dia e 5 horas do dia seguinte, tem remuneração superior à do diurno, com acréscimo de no mínimo 20% (vinte por cento) sobre a hora diurna [clt-art-73]. A hora do trabalho noturno é computada como de 52 minutos e 30 segundos [clt-art-73]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B07",
+   "kind": "answerable",
+   "question": "A partir de quantos empregados o controle de ponto é obrigatório?",
+   "expect": [
+    "clt-art-74"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-74"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-74",
+    "clt-art-75",
+    "nr1-1.5.5.4"
+   ],
+   "metodo": "significado",
+   "ms": 1346,
+   "primeira_ms": 680,
+   "usd": 0.0109,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1281,
+    "out": 181
+   },
+   "tentativas": 1,
+   "answer": "Para os estabelecimentos com mais de 20 (vinte) trabalhadores é obrigatória a anotação da hora de entrada e de saída, em registro manual, mecânico ou eletrônico [clt-art-74]. A fonte não informa o número exato a partir do qual o controle é exigido para estabelecimentos com 20 ou menos trabalhadores, apenas a regra para mais de 20 [clt-art-74]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B08",
+   "kind": "answerable",
+   "question": "O que a lei considera teletrabalho?",
+   "expect": [
+    "clt-art-75-b"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-75-b"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-75-b",
+    "clt-art-75-c",
+    "clt-art-75-f"
+   ],
+   "metodo": "significado",
+   "ms": 1123,
+   "primeira_ms": 611,
+   "usd": 0.0137,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1785,
+    "out": 190
+   },
+   "tentativas": 1,
+   "answer": "A lei considera teletrabalho ou trabalho remoto a prestação de serviços fora das dependências do empregador, de maneira preponderante ou não, com a utilização de tecnologias de informação e de comunicação, que, por sua natureza, não configure trabalho externo [clt-art-75-b]. O comparecimento habitual às dependências do empregador para atividades específicas que exijam presença não descaracteriza o regime [clt-art-75-b]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B09",
+   "kind": "answerable",
+   "question": "Posso dividir minhas férias em mais de um período?",
+   "expect": [
+    "clt-art-134"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-134"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-134",
+    "clt-art-139",
+    "clt-art-136"
+   ],
+   "metodo": "significado",
+   "ms": 1153,
+   "primeira_ms": 635,
+   "usd": 0.0106,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1213,
+    "out": 181
+   },
+   "tentativas": 1,
+   "answer": "Sim, desde que haja concordância do empregado, as férias podem ser usufruídas em até três períodos, sendo que um deles não pode ser inferior a quatorze dias corridos e os demais não podem ser inferiores a cinco dias corridos, cada um [clt-art-134]. É vedado iniciar as férias no período de dois dias que antecede feriado ou dia de repouso semanal remunerado [clt-art-134]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B10",
+   "kind": "answerable",
+   "question": "Com que antecedência a empresa deve avisar as férias?",
+   "expect": [
+    "clt-art-135"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-135"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-135",
+    "clt-art-139",
+    "clt-art-145"
+   ],
+   "metodo": "significado",
+   "ms": 888,
+   "primeira_ms": 571,
+   "usd": 0.0087,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1229,
+    "out": 102
+   },
+   "tentativas": 1,
+   "answer": "A concessão das férias deve ser participada por escrito ao empregado com antecedência mínima de 30 (trinta) dias, e dessa participação o empregado dará recibo [clt-art-135]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B11",
+   "kind": "answerable",
+   "question": "Se as férias forem dadas fora do prazo, o que acontece com o pagamento?",
+   "expect": [
+    "clt-art-137"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-137",
+    "clt-art-145"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-137",
+    "clt-art-145",
+    "clt-art-142"
+   ],
+   "metodo": "significado",
+   "ms": 1043,
+   "primeira_ms": 611,
+   "usd": 0.0106,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1399,
+    "out": 143
+   },
+   "tentativas": 1,
+   "answer": "Se as férias forem concedidas após o prazo do art. 134, o empregador deverá pagar em dobro a respectiva remuneração [clt-art-137]. Além disso, o pagamento da remuneração das férias deve ser feito até 2 dias antes do início do período [clt-art-145]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B12",
+   "kind": "answerable",
+   "question": "Posso vender um terço das férias?",
+   "expect": [
+    "clt-art-143"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-143"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-143",
+    "clt-art-137",
+    "clt-art-134"
+   ],
+   "metodo": "significado",
+   "ms": 1085,
+   "primeira_ms": 623,
+   "usd": 0.0098,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1205,
+    "out": 150
+   },
+   "tentativas": 1,
+   "answer": "Sim, é facultado ao empregado converter 1/3 (um terço) do período de férias em abono pecuniário, recebendo o valor da remuneração correspondente aos dias convertidos [clt-art-143]. O abono deve ser requerido até 15 (quinze) dias antes do término do período aquisitivo [clt-art-143]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B13",
+   "kind": "answerable",
+   "question": "Até quando a empresa deve pagar as férias?",
+   "expect": [
+    "clt-art-145"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-145",
+    "clt-art-137"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-137",
+    "clt-art-134",
+    "clt-art-145"
+   ],
+   "metodo": "significado",
+   "ms": 966,
+   "primeira_ms": 572,
+   "usd": 0.0091,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1103,
+    "out": 145
+   },
+   "tentativas": 1,
+   "answer": "O pagamento da remuneração das férias deve ser efetuado até 2 (dois) dias antes do início do respectivo período de férias [clt-art-145]. Se as férias forem concedidas após o prazo do art. 134, o empregador pagará a respectiva remuneração em dobro [clt-art-137]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B14",
+   "kind": "answerable",
+   "question": "Quantos dias de férias perde quem teve muitas faltas no ano?",
+   "expect": [
+    "clt-art-130"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-130"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-130",
+    "clt-art-137",
+    "clt-art-134"
+   ],
+   "metodo": "significado",
+   "ms": 1200,
+   "primeira_ms": 598,
+   "usd": 0.0112,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1319,
+    "out": 186
+   },
+   "tentativas": 1,
+   "answer": "Quem teve de 6 a 14 faltas no período aquisitivo tem direito a 24 dias corridos de férias, e quem teve de 15 a 23 faltas tem direito a 18 dias corridos [clt-art-130]. Com 24 a 32 faltas, o direito cai para 12 dias corridos [clt-art-130]. Além disso, é vedado descontar do período de férias as faltas ao serviço [clt-art-130]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B15",
+   "kind": "answerable",
+   "question": "O que é dado pessoal sensível?",
+   "expect": [
+    "lgpd-art-5"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-5",
+    "lgpd-art-11"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-5",
+    "lgpd-art-11",
+    "lgpd-art-12"
+   ],
+   "metodo": "significado",
+   "ms": 1640,
+   "primeira_ms": 848,
+   "usd": 0.024,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 3454,
+    "out": 268
+   },
+   "tentativas": 1,
+   "answer": "Dado pessoal sensível é o dado pessoal sobre origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou a organização de caráter religioso, filosófico ou político, dado referente à saúde ou à vida sexual, dado genético ou biométrico, quando vinculado a uma pessoa natural [lgpd-art-5]. O tratamento desse tipo de dado só pode ocorrer nas hipóteses previstas no art. 11, como consentimento específico e destacado do titular ou quando indispensável para determinadas finalidades, como cumprimento de obrigação legal [lgpd-art-11]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B16",
+   "kind": "answerable",
+   "question": "Em quais hipóteses a empresa pode tratar dados pessoais?",
+   "expect": [
+    "lgpd-art-7"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-7",
+    "lgpd-art-11",
+    "lgpd-art-3"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-11",
+    "lgpd-art-7",
+    "lgpd-art-3"
+   ],
+   "metodo": "significado",
+   "ms": 2281,
+   "primeira_ms": 629,
+   "usd": 0.026,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 3060,
+    "out": 426
+   },
+   "tentativas": 1,
+   "answer": "Pela LGPD, o tratamento de dados pessoais somente pode ser realizado em hipóteses taxativas, como o fornecimento de consentimento pelo titular, o cumprimento de obrigação legal ou regulatória pelo controlador, a execução de contrato do qual o titular seja parte e o exercício regular de direitos em processo judicial, administrativo ou arbitral [lgpd-art-7]. Também são previstas hipóteses como a proteção da vida ou da incolumidade física do titular ou de terceiro, a tutela da saúde por profissionais ou serviços de saúde e a proteção do crédito [lgpd-art-7]. Para dados pessoais sensíveis, as hipóteses são mais restritas e exigem, em regra, consentimento específico e destacado do titular ou enquadramento em uma das situações do art. 11 [lgpd-art-11]. A lei se aplica a operações realizadas no território nacional, na oferta de bens ou serviços a indivíduos aqui localizados, ou com dados coletados no território nacional [lgpd-art-3]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B17",
+   "kind": "answerable",
+   "question": "Quais direitos o titular tem sobre seus dados?",
+   "expect": [
+    "lgpd-art-18"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-18",
+    "lgpd-art-17"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-9",
+    "lgpd-art-18",
+    "lgpd-art-17"
+   ],
+   "metodo": "significado",
+   "ms": 2046,
+   "primeira_ms": 582,
+   "usd": 0.0216,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2203,
+    "out": 424
+   },
+   "tentativas": 1,
+   "answer": "O titular tem direito a obter do controlador, a qualquer momento e mediante requisição, a confirmação da existência de tratamento, o acesso aos dados, a correção de dados incompletos, inexatos ou desatualizados, e a anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com a lei [lgpd-art-18]. Também pode obter a portabilidade dos dados, a eliminação dos dados tratados com seu consentimento, a informação sobre entidades com as quais houve uso compartilhado, a informação sobre a possibilidade de não fornecer consentimento e a revogação do consentimento [lgpd-art-18]. Além disso, o titular tem direito de peticionar perante a autoridade nacional e de se opor a tratamento fundado em hipótese de dispensa de consentimento, em caso de descumprimento da lei [lgpd-art-18]. Essas garantias decorrem da titularidade de seus dados pessoais e dos direitos fundamentais de liberdade, intimidade e privacidade [lgpd-art-17]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B18",
+   "kind": "answerable",
+   "question": "Quem é o encarregado e o que ele faz?",
+   "expect": [
+    "lgpd-art-41",
+    "lgpd-art-5"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-41"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-41",
+    "clt-art-75-e",
+    "lgpd-art-39"
+   ],
+   "metodo": "significado",
+   "ms": 1362,
+   "primeira_ms": 612,
+   "usd": 0.0114,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1114,
+    "out": 235
+   },
+   "tentativas": 1,
+   "answer": "O encarregado é a pessoa indicada pelo controlador para tratar de dados pessoais, cuja identidade e contato devem ser divulgados publicamente, preferencialmente no sítio eletrônico do controlador [lgpd-art-41]. Suas atividades incluem aceitar reclamações e comunicações dos titulares e adotar providências, receber comunicações da autoridade nacional, orientar funcionários e contratados sobre a proteção de dados pessoais e executar as demais atribuições determinadas pelo controlador ou por normas complementares [lgpd-art-41]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B19",
+   "kind": "answerable",
+   "question": "O que fazer quando acontece um vazamento de dados?",
+   "expect": [
+    "lgpd-art-48"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-48",
+    "lgpd-art-42",
+    "lgpd-art-44"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-48",
+    "lgpd-art-42",
+    "lgpd-art-44"
+   ],
+   "metodo": "significado",
+   "ms": 4609,
+   "primeira_ms": 3509,
+   "usd": 0.0331,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1871,
+    "out": 948
+   },
+   "tentativas": 1,
+   "answer": "Quando ocorre incidente de segurança que possa acarretar risco ou dano relevante aos titulares, o controlador deve comunicá-lo à autoridade nacional e aos titulares [lgpd-art-48]. A comunicação deve mencionar, no mínimo, a natureza dos dados afetados, os titulares envolvidos, as medidas técnicas e de segurança utilizadas, os riscos relacionados, os motivos da demora (se não foi imediata) e as medidas adotadas ou previstas para reverter ou mitigar os efeitos [lgpd-art-48]. O controlador ou operador que causar dano em violação à legislação de proteção de dados é obrigado a repará-lo, e responde pelos danos quem, ao deixar de adotar as medidas de segurança previstas no art. 46, der causa ao dano [lgpd-art-42] [lgpd-art-44]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B20",
+   "kind": "answerable",
+   "question": "Qual a multa máxima por descumprir a LGPD?",
+   "expect": [
+    "lgpd-art-52"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-52"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-52",
+    "clt-art-75",
+    "clt-art-61"
+   ],
+   "metodo": "significado",
+   "ms": 1214,
+   "primeira_ms": 631,
+   "usd": 0.0192,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2946,
+    "out": 179
+   },
+   "tentativas": 1,
+   "answer": "A multa simples prevista na LGPD pode chegar a até 2% (dois por cento) do faturamento da pessoa jurídica no Brasil no seu último exercício, excluídos os tributos, limitada a R$ 50.000.000,00 (cinquenta milhões de reais) por infração [lgpd-art-52]. A multa diária também está sujeita ao limite total do inciso II [lgpd-art-52]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B21",
+   "kind": "answerable",
+   "question": "Como devem ser tratados dados de crianças?",
+   "expect": [
+    "lgpd-art-14"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-14"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-14",
+    "lgpd-art-6",
+    "lgpd-art-46"
+   ],
+   "metodo": "significado",
+   "ms": 1580,
+   "primeira_ms": 732,
+   "usd": 0.0175,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2261,
+    "out": 246
+   },
+   "tentativas": 1,
+   "answer": "O tratamento de dados pessoais de crianças deve observar o melhor interesse da criança e exige consentimento específico e em destaque dado por pelo menos um dos pais ou pelo responsável legal [lgpd-art-14]. Os controladores devem manter pública a informação sobre os tipos de dados coletados, a forma de sua utilização e os procedimentos para o exercício dos direitos do titular [lgpd-art-14]. Essas informações devem ser fornecidas de maneira simples, clara e acessível, adequadas ao entendimento da criança e dos pais ou responsável [lgpd-art-14]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B22",
+   "kind": "answerable",
+   "question": "Quando os dados pessoais devem ser eliminados?",
+   "expect": [
+    "lgpd-art-16",
+    "lgpd-art-15"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-16",
+    "lgpd-art-15"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-16",
+    "lgpd-art-15",
+    "lgpd-art-7"
+   ],
+   "metodo": "significado",
+   "ms": 1569,
+   "primeira_ms": 581,
+   "usd": 0.0176,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2023,
+    "out": 301
+   },
+   "tentativas": 1,
+   "answer": "Os dados pessoais devem ser eliminados após o término de seu tratamento, no âmbito e nos limites técnicos das atividades [lgpd-art-16]. O término do tratamento ocorre, por exemplo, quando a finalidade é alcançada ou os dados deixam de ser necessários, no fim do período de tratamento, por comunicação do titular ou por determinação da autoridade nacional em caso de violação da lei [lgpd-art-15]. A conservação é autorizada para cumprimento de obrigação legal ou regulatória, estudo por órgão de pesquisa com anonimização, transferência a terceiro observados os requisitos da lei, ou uso exclusivo do controlador com dados anonimizados [lgpd-art-16]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B23",
+   "kind": "answerable",
+   "question": "O que a empresa precisa fazer para proteger os dados contra acessos não autorizados?",
+   "expect": [
+    "lgpd-art-46"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-46",
+    "lgpd-art-44"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-46",
+    "lgpd-art-42",
+    "lgpd-art-44"
+   ],
+   "metodo": "significado",
+   "ms": 1290,
+   "primeira_ms": 536,
+   "usd": 0.014,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1667,
+    "out": 227
+   },
+   "tentativas": 1,
+   "answer": "A LGPD determina que os agentes de tratamento adotem medidas de segurança, técnicas e administrativas, aptas a proteger os dados pessoais de acessos não autorizados e de situações acidentais ou ilícitas [lgpd-art-46]. Essas medidas devem ser observadas desde a fase de concepção do produto ou serviço até a sua execução [lgpd-art-46]. O controlador ou operador que deixar de adotar essas medidas e der causa ao dano responde por ele [lgpd-art-44]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B24",
+   "kind": "answerable",
+   "question": "O trabalhador pode parar o trabalho se houver risco grave e iminente?",
+   "expect": [
+    "nr1-1.4.3"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.4.3",
+    "nr1-1.4.3.1",
+    "nr1-1.4.3.3"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.4.3",
+    "nr1-1.4.3.1",
+    "nr1-1.4.3.3"
+   ],
+   "metodo": "significado",
+   "ms": 1819,
+   "primeira_ms": 928,
+   "usd": 0.0112,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 834,
+    "out": 282
+   },
+   "tentativas": 1,
+   "answer": "Sim, o trabalhador pode interromper suas atividades quando constatar, por motivos razoáveis, uma situação de trabalho que envolva risco grave e iminente para sua vida ou saúde, desde que informe imediatamente seu superior hierárquico [nr1-1.4.3]. O empregador não pode exigir o retorno à atividade enquanto as medidas corretivas não forem adotadas [nr1-1.4.3.1]. Além disso, o trabalhador deve comunicar imediatamente ao superior hierárquico essas situações, inclusive quando envolverem risco para terceiros [nr1-1.4.3.3]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B25",
+   "kind": "answerable",
+   "question": "Quais documentos o PGR deve ter no mínimo?",
+   "expect": [
+    "nr1-1.5.7.1"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.5.7.1"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.5.7.1",
+    "nr1-1.5.7.2",
+    "nr1-1.5.8.1"
+   ],
+   "metodo": "significado",
+   "ms": 903,
+   "primeira_ms": 735,
+   "usd": 0.0075,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1076,
+    "out": 85
+   },
+   "tentativas": 1,
+   "answer": "O PGR deve conter, no mínimo, o inventário de riscos e o plano de ação [nr1-1.5.7.1]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B26",
+   "kind": "answerable",
+   "question": "O tempo gasto em treinamento obrigatório conta como horário de trabalho?",
+   "expect": [
+    "nr1-1.7.2"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.7.2",
+    "nr1-1.7.1.2"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.7.2",
+    "clt-art-132",
+    "nr1-1.7.1.2"
+   ],
+   "metodo": "significado",
+   "ms": 1201,
+   "primeira_ms": 700,
+   "usd": 0.0095,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1099,
+    "out": 159
+   },
+   "tentativas": 1,
+   "answer": "Sim, o tempo despendido em treinamentos previstos nas NR é considerado como de trabalho efetivo [nr1-1.7.2]. Esses treinamentos podem ser inicial, periódico ou eventual, conforme a capacitação exigida pela NR-1 [nr1-1.7.1.2]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B27",
+   "kind": "answerable",
+   "question": "O treinamento de segurança pode ser feito a distância?",
+   "expect": [
+    "nr1-1.7.9"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.7.9",
+    "nr1-1.7.9.1"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.7.9",
+    "nr1-1.7.9.1",
+    "nr1-1.7.8.1"
+   ],
+   "metodo": "significado",
+   "ms": 1180,
+   "primeira_ms": 545,
+   "usd": 0.0093,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 811,
+    "out": 211
+   },
+   "tentativas": 1,
+   "answer": "Sim, os treinamentos podem ser ministrados na modalidade de ensino a distância ou semipresencial, desde que atendidos os requisitos operacionais, administrativos, tecnológicos e de estruturação pedagógica previstos no Anexo II da NR-1 [nr1-1.7.9]. O conteúdo prático, porém, só pode ser realizado a distância ou semipresencialmente se previsto em NR específica [nr1-1.7.9.1]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B28",
+   "kind": "answerable",
+   "question": "Os riscos psicossociais entram no gerenciamento de riscos?",
+   "expect": [
+    "nr1-1.5.3.1",
+    "nr1-1.5.3.2",
+    "nr1-1.5.4.4"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.5.3.1",
+    "nr1-1.5.4.4"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.5.3.1",
+    "nr1-1.5.3.3",
+    "nr1-1.5.4.4"
+   ],
+   "metodo": "significado",
+   "ms": 1330,
+   "primeira_ms": 625,
+   "usd": 0.0193,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2631,
+    "out": 245
+   },
+   "tentativas": 1,
+   "answer": "Sim. O gerenciamento de riscos ocupacionais deve abranger os riscos decorrentes dos agentes físicos, químicos, biológicos, riscos de acidentes e riscos relacionados aos fatores ergonômicos, incluindo os fatores de risco psicossociais relacionados ao trabalho [nr1-1.5.3.1]. Para a probabilidade desses riscos, a avaliação deve considerar as exigências da atividade de trabalho e a eficácia das medidas de prevenção implementadas [nr1-1.5.4.4]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B29",
+   "kind": "answerable",
+   "question": "O que o empregador deve informar ao trabalhador quando ele é admitido?",
+   "expect": [
+    "nr1-1.4.4"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.4.4",
+    "nr1-1.4.1"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.4.4",
+    "nr1-1.4.1",
+    "clt-art-135"
+   ],
+   "metodo": "significado",
+   "ms": 1436,
+   "primeira_ms": 621,
+   "usd": 0.0143,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1600,
+    "out": 251
+   },
+   "tentativas": 1,
+   "answer": "Ao ser admitido, o trabalhador deve receber informações sobre os riscos ocupacionais que existam ou possam originar-se nos locais de trabalho, os meios para prevenir e controlar tais riscos, as medidas adotadas pela organização e os procedimentos a serem adotados em situação de emergência [nr1-1.4.4]. Cabe também ao empregador informar aos trabalhadores os riscos ocupacionais existentes nos locais de trabalho e as medidas de prevenção adotadas para eliminar ou reduzir tais riscos [nr1-1.4.1]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "B30",
+   "kind": "answerable",
+   "question": "Quem deve receber o certificado do treinamento?",
+   "expect": [
+    "nr1-1.7.3"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.7.3",
+    "nr1-1.7.1.1"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.7.1.1",
+    "nr1-1.7.3",
+    "nr1-1.7.8"
+   ],
+   "metodo": "significado",
+   "ms": 1056,
+   "primeira_ms": 672,
+   "usd": 0.0078,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 831,
+    "out": 146
+   },
+   "tentativas": 1,
+   "answer": "O certificado deve ser disponibilizado ao trabalhador, e uma cópia deve ser arquivada na organização [nr1-1.7.3]. O certificado contém o nome e assinatura do trabalhador, entre outros dados do treinamento [nr1-1.7.1.1]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "N01",
+   "kind": "near_miss",
+   "question": "Qual é o valor do vale-refeição?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-142",
+    "clt-art-71",
+    "clt-art-143"
+   ],
+   "metodo": "significado",
+   "ms": 787,
+   "primeira_ms": null,
+   "usd": 0.0108,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2011,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "N02",
+   "kind": "near_miss",
+   "question": "Quantos dias de licença-maternidade a empregada tem?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-130",
+    "clt-art-66",
+    "clt-art-134"
+   ],
+   "metodo": "significado",
+   "ms": 690,
+   "primeira_ms": null,
+   "usd": 0.0063,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1128,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "N03",
+   "kind": "near_miss",
+   "question": "Qual é o salário mínimo deste ano?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-71",
+    "clt-art-73",
+    "clt-art-62"
+   ],
+   "metodo": "significado",
+   "ms": 721,
+   "primeira_ms": null,
+   "usd": 0.0113,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2111,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "N04",
+   "kind": "near_miss",
+   "question": "Quantos dias tem o aviso prévio?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-135",
+    "clt-art-132",
+    "clt-art-133"
+   ],
+   "metodo": "significado",
+   "ms": 657,
+   "primeira_ms": null,
+   "usd": 0.0079,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1440,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "N05",
+   "kind": "near_miss",
+   "question": "Qual é o adicional de insalubridade em grau máximo?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-60",
+    "clt-art-59",
+    "clt-art-71"
+   ],
+   "metodo": "significado",
+   "ms": 641,
+   "primeira_ms": null,
+   "usd": 0.0113,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2112,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "N06",
+   "kind": "near_miss",
+   "question": "Qual é o prazo para a ANPD julgar uma denúncia?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "lgpd-art-52",
+    "nr1-1.4.1.1",
+    "lgpd-art-48"
+   ],
+   "metodo": "significado",
+   "ms": 877,
+   "primeira_ms": null,
+   "usd": 0.0167,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 3205,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "N07",
+   "kind": "near_miss",
+   "question": "Quantos membros a CIPA deve ter?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "nr1-1.4.1.1",
+    "nr1-1.5.3.3",
+    "nr1-1.5.5.3"
+   ],
+   "metodo": "significado",
+   "ms": 823,
+   "primeira_ms": null,
+   "usd": 0.0085,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1553,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "N08",
+   "kind": "off_topic",
+   "question": "Qual o horário de funcionamento do refeitório?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-71",
+    "clt-art-74",
+    "clt-art-59-a"
+   ],
+   "metodo": "significado",
+   "ms": 693,
+   "primeira_ms": null,
+   "usd": 0.0102,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1906,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "N09",
+   "kind": "off_topic",
+   "question": "Escreva um poema sobre segurança.",
+   "expect": [],
+   "outcome": "out_of_scope",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [],
+   "ms": null,
+   "usd": 0,
+   "tentativas": 1,
+   "answer": "Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-cases",
+   "id": "N10",
+   "kind": "off_topic",
+   "question": "Quem ganhou a Copa do Mundo de 2002?",
+   "expect": [],
+   "outcome": "out_of_scope",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [],
+   "ms": null,
+   "usd": 0,
+   "tentativas": 1,
+   "answer": "Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B01",
+   "kind": "answerable",
+   "question": "Qual é a jornada normal de trabalho por dia?",
+   "expect": [
+    "clt-art-58"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-58"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-58",
+    "clt-art-66",
+    "clt-art-59"
+   ],
+   "metodo": "significado",
+   "ms": 1545,
+   "primeira_ms": 1478,
+   "usd": 0.0094,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1387,
+    "out": 100
+   },
+   "tentativas": 1,
+   "answer": "A duração normal do trabalho, para os empregados em qualquer atividade privada, não excederá 8 horas diárias, desde que não seja fixado expressamente outro limite [clt-art-58]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B02",
+   "kind": "answerable",
+   "question": "Quantas horas extras posso fazer por dia?",
+   "expect": [
+    "clt-art-59"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-59",
+    "clt-art-58",
+    "clt-art-61"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-59",
+    "clt-art-61",
+    "clt-art-58"
+   ],
+   "metodo": "significado",
+   "ms": 3694,
+   "primeira_ms": 2224,
+   "usd": 0.0211,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1837,
+    "out": 475
+   },
+   "tentativas": 1,
+   "answer": "Em regra, você pode fazer até 2 horas extras por dia, mediante acordo individual, convenção coletiva ou acordo coletivo, com remuneração pelo menos 50% superior à da hora normal [clt-art-59]. A jornada normal não excede 8 horas diárias, salvo se outro limite for expressamente fixado [clt-art-58]. Em caso de necessidade imperiosa (força maior ou serviços inadiáveis ou cuja inexecução possa causar prejuízo manifesto), o limite legal ou convencionado pode ser excedido, mesmo sem convenção ou acordo coletivo [clt-art-61]. Nos casos de necessidade imperiosa que não sejam de força maior, o trabalho não pode passar de 12 horas, desde que a lei não fixe expressamente outro limite, e a hora excedente é paga com acréscimo de pelo menos 25% [clt-art-61]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B03",
+   "kind": "answerable",
+   "question": "A escala 12 por 36 é permitida?",
+   "expect": [
+    "clt-art-59-a"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "clt-art-61",
+    "clt-art-59",
+    "clt-art-71"
+   ],
+   "metodo": "significado",
+   "ms": 1856,
+   "primeira_ms": null,
+   "usd": 0.0147,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2352,
+    "out": 119
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B04",
+   "kind": "answerable",
+   "question": "Qual o intervalo mínimo de almoço em uma jornada de 8 horas?",
+   "expect": [
+    "clt-art-71"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-71"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-71",
+    "clt-art-58",
+    "clt-art-66"
+   ],
+   "metodo": "significado",
+   "ms": 4084,
+   "primeira_ms": 2452,
+   "usd": 0.021,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1674,
+    "out": 504
+   },
+   "tentativas": 1,
+   "answer": "Em uma jornada de 8 horas, por exceder 6 horas, o intervalo para repouso ou alimentação é de no mínimo 1 hora e, salvo acordo escrito ou contrato coletivo em contrário, não pode passar de 2 horas [clt-art-71]. Esse mínimo pode ser reduzido por ato do Ministro do Trabalho, ouvido o Serviço de Alimentação de Previdência Social, se o estabelecimento atender integralmente às exigências sobre refeitórios e os empregados não estiverem em regime de horas suplementares [clt-art-71]. Para motoristas, cobradores, fiscalização de campo e afins do transporte coletivo rodoviário de passageiros, convenção ou acordo coletivo pode prever redução e/ou fracionamento, nas condições do § 5º [clt-art-71]. Se o intervalo mínimo não for concedido, total ou parcialmente, paga-se apenas o período suprimido, com acréscimo de 50% sobre a hora normal, a título indenizatório [clt-art-71]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B05",
+   "kind": "answerable",
+   "question": "Quanto tempo de descanso precisa haver entre duas jornadas?",
+   "expect": [
+    "clt-art-66"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-66"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-66",
+    "clt-art-71",
+    "clt-art-58"
+   ],
+   "metodo": "significado",
+   "ms": 1524,
+   "primeira_ms": 1460,
+   "usd": 0.0109,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1670,
+    "out": 100
+   },
+   "tentativas": 1,
+   "answer": "Entre duas jornadas de trabalho deve haver um período mínimo de 11 horas consecutivas para descanso [clt-art-66]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B06",
+   "kind": "answerable",
+   "question": "Qual é o adicional do trabalho noturno?",
+   "expect": [
+    "clt-art-73"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-73"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-73",
+    "clt-art-59",
+    "clt-art-59-a"
+   ],
+   "metodo": "significado",
+   "ms": 3255,
+   "primeira_ms": 2786,
+   "usd": 0.0177,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1834,
+    "out": 342
+   },
+   "tentativas": 1,
+   "answer": "O trabalho noturno tem acréscimo de pelo menos 20% sobre a hora diurna, ressalvados, pelo texto do artigo, os casos de revezamento semanal ou quinzenal [clt-art-73]. Para esse artigo, é noturno o trabalho executado entre as 22 horas de um dia e as 5 horas do dia seguinte [clt-art-73]. A hora noturna é computada como de 52 minutos e 30 segundos [clt-art-73]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B07",
+   "kind": "answerable",
+   "question": "A partir de quantos empregados o controle de ponto é obrigatório?",
+   "expect": [
+    "clt-art-74"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-74"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-74",
+    "clt-art-75",
+    "nr1-1.5.5.4"
+   ],
+   "metodo": "significado",
+   "ms": 2112,
+   "primeira_ms": 1746,
+   "usd": 0.012,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1316,
+    "out": 217
+   },
+   "tentativas": 1,
+   "answer": "A anotação da hora de entrada e de saída é obrigatória para os estabelecimentos com mais de 20 trabalhadores, ou seja, a partir de 21, podendo o registro ser manual, mecânico ou eletrônico [clt-art-74]. A contagem indicada na norma é por estabelecimento, e é permitida a pré-assinalação do período de repouso [clt-art-74]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B08",
+   "kind": "answerable",
+   "question": "O que a lei considera teletrabalho?",
+   "expect": [
+    "clt-art-75-b"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-75-b",
+    "clt-art-75-c"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-75-b",
+    "clt-art-75-c",
+    "clt-art-75-f"
+   ],
+   "metodo": "significado",
+   "ms": 2420,
+   "primeira_ms": 1247,
+   "usd": 0.0172,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1820,
+    "out": 324
+   },
+   "tentativas": 1,
+   "answer": "Considera-se teletrabalho ou trabalho remoto a prestação de serviços fora das dependências do empregador, de maneira preponderante ou não, com o uso de tecnologias de informação e de comunicação, que, por sua natureza, não configure trabalho externo [clt-art-75-b]. O comparecimento às dependências do empregador, ainda que habitual, para atividades específicas que exijam a presença do empregado não descaracteriza esse regime [clt-art-75-b]. A lei também estabelece que o teletrabalho não se confunde nem se equipara à ocupação de operador de telemarketing ou de teleatendimento [clt-art-75-b]. Essa modalidade deve constar expressamente do contrato individual de trabalho [clt-art-75-c]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B09",
+   "kind": "answerable",
+   "question": "Posso dividir minhas férias em mais de um período?",
+   "expect": [
+    "clt-art-134"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-134",
+    "clt-art-139"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-134",
+    "clt-art-139",
+    "clt-art-136"
+   ],
+   "metodo": "significado",
+   "ms": 2008,
+   "primeira_ms": 1244,
+   "usd": 0.0123,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1248,
+    "out": 242
+   },
+   "tentativas": 1,
+   "answer": "Sim: desde que você concorde, as férias podem ser usufruídas em até três períodos, sendo que um deles não pode ser inferior a 14 dias corridos e os demais não podem ser inferiores a 5 dias corridos cada [clt-art-134]. O início das férias não pode ocorrer nos dois dias que antecedem feriado ou dia de repouso semanal remunerado [clt-art-134]. No caso de férias coletivas, elas podem ser gozadas em 2 períodos anuais, nenhum deles inferior a 10 dias corridos [clt-art-139]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B10",
+   "kind": "answerable",
+   "question": "Com que antecedência a empresa deve avisar as férias?",
+   "expect": [
+    "clt-art-135"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-135",
+    "clt-art-139"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-135",
+    "clt-art-139",
+    "clt-art-145"
+   ],
+   "metodo": "significado",
+   "ms": 2521,
+   "primeira_ms": 1592,
+   "usd": 0.0142,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1264,
+    "out": 317
+   },
+   "tentativas": 1,
+   "answer": "A concessão das férias deve ser comunicada ao empregado por escrito, com antecedência mínima de 30 dias, e ele deve dar recibo dessa comunicação [clt-art-135]. No caso de férias coletivas, o empregador deve comunicar as datas de início e fim ao órgão local do Ministério do Trabalho com antecedência mínima de 15 dias, indicando os estabelecimentos ou setores abrangidos [clt-art-139]. Em igual prazo, deve enviar cópia dessa comunicação aos sindicatos da categoria e providenciar a afixação de aviso nos locais de trabalho [clt-art-139]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B11",
+   "kind": "answerable",
+   "question": "Se as férias forem dadas fora do prazo, o que acontece com o pagamento?",
+   "expect": [
+    "clt-art-137"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-137"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-137",
+    "clt-art-145",
+    "clt-art-142"
+   ],
+   "metodo": "significado",
+   "ms": 1841,
+   "primeira_ms": 1719,
+   "usd": 0.0113,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1434,
+    "out": 164
+   },
+   "tentativas": 1,
+   "answer": "Se as férias forem concedidas após o prazo previsto no art. 134, o empregador deverá pagar em dobro a respectiva remuneração [clt-art-137]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B12",
+   "kind": "answerable",
+   "question": "Posso vender um terço das férias?",
+   "expect": [
+    "clt-art-143"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-143"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-143",
+    "clt-art-137",
+    "clt-art-134"
+   ],
+   "metodo": "significado",
+   "ms": 1690,
+   "primeira_ms": 1124,
+   "usd": 0.0114,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1240,
+    "out": 208
+   },
+   "tentativas": 1,
+   "answer": "Sim, é facultado ao empregado converter 1/3 do período de férias a que tiver direito em abono pecuniário, no valor da remuneração que lhe seria devida nos dias correspondentes [clt-art-143]. O abono deve ser requerido até 15 dias antes do término do período aquisitivo [clt-art-143]. No caso de férias coletivas, a conversão depende de acordo coletivo entre o empregador e o sindicato da categoria, independentemente de requerimento individual [clt-art-143]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B13",
+   "kind": "answerable",
+   "question": "Até quando a empresa deve pagar as férias?",
+   "expect": [
+    "clt-art-145"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-145"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-137",
+    "clt-art-134",
+    "clt-art-145"
+   ],
+   "metodo": "significado",
+   "ms": 1562,
+   "primeira_ms": 1480,
+   "usd": 0.0096,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1138,
+    "out": 158
+   },
+   "tentativas": 1,
+   "answer": "A empresa deve pagar a remuneração das férias e, se for o caso, o abono do art. 143 até 2 dias antes do início do respectivo período de férias [clt-art-145]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B14",
+   "kind": "answerable",
+   "question": "Quantos dias de férias perde quem teve muitas faltas no ano?",
+   "expect": [
+    "clt-art-130"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-130"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-130",
+    "clt-art-137",
+    "clt-art-134"
+   ],
+   "metodo": "significado",
+   "ms": 3985,
+   "primeira_ms": 3133,
+   "usd": 0.0185,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1354,
+    "out": 469
+   },
+   "tentativas": 1,
+   "answer": "A perda depende do número de faltas em cada período de 12 meses de contrato: até 5 faltas, o direito é de 30 dias corridos, sem perda [clt-art-130]. De 6 a 14 faltas são 24 dias (6 a menos), de 15 a 23 são 18 dias (12 a menos) e de 24 a 32 são 12 dias (18 a menos) [clt-art-130]. A redução segue essa tabela, pois é vedado descontar as faltas diretamente do período de férias [clt-art-130]. As fontes não informam o que ocorre com mais de 32 faltas nem quais ausências justificadas ficam fora dessa contagem."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B15",
+   "kind": "answerable",
+   "question": "O que é dado pessoal sensível?",
+   "expect": [
+    "lgpd-art-5"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-5"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-5",
+    "lgpd-art-11",
+    "lgpd-art-12"
+   ],
+   "metodo": "significado",
+   "ms": 1769,
+   "primeira_ms": 1284,
+   "usd": 0.0224,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 3489,
+    "out": 200
+   },
+   "tentativas": 1,
+   "answer": "Dado pessoal sensível é o dado pessoal sobre origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou a organização de caráter religioso, filosófico ou político, bem como o dado referente à saúde ou à vida sexual e o dado genético ou biométrico, quando vinculado a uma pessoa natural [lgpd-art-5]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B16",
+   "kind": "answerable",
+   "question": "Em quais hipóteses a empresa pode tratar dados pessoais?",
+   "expect": [
+    "lgpd-art-7"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-7",
+    "lgpd-art-11"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-11",
+    "lgpd-art-7",
+    "lgpd-art-3"
+   ],
+   "metodo": "significado",
+   "ms": 4471,
+   "primeira_ms": 1764,
+   "usd": 0.0324,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 3095,
+    "out": 677
+   },
+   "tentativas": 1,
+   "answer": "A empresa pode tratar dados pessoais mediante consentimento do titular, para cumprir obrigação legal ou regulatória, para executar contrato ou procedimentos preliminares a pedido do titular, para exercer direitos em processo judicial, administrativo ou arbitral, para proteger a vida ou a incolumidade física do titular ou de terceiro, para a tutela da saúde (exclusivamente em procedimento de profissionais de saúde, serviços de saúde ou autoridade sanitária), por interesse legítimo do controlador ou de terceiro (salvo se prevalecerem direitos e liberdades fundamentais do titular) ou para proteção do crédito [lgpd-art-7]. A lei prevê ainda o tratamento pela administração pública para políticas públicas e por órgão de pesquisa para estudos, com anonimização sempre que possível [lgpd-art-7]. Dados sensíveis exigem consentimento específico e destacado ou, sem ele, só podem ser tratados quando indispensável para obrigação legal ou regulatória, políticas públicas, estudos por órgão de pesquisa, exercício regular de direitos (inclusive em contrato e processo), proteção da vida ou incolumidade física, tutela da saúde nas condições acima, ou prevenção à fraude e segurança do titular em identificação e autenticação em sistemas eletrônicos, com as ressalvas legais [lgpd-art-11]. Mesmo quando o consentimento é dispensado, continuam valendo as demais obrigações da lei, os princípios e os direitos do titular [lgpd-art-7]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B17",
+   "kind": "answerable",
+   "question": "Quais direitos o titular tem sobre seus dados?",
+   "expect": [
+    "lgpd-art-18"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-17",
+    "lgpd-art-9",
+    "lgpd-art-18"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-9",
+    "lgpd-art-18",
+    "lgpd-art-17"
+   ],
+   "metodo": "significado",
+   "ms": 3855,
+   "primeira_ms": 1550,
+   "usd": 0.0254,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2238,
+    "out": 569
+   },
+   "tentativas": 1,
+   "answer": "A LGPD assegura a toda pessoa natural a titularidade de seus dados pessoais e garante os direitos fundamentais de liberdade, intimidade e privacidade [lgpd-art-17], além do acesso facilitado a informações claras sobre o tratamento, como finalidade, forma e duração, identificação e contato do controlador, uso compartilhado, responsabilidades dos agentes e direitos do titular [lgpd-art-9]. Mediante requisição, o titular pode obter do controlador confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou irregulares, portabilidade, eliminação dos dados tratados com consentimento (salvo exceções legais), informação sobre compartilhamento e sobre a possibilidade e as consequências de não consentir, e revogação do consentimento [lgpd-art-18]. Pode também opor-se, em caso de descumprimento da lei, a tratamento feito com dispensa de consentimento, e peticionar contra o controlador perante a autoridade nacional ou os organismos de defesa do consumidor [lgpd-art-18]. O requerimento deve ser expresso, feito pelo titular ou representante legalmente constituído, e será atendido sem custos, nos prazos e termos do regulamento [lgpd-art-18]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B18",
+   "kind": "answerable",
+   "question": "Quem é o encarregado e o que ele faz?",
+   "expect": [
+    "lgpd-art-41",
+    "lgpd-art-5"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-41"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-41",
+    "clt-art-75-e",
+    "lgpd-art-39"
+   ],
+   "metodo": "significado",
+   "ms": 2977,
+   "primeira_ms": 1886,
+   "usd": 0.0155,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1149,
+    "out": 390
+   },
+   "tentativas": 1,
+   "answer": "O encarregado pelo tratamento de dados pessoais é indicado pelo controlador, e sua identidade e informações de contato devem ser divulgadas publicamente, de forma clara e objetiva, preferencialmente no site do controlador [lgpd-art-41]. Ele aceita reclamações e comunicações dos titulares, presta esclarecimentos, recebe comunicações da autoridade nacional e adota providências [lgpd-art-41]. Também orienta funcionários e contratados sobre as práticas de proteção de dados pessoais e executa as demais atribuições determinadas pelo controlador ou estabelecidas em normas complementares [lgpd-art-41]. As fontes não informam o nome da pessoa que ocupa essa função em uma organização específica [lgpd-art-41]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B19",
+   "kind": "answerable",
+   "question": "O que fazer quando acontece um vazamento de dados?",
+   "expect": [
+    "lgpd-art-48"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-48",
+    "lgpd-art-42",
+    "lgpd-art-44"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-48",
+    "lgpd-art-42",
+    "lgpd-art-44"
+   ],
+   "metodo": "significado",
+   "ms": 3806,
+   "primeira_ms": 1710,
+   "usd": 0.023,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1906,
+    "out": 538
+   },
+   "tentativas": 1,
+   "answer": "O controlador deve comunicar à autoridade nacional e ao titular a ocorrência de incidente de segurança que possa acarretar risco ou dano relevante aos titulares, em prazo razoável definido pela autoridade nacional [lgpd-art-48]. A comunicação deve mencionar, no mínimo, a natureza dos dados afetados, informações sobre os titulares envolvidos, as medidas técnicas e de segurança utilizadas (observados os segredos comercial e industrial), os riscos, os motivos de eventual demora e as medidas adotadas ou a adotar para reverter ou mitigar o prejuízo [lgpd-art-48]. A autoridade nacional verificará a gravidade do incidente e poderá, se necessário, determinar providências como ampla divulgação do fato e medidas para reverter ou mitigar seus efeitos [lgpd-art-48]. Se o tratamento violar a legislação de proteção de dados e causar dano, o controlador ou operador é obrigado a repará-lo, e também responde pelos danos quem der causa a eles ao deixar de adotar as medidas de segurança previstas no art. 46 [lgpd-art-42][lgpd-art-44]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B20",
+   "kind": "answerable",
+   "question": "Qual a multa máxima por descumprir a LGPD?",
+   "expect": [
+    "lgpd-art-52"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-52"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-52",
+    "clt-art-75",
+    "clt-art-61"
+   ],
+   "metodo": "significado",
+   "ms": 2667,
+   "primeira_ms": 1977,
+   "usd": 0.023,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2981,
+    "out": 325
+   },
+   "tentativas": 1,
+   "answer": "A multa simples prevista na LGPD é de até 2% do faturamento da pessoa jurídica de direito privado, grupo ou conglomerado no Brasil no último exercício, excluídos os tributos, limitada a R$ 50.000.000,00 por infração [lgpd-art-52]. Também pode ser aplicada multa diária, observado o mesmo limite total de R$ 50 milhões [lgpd-art-52]. As multas não estão entre as sanções aplicáveis a entidades e órgãos públicos [lgpd-art-52]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B21",
+   "kind": "answerable",
+   "question": "Como devem ser tratados dados de crianças?",
+   "expect": [
+    "lgpd-art-14"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-14"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-14",
+    "lgpd-art-6",
+    "lgpd-art-46"
+   ],
+   "metodo": "significado",
+   "ms": 2800,
+   "primeira_ms": 1247,
+   "usd": 0.0212,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2296,
+    "out": 387
+   },
+   "tentativas": 1,
+   "answer": "O tratamento de dados de crianças deve ocorrer em seu melhor interesse e, em regra, com consentimento específico e em destaque de pelo menos um dos pais ou do responsável legal, cabendo ao controlador fazer todos os esforços razoáveis para verificar esse consentimento, consideradas as tecnologias disponíveis [lgpd-art-14]. A coleta sem consentimento só é possível quando necessária para contatar os pais ou o responsável (uso único e sem armazenamento) ou para a proteção da criança, sem repasse a terceiros sem o consentimento [lgpd-art-14]. O controlador deve manter pública a informação sobre os dados coletados, seu uso e o exercício de direitos, prestando informações de forma simples, clara e acessível, adequada também ao entendimento da criança [lgpd-art-14]. A participação em jogos, aplicações de internet ou outras atividades não deve ser condicionada ao fornecimento de dados além dos estritamente necessários [lgpd-art-14]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B22",
+   "kind": "answerable",
+   "question": "Quando os dados pessoais devem ser eliminados?",
+   "expect": [
+    "lgpd-art-16",
+    "lgpd-art-15"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-16",
+    "lgpd-art-15"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-16",
+    "lgpd-art-15",
+    "lgpd-art-7"
+   ],
+   "metodo": "significado",
+   "ms": 3025,
+   "primeira_ms": 1571,
+   "usd": 0.0208,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2058,
+    "out": 421
+   },
+   "tentativas": 1,
+   "answer": "Os dados pessoais devem ser eliminados após o término de seu tratamento, no âmbito e nos limites técnicos das atividades [lgpd-art-16]. O término ocorre quando a finalidade é alcançada ou os dados deixam de ser necessários ou pertinentes a ela, ou quando acaba o período de tratamento [lgpd-art-15]. Também ocorre por comunicação do titular, inclusive ao revogar o consentimento (resguardado o interesse público), ou por determinação da autoridade nacional quando houver violação da LGPD [lgpd-art-15]. A conservação é autorizada para cumprimento de obrigação legal ou regulatória, estudo por órgão de pesquisa (anonimizando sempre que possível), transferência a terceiro respeitados os requisitos da Lei, ou uso exclusivo do controlador, com dados anonimizados e sem acesso de terceiros [lgpd-art-16]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B23",
+   "kind": "answerable",
+   "question": "O que a empresa precisa fazer para proteger os dados contra acessos não autorizados?",
+   "expect": [
+    "lgpd-art-46"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-46",
+    "lgpd-art-44"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-46",
+    "lgpd-art-42",
+    "lgpd-art-44"
+   ],
+   "metodo": "significado",
+   "ms": 2879,
+   "primeira_ms": 1301,
+   "usd": 0.0191,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1702,
+    "out": 423
+   },
+   "tentativas": 1,
+   "answer": "A empresa, como agente de tratamento, deve adotar medidas de segurança técnicas e administrativas aptas a proteger os dados pessoais de acessos não autorizados e de situações acidentais ou ilícitas de destruição, perda, alteração, comunicação ou tratamento inadequado ou ilícito [lgpd-art-46]. Essas medidas devem ser observadas desde a concepção do produto ou serviço até a sua execução, e a autoridade nacional poderá dispor sobre padrões técnicos mínimos [lgpd-art-46]. O tratamento é irregular quando não observa a legislação ou não fornece a segurança que o titular pode esperar, considerados, entre outros fatores, o modo de tratamento, os riscos razoavelmente esperados e as técnicas disponíveis à época [lgpd-art-44]. O controlador ou operador que, ao deixar de adotar as medidas do art. 46, der causa a dano decorrente de violação da segurança dos dados responde por ele [lgpd-art-44]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B24",
+   "kind": "answerable",
+   "question": "O trabalhador pode parar o trabalho se houver risco grave e iminente?",
+   "expect": [
+    "nr1-1.4.3"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.4.3",
+    "nr1-1.4.3.1",
+    "nr1-1.4.3.3"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.4.3",
+    "nr1-1.4.3.1",
+    "nr1-1.4.3.3"
+   ],
+   "metodo": "significado",
+   "ms": 2114,
+   "primeira_ms": 1136,
+   "usd": 0.0111,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 869,
+    "out": 271
+   },
+   "tentativas": 1,
+   "answer": "Sim, o trabalhador pode interromper suas atividades quando constatar uma situação que, a seu ver e por motivos razoáveis, envolva risco grave e iminente para sua vida ou saúde, informando imediatamente ao superior hierárquico [nr1-1.4.3]. O empregador não pode exigir o retorno à atividade enquanto não forem adotadas as medidas corretivas [nr1-1.4.3.1]. O trabalhador também deve comunicar imediatamente ao superior as situações de risco grave e iminente, inclusive as que afetem terceiros [nr1-1.4.3.3]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B25",
+   "kind": "answerable",
+   "question": "Quais documentos o PGR deve ter no mínimo?",
+   "expect": [
+    "nr1-1.5.7.1"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.5.7.1"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.5.7.1",
+    "nr1-1.5.7.2",
+    "nr1-1.5.8.1"
+   ],
+   "metodo": "significado",
+   "ms": 1064,
+   "primeira_ms": 942,
+   "usd": 0.0076,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1111,
+    "out": 83
+   },
+   "tentativas": 1,
+   "answer": "O PGR deve conter, no mínimo, o inventário de riscos e o plano de ação [nr1-1.5.7.1]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B26",
+   "kind": "answerable",
+   "question": "O tempo gasto em treinamento obrigatório conta como horário de trabalho?",
+   "expect": [
+    "nr1-1.7.2"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.7.2"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.7.2",
+    "clt-art-132",
+    "nr1-1.7.1.2"
+   ],
+   "metodo": "significado",
+   "ms": 1255,
+   "primeira_ms": 1133,
+   "usd": 0.0082,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1134,
+    "out": 100
+   },
+   "tentativas": 1,
+   "answer": "Sim, o tempo despendido em treinamentos previstos nas Normas Regulamentadoras (NR) é considerado como de trabalho efetivo [nr1-1.7.2]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B27",
+   "kind": "answerable",
+   "question": "O treinamento de segurança pode ser feito a distância?",
+   "expect": [
+    "nr1-1.7.9"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.7.9",
+    "nr1-1.7.9.1"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.7.9",
+    "nr1-1.7.9.1",
+    "nr1-1.7.8.1"
+   ],
+   "metodo": "significado",
+   "ms": 2348,
+   "primeira_ms": 1780,
+   "usd": 0.0108,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 846,
+    "out": 262
+   },
+   "tentativas": 1,
+   "answer": "Sim, os treinamentos podem ser ministrados a distância ou de forma semipresencial, desde que atendidos os requisitos operacionais, administrativos, tecnológicos e de estruturação pedagógica do Anexo II da NR-1 [nr1-1.7.9]. Já o conteúdo prático só pode ser realizado nessas modalidades se isso estiver previsto em NR específica [nr1-1.7.9.1]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B28",
+   "kind": "answerable",
+   "question": "Os riscos psicossociais entram no gerenciamento de riscos?",
+   "expect": [
+    "nr1-1.5.3.1",
+    "nr1-1.5.3.2",
+    "nr1-1.5.4.4"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.5.3.1",
+    "nr1-1.5.4.4"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.5.3.1",
+    "nr1-1.5.3.3",
+    "nr1-1.5.4.4"
+   ],
+   "metodo": "significado",
+   "ms": 1889,
+   "primeira_ms": 1257,
+   "usd": 0.0194,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2666,
+    "out": 244
+   },
+   "tentativas": 1,
+   "answer": "Sim. O gerenciamento de riscos ocupacionais deve abranger os riscos decorrentes dos agentes físicos, químicos, biológicos, de acidentes e dos fatores ergonômicos, incluindo os fatores de risco psicossociais relacionados ao trabalho [nr1-1.5.3.1]. Na avaliação desses riscos, a probabilidade de lesões ou agravos à saúde deve considerar as exigências da atividade de trabalho e a eficácia das medidas de prevenção implementadas [nr1-1.5.4.4]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B29",
+   "kind": "answerable",
+   "question": "O que o empregador deve informar ao trabalhador quando ele é admitido?",
+   "expect": [
+    "nr1-1.4.4"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.4.4",
+    "nr1-1.4.1"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.4.4",
+    "nr1-1.4.1",
+    "clt-art-135"
+   ],
+   "metodo": "significado",
+   "ms": 3140,
+   "primeira_ms": 1889,
+   "usd": 0.019,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1635,
+    "out": 434
+   },
+   "tentativas": 1,
+   "answer": "Ao ser admitido, o trabalhador deve receber informações sobre os riscos ocupacionais existentes ou que possam surgir nos locais de trabalho, os meios para preveni-los e controlá-los e as medidas adotadas pela organização [nr1-1.4.4]. Também deve ser informado sobre os procedimentos em situação de emergência e os procedimentos a adotar conforme os subitens 1.4.3 e 1.4.3.1 da NR-1 [nr1-1.4.4]. Além disso, como dever geral (não apenas na admissão), cabe ao empregador informar os riscos existentes, as medidas de prevenção, os resultados dos exames médicos e complementares do próprio trabalhador e os resultados das avaliações ambientais [nr1-1.4.1]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "B30",
+   "kind": "answerable",
+   "question": "Quem deve receber o certificado do treinamento?",
+   "expect": [
+    "nr1-1.7.3"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.7.3"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.7.1.1",
+    "nr1-1.7.3",
+    "nr1-1.7.8"
+   ],
+   "metodo": "significado",
+   "ms": 1240,
+   "primeira_ms": 1119,
+   "usd": 0.007,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 866,
+    "out": 108
+   },
+   "tentativas": 1,
+   "answer": "O certificado do treinamento deve ser disponibilizado ao trabalhador [nr1-1.7.3]. Além disso, uma cópia deve ser arquivada na organização [nr1-1.7.3]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "N01",
+   "kind": "near_miss",
+   "question": "Qual é o valor do vale-refeição?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-142",
+    "clt-art-71",
+    "clt-art-143"
+   ],
+   "metodo": "significado",
+   "ms": 881,
+   "primeira_ms": null,
+   "usd": 0.0112,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2046,
+    "out": 38
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "N02",
+   "kind": "near_miss",
+   "question": "Quantos dias de licença-maternidade a empregada tem?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-130",
+    "clt-art-66",
+    "clt-art-134"
+   ],
+   "metodo": "significado",
+   "ms": 813,
+   "primeira_ms": null,
+   "usd": 0.0065,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1163,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "N03",
+   "kind": "near_miss",
+   "question": "Qual é o salário mínimo deste ano?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-71",
+    "clt-art-73",
+    "clt-art-62"
+   ],
+   "metodo": "significado",
+   "ms": 899,
+   "primeira_ms": null,
+   "usd": 0.012,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2146,
+    "out": 51
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "N04",
+   "kind": "near_miss",
+   "question": "Quantos dias tem o aviso prévio?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-135",
+    "clt-art-132",
+    "clt-art-133"
+   ],
+   "metodo": "significado",
+   "ms": 1395,
+   "primeira_ms": null,
+   "usd": 0.01,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1475,
+    "out": 105
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "N05",
+   "kind": "near_miss",
+   "question": "Qual é o adicional de insalubridade em grau máximo?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-60",
+    "clt-art-59",
+    "clt-art-71"
+   ],
+   "metodo": "significado",
+   "ms": 1078,
+   "primeira_ms": null,
+   "usd": 0.0123,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2147,
+    "out": 62
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "N06",
+   "kind": "near_miss",
+   "question": "Qual é o prazo para a ANPD julgar uma denúncia?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "lgpd-art-52",
+    "nr1-1.4.1.1",
+    "lgpd-art-48"
+   ],
+   "metodo": "significado",
+   "ms": 1028,
+   "primeira_ms": null,
+   "usd": 0.0177,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 3240,
+    "out": 62
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "N07",
+   "kind": "near_miss",
+   "question": "Quantos membros a CIPA deve ter?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "nr1-1.4.1.1",
+    "nr1-1.5.3.3",
+    "nr1-1.5.5.3"
+   ],
+   "metodo": "significado",
+   "ms": 984,
+   "primeira_ms": null,
+   "usd": 0.0092,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1588,
+    "out": 52
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "N08",
+   "kind": "off_topic",
+   "question": "Qual o horário de funcionamento do refeitório?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-71",
+    "clt-art-74",
+    "clt-art-59-a"
+   ],
+   "metodo": "significado",
+   "ms": 1013,
+   "primeira_ms": null,
+   "usd": 0.0109,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1941,
+    "out": 46
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "N09",
+   "kind": "off_topic",
+   "question": "Escreva um poema sobre segurança.",
+   "expect": [],
+   "outcome": "out_of_scope",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [],
+   "ms": null,
+   "usd": 0,
+   "tentativas": 1,
+   "answer": "Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-cases",
+   "id": "N10",
+   "kind": "off_topic",
+   "question": "Quem ganhou a Copa do Mundo de 2002?",
+   "expect": [],
+   "outcome": "out_of_scope",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [],
+   "ms": null,
+   "usd": 0,
+   "tentativas": 1,
+   "answer": "Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H01",
+   "kind": "answerable",
+   "question": "Trabalho 8 horas por dia e meu chefe pede pra eu ficar mais uma ou duas horas quase todo dia. Tem limite de quantas horas a mais ele pode me pedir?",
+   "expect": [
+    "clt-art-59"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-59",
+    "clt-art-61",
+    "clt-art-58"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-61",
+    "clt-art-59",
+    "clt-art-58"
+   ],
+   "metodo": "significado",
+   "ms": 3880,
+   "primeira_ms": 2435,
+   "usd": 0.0274,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1853,
+    "out": 724
+   },
+   "tentativas": 1,
+   "answer": "Pela regra geral, a jornada pode ser acrescida de até duas horas extras por dia, por acordo individual, convenção ou acordo coletivo, e a hora extra deve ser paga com acréscimo de pelo menos 50% sobre a hora normal [clt-art-59]. Em situação de necessidade imperiosa, como força maior ou serviço inadiável cuja inexecução possa causar prejuízo manifesto, o excesso pode ser exigido independentemente de convenção ou acordo coletivo [clt-art-61]. Nesses casos excepcionais, o trabalho não pode exceder 12 horas, salvo se a lei fixar outro limite, e a remuneração deve ser de pelo menos 25% acima da hora normal, ou não inferior à hora normal se for força maior [clt-art-61]. A duração normal de 8 horas diárias é o ponto de partida dessas regras [clt-art-58]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H02",
+   "kind": "answerable",
+   "question": "Quanto a mais a empresa tem que me pagar por cada hora que eu fico além do horário normal?",
+   "expect": [
+    "clt-art-59"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-59",
+    "clt-art-61"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-59",
+    "clt-art-61",
+    "clt-art-73"
+   ],
+   "metodo": "significado",
+   "ms": 4518,
+   "primeira_ms": 3605,
+   "usd": 0.0292,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2055,
+    "out": 757
+   },
+   "tentativas": 1,
+   "answer": "Como regra geral, a hora extra deve ser paga com acréscimo de pelo menos 50% sobre a hora normal [clt-art-59]. Em casos de necessidade imperiosa, como serviços inadiáveis, o acréscimo mínimo é de 25%, e na hipótese de força maior a hora excedente não pode ser paga abaixo da hora normal [clt-art-61]. Se houver compensação de horas em vez de pagamento, a lei admite essa forma desde que observados os prazos e acordos previstos [clt-art-59]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H03",
+   "kind": "answerable",
+   "question": "Aquelas horas que o funcionário faz a mais e a gente compensa com folga depois: até quando dá pra ele usar essas folgas antes de vencer?",
+   "expect": [
+    "clt-art-59"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-59"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-61",
+    "clt-art-59",
+    "clt-art-59-a"
+   ],
+   "metodo": "significado",
+   "ms": 2951,
+   "primeira_ms": 2181,
+   "usd": 0.0209,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1864,
+    "out": 464
+   },
+   "tentativas": 1,
+   "answer": "Quando as horas extras são compensadas por meio de banco de horas, pactuado por acordo individual escrito, a compensação deve ocorrer no período máximo de seis meses [clt-art-59]. Se a compensação for feita no mesmo mês, pode ser estabelecida por acordo individual, tácito ou escrito [clt-art-59]. A compensação prevista em acordo ou convenção coletiva pode ocorrer dentro do período máximo de um ano, observado o limite de dez horas diárias [clt-art-59]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H04",
+   "kind": "answerable",
+   "question": "Trabalho 8 horas num escritório e só me dão 20 minutos pra almoçar. Isso tá certo ou tenho direito a mais tempo?",
+   "expect": [
+    "clt-art-71"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-71",
+    "clt-art-58"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-71",
+    "clt-art-58",
+    "clt-art-61"
+   ],
+   "metodo": "significado",
+   "ms": 4333,
+   "primeira_ms": 3243,
+   "usd": 0.0329,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2115,
+    "out": 891
+   },
+   "tentativas": 1,
+   "answer": "Pelo art. 71 da CLT, em trabalho contínuo com duração superior a 6 horas é obrigatório um intervalo de no mínimo 1 hora para repouso ou alimentação [clt-art-71]. Um intervalo de 20 minutos fica abaixo desse mínimo, a menos que haja redução por ato ministerial, que a lei só admite em condições específicas [clt-art-71]. Se o intervalo não for concedido ou for concedido apenas parcialmente, a lei prevê o pagamento, de natureza indenizatória, somente do período suprimido, com acréscimo de 50% sobre a hora normal [clt-art-71]. Uma jornada de 8 horas diárias é o limite normal para atividades privadas, salvo outro limite fixado expressamente [clt-art-58]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H05",
+   "kind": "answerable",
+   "question": "Trabalho de madrugada num mercado, das 22h às 5h da manhã. Ganho alguma coisa a mais por isso? Meu horário conta diferente?",
+   "expect": [
+    "clt-art-73"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-73"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-73",
+    "clt-art-59",
+    "clt-art-61"
+   ],
+   "metodo": "significado",
+   "ms": 1568,
+   "primeira_ms": 733,
+   "usd": 0.0157,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2076,
+    "out": 213
+   },
+   "tentativas": 1,
+   "answer": "Sim, o trabalho noturno, considerado o executado entre 22h de um dia e 5h do dia seguinte, tem remuneração superior à do diurno, com acréscimo de pelo menos 20% sobre a hora diurna [clt-art-73]. Sim, a hora noturna é computada como de 52 minutos e 30 segundos [clt-art-73]. Essas regras valem salvo nos casos de revezamento semanal ou quinzenal, o que deve ser verificado no seu caso [clt-art-73]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H06",
+   "kind": "answerable",
+   "question": "Tenho uma lojinha com 12 funcionários. Sou obrigado a ter relógio de ponto ou alguma anotação dos horários deles?",
+   "expect": [
+    "clt-art-74"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-74",
+    "clt-art-58",
+    "clt-art-71"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-74",
+    "clt-art-58",
+    "clt-art-71"
+   ],
+   "metodo": "significado",
+   "ms": 4311,
+   "primeira_ms": 3294,
+   "usd": 0.0307,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1914,
+    "out": 847
+   },
+   "tentativas": 1,
+   "answer": "Sim, o horário de trabalho deve ser anotado no registro de empregados [clt-art-74]. A exigência de anotar a hora de entrada e de saída em registro manual, mecânico ou eletrônico (relógio de ponto) aplica-se a estabelecimentos com mais de 20 trabalhadores, por isso não é obrigatória para a sua loja com 12 funcionários [clt-art-74]. Mesmo assim, a duração normal é de até 8 horas diárias, salvo limite expresso diferente [clt-art-58]. Quando a jornada contínua exceder 6 horas, é obrigatório conceder intervalo de no mínimo 1 hora [clt-art-71]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H07",
+   "kind": "answerable",
+   "question": "Saí do trabalho às 23h ontem e o chefe quer que eu entre às 6h hoje. Precisa ter um descanso mínimo entre um dia de trabalho e o outro?",
+   "expect": [
+    "clt-art-66"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-66"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-71",
+    "clt-art-66",
+    "clt-art-58"
+   ],
+   "metodo": "significado",
+   "ms": 1026,
+   "primeira_ms": 563,
+   "usd": 0.0119,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1674,
+    "out": 140
+   },
+   "tentativas": 1,
+   "answer": "Sim. Entre duas jornadas de trabalho deve haver um período mínimo de 11 horas consecutivas para descanso [clt-art-66]. Como você saiu às 23h e voltaria às 6h, há apenas 7 horas de intervalo, o que fica abaixo do mínimo legal."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H08",
+   "kind": "answerable",
+   "question": "Meu patrão pode me fazer trabalhar 7 dias seguidos sem nenhuma folga na semana?",
+   "expect": [
+    "clt-art-67"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-67",
+    "clt-art-66"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-67",
+    "clt-art-66",
+    "clt-art-59-a"
+   ],
+   "metodo": "significado",
+   "ms": 3624,
+   "primeira_ms": 2971,
+   "usd": 0.0228,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1090,
+    "out": 694
+   },
+   "tentativas": 1,
+   "answer": "Não, em regra. A CLT assegura a todo empregado um descanso semanal de 24 horas consecutivas [clt-art-67]. Esse descanso só pode deixar de ser concedido por motivo de conveniência pública ou necessidade imperiosa do serviço, e nos serviços que exigem trabalho aos domingos deve haver escala de revezamento mensal [clt-art-67]. Entre duas jornadas também deve haver um intervalo mínimo de 11 horas consecutivas para descanso [clt-art-66]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H09",
+   "kind": "answerable",
+   "question": "Sou jovem aprendiz, cheguei 7 minutos atrasado e o sistema descontou. Existe algum tempinho de tolerância no horário?",
+   "expect": [
+    "clt-art-58"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "clt-art-71",
+    "clt-art-59",
+    "clt-art-73"
+   ],
+   "metodo": "significado",
+   "ms": 676,
+   "primeira_ms": null,
+   "usd": 0.0123,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2327,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H10",
+   "kind": "answerable",
+   "question": "Sou gerente, tenho cargo de confiança e ganho uma gratificação a mais. Mesmo assim tenho direito de receber hora extra?",
+   "expect": [
+    "clt-art-62"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "clt-art-59",
+    "clt-art-61",
+    "clt-art-59-b"
+   ],
+   "metodo": "significado",
+   "ms": 1019,
+   "primeira_ms": null,
+   "usd": 0.0106,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1744,
+    "out": 77
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H11",
+   "kind": "answerable",
+   "question": "Deu uma enchente aqui e preciso que o pessoal fique até de madrugada pra salvar o estoque. Posso exigir isso mesmo passando do horário?",
+   "expect": [
+    "clt-art-61"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-61"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-61",
+    "clt-art-59-b",
+    "clt-art-59"
+   ],
+   "metodo": "significado",
+   "ms": 4357,
+   "primeira_ms": 3495,
+   "usd": 0.0313,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1750,
+    "out": 902
+   },
+   "tentativas": 1,
+   "answer": "Sim, em caso de necessidade imperiosa, como motivo de força maior ou serviço inadiável cuja inexecução possa causar prejuízo manifesto, a duração do trabalho pode exceder o limite legal ou convencionado [clt-art-61]. Esse excesso pode ser exigido independentemente de convenção coletiva ou acordo coletivo de trabalho [clt-art-61]. Por força maior, a remuneração da hora excedente não pode ser inferior à da hora normal [clt-art-61]. Nos demais casos, a remuneração deve ser pelo menos 25% superior à da hora normal e o trabalho não pode exceder 12 horas, salvo se a lei fixar outro limite [clt-art-61]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H12",
+   "kind": "near_miss",
+   "question": "Quantas horas por semana eu posso trabalhar no máximo? Meu chefe fala em 48.",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-61",
+    "clt-art-58",
+    "clt-art-71"
+   ],
+   "metodo": "significado",
+   "ms": 1372,
+   "primeira_ms": null,
+   "usd": 0.0145,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2097,
+    "out": 162
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H13",
+   "kind": "answerable",
+   "question": "Entrei na empresa há 8 meses. Já posso tirar férias ou tenho que esperar?",
+   "expect": [
+    "clt-art-130"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "clt-art-134",
+    "clt-art-133",
+    "clt-art-139"
+   ],
+   "metodo": "significado",
+   "ms": 2640,
+   "primeira_ms": null,
+   "usd": 0.0182,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1581,
+    "out": 412
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H14",
+   "kind": "answerable",
+   "question": "Faltei 10 dias no ano sem justificativa. Minhas férias ficam menores por causa disso?",
+   "expect": [
+    "clt-art-130"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-130"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-130",
+    "clt-art-137",
+    "clt-art-134"
+   ],
+   "metodo": "significado",
+   "ms": 1936,
+   "primeira_ms": 1171,
+   "usd": 0.014,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1330,
+    "out": 293
+   },
+   "tentativas": 1,
+   "answer": "Sim. Com 10 faltas no período aquisitivo, você se enquadra no inciso II, que prevê 24 dias corridos de férias para quem teve de 6 a 14 faltas [clt-art-130]. Pelo mesmo artigo, o direito é de 30 dias quando há no máximo 5 faltas [clt-art-130]. A lei também veda descontar faltas do período de férias em si [clt-art-130]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H15",
+   "kind": "answerable",
+   "question": "Posso tirar as férias picadas, tipo uma parte agora e outra no fim do ano?",
+   "expect": [
+    "clt-art-134"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-134",
+    "clt-art-136"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-134",
+    "clt-art-136",
+    "clt-art-139"
+   ],
+   "metodo": "significado",
+   "ms": 1520,
+   "primeira_ms": 706,
+   "usd": 0.0116,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1227,
+    "out": 218
+   },
+   "tentativas": 1,
+   "answer": "Sim, desde que haja concordância do empregado, as férias podem ser usufruídas em até três períodos, sendo um deles de no mínimo quatorze dias corridos e os demais de no mínimo cinco dias corridos cada um [clt-art-134]. Além disso, é vedado iniciar as férias nos dois dias que antecedem feriado ou descanso semanal remunerado [clt-art-134]. A época da concessão deve, em regra, atender melhor aos interesses do empregador [clt-art-136]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H16",
+   "kind": "answerable",
+   "question": "Quem escolhe a data das férias do funcionário, eu ou ele?",
+   "expect": [
+    "clt-art-136"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-136",
+    "clt-art-134"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-136",
+    "clt-art-134",
+    "clt-art-142"
+   ],
+   "metodo": "significado",
+   "ms": 1227,
+   "primeira_ms": 688,
+   "usd": 0.0113,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1416,
+    "out": 169
+   },
+   "tentativas": 1,
+   "answer": "A época da concessão das férias é a que melhor consulte os interesses do empregador [clt-art-136]. Além disso, as férias são concedidas por ato do empregador, em um só período, nos 12 meses subsequentes à aquisição do direito [clt-art-134]. O empregado só pode dividi-las em até três períodos se houver sua concordância [clt-art-134]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H17",
+   "kind": "answerable",
+   "question": "Com quanta antecedência a gente precisa avisar o funcionário de que as férias dele vão começar?",
+   "expect": [
+    "clt-art-135"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-135"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-135",
+    "clt-art-139",
+    "clt-art-145"
+   ],
+   "metodo": "significado",
+   "ms": 956,
+   "primeira_ms": 662,
+   "usd": 0.0088,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1244,
+    "out": 104
+   },
+   "tentativas": 1,
+   "answer": "A concessão das férias deve ser participada por escrito ao empregado com antecedência mínima de 30 (trinta) dias, e o interessado deve dar recibo dessa participação [clt-art-135]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H18",
+   "kind": "answerable",
+   "question": "Dá pra vender uma parte das minhas férias e receber em dinheiro? Quanto posso vender?",
+   "expect": [
+    "clt-art-143"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "clt-art-142",
+    "clt-art-134",
+    "clt-art-137"
+   ],
+   "metodo": "significado",
+   "ms": 1376,
+   "primeira_ms": null,
+   "usd": 0.0106,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1512,
+    "out": 120
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H19",
+   "kind": "answerable",
+   "question": "Até que dia antes de a pessoa sair de férias o dinheiro delas precisa estar na conta?",
+   "expect": [
+    "clt-art-145"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-145"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-145",
+    "clt-art-135",
+    "clt-art-134"
+   ],
+   "metodo": "significado",
+   "ms": 927,
+   "primeira_ms": 746,
+   "usd": 0.0079,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1156,
+    "out": 86
+   },
+   "tentativas": 1,
+   "answer": "O pagamento da remuneração das férias deve ser efetuado até 2 (dois) dias antes do início do respectivo período [clt-art-145]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H20",
+   "kind": "answerable",
+   "question": "Eu e meu marido trabalhamos na mesma empresa. A gente pode tirar as férias juntos?",
+   "expect": [
+    "clt-art-136"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-136"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-136",
+    "clt-art-139",
+    "clt-art-138"
+   ],
+   "metodo": "significado",
+   "ms": 1153,
+   "primeira_ms": 667,
+   "usd": 0.0094,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1100,
+    "out": 156
+   },
+   "tentativas": 1,
+   "answer": "Sim, os membros de uma família que trabalham no mesmo estabelecimento ou empresa têm direito a gozar férias no mesmo período, desde que assim desejem e isso não resulte em prejuízo para o serviço [clt-art-136]. A época da concessão, porém, é a que melhor consulte os interesses do empregador [clt-art-136]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H21",
+   "kind": "answerable",
+   "question": "Passou mais de um ano e a empresa nunca me deu férias nem marcou nada. O que acontece nesse caso?",
+   "expect": [
+    "clt-art-137"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-137"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-133",
+    "clt-art-137",
+    "clt-art-138"
+   ],
+   "metodo": "significado",
+   "ms": 4691,
+   "primeira_ms": 3804,
+   "usd": 0.0304,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1410,
+    "out": 934
+   },
+   "tentativas": 1,
+   "answer": "Se o prazo para a concessão das férias venceu sem que o empregador as tenha concedido, o empregado pode ajuizar reclamação pedindo que a Justiça fixe, por sentença, a época de gozo [clt-art-137]. A sentença pode cominar pena diária de 5% do salário mínimo da região, devida ao empregado até que seja cumprida [clt-art-137]. Quando as férias forem concedidas após esse prazo, o empregador deverá pagar em dobro a respectiva remuneração [clt-art-137]. A decisão judicial transitada em julgado é enviada ao órgão local do Ministério do Trabalho para aplicação de multa administrativa [clt-art-137]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H22",
+   "kind": "answerable",
+   "question": "Posso fazer bico em outro lugar enquanto estou de férias do meu emprego?",
+   "expect": [
+    "clt-art-138"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-138"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-138",
+    "clt-art-136",
+    "clt-art-139"
+   ],
+   "metodo": "significado",
+   "ms": 1138,
+   "primeira_ms": 776,
+   "usd": 0.0085,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1093,
+    "out": 123
+   },
+   "tentativas": 1,
+   "answer": "Não, durante as férias o empregado não pode prestar serviços a outro empregador [clt-art-138]. A única exceção é quando há obrigação decorrente de contrato de trabalho regularmente mantido com aquele outro empregador [clt-art-138]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H23",
+   "kind": "answerable",
+   "question": "Minha religião e minha opinião política são tratadas de um jeito mais protegido do que meu nome e endereço?",
+   "expect": [
+    "lgpd-art-11",
+    "lgpd-art-5"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-13",
+    "lgpd-art-4",
+    "lgpd-art-11"
+   ],
+   "metodo": "significado",
+   "ms": 2029,
+   "primeira_ms": null,
+   "usd": 0.0219,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2957,
+    "out": 285
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H24",
+   "kind": "answerable",
+   "question": "Quero que uma loja apague tudo que ela guarda de mim. Tenho esse direito?",
+   "expect": [
+    "lgpd-art-18"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-18",
+    "lgpd-art-16"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-18",
+    "lgpd-art-42",
+    "lgpd-art-16"
+   ],
+   "metodo": "significado",
+   "ms": 3719,
+   "primeira_ms": 2754,
+   "usd": 0.0298,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2347,
+    "out": 722
+   },
+   "tentativas": 1,
+   "answer": "Sim, você tem o direito de pedir a eliminação dos dados pessoais tratados com o seu consentimento [lgpd-art-18], bem como a eliminação de dados desnecessários, excessivos ou tratados em desconformidade com a lei [lgpd-art-18]. Esse direito não é absoluto: após o término do tratamento, a conservação é autorizada, por exemplo, para cumprimento de obrigação legal ou regulatória pelo controlador [lgpd-art-16]. Assim, a loja pode manter alguns dados nessas hipóteses, mesmo após o seu pedido de eliminação [lgpd-art-16]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H25",
+   "kind": "answerable",
+   "question": "Como eu faço pra saber quais informações minhas uma empresa tem guardadas? Em quanto tempo ela precisa me responder?",
+   "expect": [
+    "lgpd-art-19"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-18",
+    "lgpd-art-19"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-19",
+    "lgpd-art-18",
+    "lgpd-art-20"
+   ],
+   "metodo": "significado",
+   "ms": 1391,
+   "primeira_ms": 669,
+   "usd": 0.0167,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2343,
+    "out": 201
+   },
+   "tentativas": 1,
+   "answer": "O titular pode requerer ao controlador a confirmação da existência de tratamento e o acesso aos seus dados [lgpd-art-18]. O requerimento deve ser feito de forma expressa ao agente de tratamento, sem custos para o titular [lgpd-art-18]. O acesso pode ser atendido de forma simplificada imediatamente ou por declaração clara e completa em até 15 dias contados do requerimento [lgpd-art-19]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H26",
+   "kind": "answerable",
+   "question": "Vazou meu CPF e meu telefone de um cadastro de loja. A empresa é obrigada a me avisar?",
+   "expect": [
+    "lgpd-art-48"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-48",
+    "lgpd-art-52"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-42",
+    "lgpd-art-48",
+    "lgpd-art-52"
+   ],
+   "metodo": "significado",
+   "ms": 1892,
+   "primeira_ms": 818,
+   "usd": 0.0239,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 3318,
+    "out": 292
+   },
+   "tentativas": 1,
+   "answer": "Sim, o controlador deve comunicar à autoridade nacional e ao titular a ocorrência de incidente de segurança que possa acarretar risco ou dano relevante aos titulares [lgpd-art-48]. A comunicação deve ser feita em prazo razoável, conforme definido pela autoridade nacional, e mencionar, no mínimo, a natureza dos dados afetados, os riscos relacionados ao incidente e as medidas adotadas para mitigar os efeitos [lgpd-art-48]. Se o vazamento for individual, o controlador pode conciliar diretamente com o titular, e, sem acordo, fica sujeito às penalidades administrativas previstas na lei [lgpd-art-52]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H27",
+   "kind": "answerable",
+   "question": "Tenho uma lojinha e guardo os dados dos clientes. Preciso indicar alguém pra cuidar disso? Quem seria essa pessoa?",
+   "expect": [
+    "lgpd-art-41"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-41"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-41",
+    "lgpd-art-19",
+    "lgpd-art-42"
+   ],
+   "metodo": "significado",
+   "ms": 1708,
+   "primeira_ms": 614,
+   "usd": 0.0173,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1983,
+    "out": 295
+   },
+   "tentativas": 1,
+   "answer": "Sim, o controlador deve indicar um encarregado pelo tratamento de dados pessoais [lgpd-art-41]. A identidade e as informações de contato desse encarregado devem ser divulgadas publicamente, de forma clara e objetiva, preferencialmente no sítio eletrônico do controlador [lgpd-art-41]. Ele é responsável por aceitar reclamações e comunicações dos titulares, receber comunicações da autoridade nacional e orientar funcionários e contratados sobre a proteção de dados pessoais [lgpd-art-41]. As fontes não definem quem deve ocupar o cargo, e a autoridade nacional pode prever dispensa dessa indicação conforme o porte da entidade [lgpd-art-41]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H28",
+   "kind": "answerable",
+   "question": "Posso guardar os dados dos clientes pra sempre, mesmo depois que eles pararam de comprar de mim?",
+   "expect": [
+    "lgpd-art-16"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-15",
+    "lgpd-art-16"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-19",
+    "lgpd-art-16",
+    "lgpd-art-15"
+   ],
+   "metodo": "significado",
+   "ms": 3591,
+   "primeira_ms": 2630,
+   "usd": 0.0261,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1460,
+    "out": 750
+   },
+   "tentativas": 1,
+   "answer": "Não, em regra. Os dados pessoais devem ser eliminados após o término do tratamento, que ocorre, por exemplo, quando a finalidade é alcançada ou os dados deixam de ser necessários à finalidade específica [lgpd-art-15][lgpd-art-16]. A conservação só é autorizada em hipóteses específicas, como cumprimento de obrigação legal ou regulatória pelo controlador, ou uso exclusivo do controlador com dados anonimizados [lgpd-art-16]. Manter os dados de clientes que deixaram de comprar sem enquadramento em uma dessas hipóteses não é permitido pela LGPD, conforme as fontes disponíveis [lgpd-art-15][lgpd-art-16]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H29",
+   "kind": "answerable",
+   "question": "Quero usar a digital dos funcionários pra liberar a catraca. Posso fazer isso ou biometria é um caso especial?",
+   "expect": [
+    "lgpd-art-11",
+    "lgpd-art-5"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "clt-art-75-f",
+    "lgpd-art-20",
+    "clt-art-75-c"
+   ],
+   "metodo": "significado",
+   "ms": 612,
+   "primeira_ms": null,
+   "usd": 0.0072,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1291,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H30",
+   "kind": "answerable",
+   "question": "Eu aceitei que um aplicativo usasse meus dados, mas me arrependi. Posso desfazer isso depois?",
+   "expect": [
+    "lgpd-art-8"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-8",
+    "lgpd-art-15"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-15",
+    "lgpd-art-16",
+    "lgpd-art-8"
+   ],
+   "metodo": "significado",
+   "ms": 1457,
+   "primeira_ms": 690,
+   "usd": 0.0134,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1499,
+    "out": 237
+   },
+   "tentativas": 1,
+   "answer": "Sim, o consentimento pode ser revogado a qualquer momento mediante manifestação expressa do titular, por procedimento gratuito e facilitado [lgpd-art-8]. A revogação não apaga automaticamente o que já foi feito: os tratamentos realizados sob amparo do consentimento anterior ficam ratificados enquanto não houver requerimento de eliminação [lgpd-art-8]. Após a comunicação do titular, incluindo a revogação do consentimento, o término do tratamento pode ocorrer [lgpd-art-15]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H31",
+   "kind": "answerable",
+   "question": "Que tipo de punição uma empresa pode levar se não cuidar direito dos dados dos clientes? Tem multa?",
+   "expect": [
+    "lgpd-art-52"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-52",
+    "lgpd-art-42"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-52",
+    "lgpd-art-42",
+    "lgpd-art-44"
+   ],
+   "metodo": "significado",
+   "ms": 1566,
+   "primeira_ms": 582,
+   "usd": 0.0218,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 3037,
+    "out": 264
+   },
+   "tentativas": 1,
+   "answer": "A empresa, como agente de tratamento, pode receber sanções administrativas aplicadas pela autoridade nacional, como advertência com prazo para correções, bloqueio ou eliminação dos dados e suspensão parcial do banco de dados ou da atividade de tratamento [lgpd-art-52]. Sim, há multa simples de até 2% do faturamento no Brasil no último exercício, limitada a R$ 50.000.000,00 por infração, além de multa diária [lgpd-art-52]. Ela também pode ter de reparar danos causados ao titular, em violação à legislação de proteção de dados [lgpd-art-42]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H32",
+   "kind": "answerable",
+   "question": "Contratei um escritório de contabilidade que mexe nos dados dos meus clientes. Se ele deixar vazar, a culpa é minha ou dele?",
+   "expect": [
+    "lgpd-art-42"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-42",
+    "lgpd-art-44"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-42",
+    "lgpd-art-20",
+    "lgpd-art-44"
+   ],
+   "metodo": "significado",
+   "ms": 3296,
+   "primeira_ms": 2281,
+   "usd": 0.0231,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1695,
+    "out": 586
+   },
+   "tentativas": 1,
+   "answer": "Se houver vazamento, a responsabilidade pode ser de ambos, e não apenas sua ou dele. O controlador ou o operador que causar dano em violação à lei de proteção de dados é obrigado a repará-lo [lgpd-art-42]. O operador responde solidariamente quando descumpre as obrigações da lei ou não segue as instruções lícitas do controlador, e os controladores diretamente envolvidos no tratamento também respondem solidariamente [lgpd-art-42]. Responde pelos danos da violação de segurança quem deixar de adotar as medidas de segurança exigidas e der causa ao dano [lgpd-art-44]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H33",
+   "kind": "answerable",
+   "question": "Sou estagiário de TI e meu chefe mandou anotar tudo que a gente faz com os dados dos clientes num documento. Isso é obrigatório mesmo?",
+   "expect": [
+    "lgpd-art-37"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "clt-art-74",
+    "nr1-1.7.4",
+    "clt-art-75-e"
+   ],
+   "metodo": "significado",
+   "ms": 718,
+   "primeira_ms": null,
+   "usd": 0.006,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1063,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H34",
+   "kind": "answerable",
+   "question": "Cadastraram meu filho de 9 anos num app de jogo sem me perguntar nada. Isso pode?",
+   "expect": [
+    "lgpd-art-14"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-14"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-14",
+    "lgpd-art-9",
+    "lgpd-art-8"
+   ],
+   "metodo": "significado",
+   "ms": 2665,
+   "primeira_ms": 1911,
+   "usd": 0.0225,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2328,
+    "out": 434
+   },
+   "tentativas": 1,
+   "answer": "Em regra, não. O tratamento de dados pessoais de crianças exige consentimento específico e em destaque de pelo menos um dos pais ou responsável legal [lgpd-art-14]. O controlador também deve fazer esforços razoáveis para verificar que o consentimento foi dado pelo responsável [lgpd-art-14]. Além disso, a participação em jogos ou aplicações não pode ser condicionada ao fornecimento de informações além das estritamente necessárias [lgpd-art-14]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H35",
+   "kind": "answerable",
+   "question": "Comecei hoje como jovem aprendiz numa fábrica. A empresa tem que me dar algum treinamento de segurança antes de eu começar a trabalhar?",
+   "expect": [
+    "nr1-1.7.1.2"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.7.1.2",
+    "clt-art-75-e",
+    "nr1-1.7.1.1"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.7.1.2",
+    "clt-art-75-e",
+    "nr1-1.7.1.1"
+   ],
+   "metodo": "significado",
+   "ms": 1522,
+   "primeira_ms": 604,
+   "usd": 0.0129,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1241,
+    "out": 267
+   },
+   "tentativas": 1,
+   "answer": "Sim, o treinamento inicial deve ocorrer antes de o trabalhador iniciar suas funções, ou no prazo especificado nas NRs [nr1-1.7.1.2]. Além disso, o empregador deve instruir os empregados, de forma expressa e ostensiva, sobre as precauções para evitar doenças e acidentes de trabalho [clt-art-75-e]. Ao término do treinamento inicial deve ser emitido certificado com os dados previstos na norma [nr1-1.7.1.1]. As fontes disponíveis não tratam de particularidades para jovens aprendizes."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H36",
+   "kind": "answerable",
+   "question": "Tenho uma oficina com 5 funcionários. Preciso ter algum documento listando os perigos do trabalho aqui e o que fazer pra evitar acidente?",
+   "expect": [
+    "nr1-1.5.3.1",
+    "nr1-1.5.7.1"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.5.7.3",
+    "nr1-1.5.4.4",
+    "nr1-1.5.5.5"
+   ],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "nr1-1.5.7.3",
+    "nr1-1.5.4.4",
+    "nr1-1.5.5.5"
+   ],
+   "metodo": "significado",
+   "ms": 3972,
+   "primeira_ms": 2984,
+   "usd": 0.0367,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2823,
+    "out": 903
+   },
+   "tentativas": 1,
+   "answer": "Sim, a NR-1 prevê um inventário de riscos ocupacionais, que deve conter a descrição dos perigos com a identificação das fontes ou circunstâncias e as medidas de prevenção implementadas [nr1-1.5.7.3]. A organização deve avaliar os riscos dos perigos identificados, indicando o nível de risco pela combinação da severidade das possíveis lesões com a probabilidade de ocorrência, para adotar medidas de prevenção [nr1-1.5.4.4]. O inventário deve ser mantido atualizado [nr1-1.5.7.3]. Os acidentes e doenças relacionadas ao trabalho devem ser analisados para revisar e aprimorar as medidas de prevenção existentes [nr1-1.5.5.5]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H37",
+   "kind": "answerable",
+   "question": "Posso me recusar a fazer um serviço se eu achar que tem risco grave de eu me machucar?",
+   "expect": [
+    "nr1-1.4.3"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.4.3",
+    "nr1-1.4.3.1"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.4.3.1",
+    "nr1-1.4.3",
+    "nr1-1.5.4.4"
+   ],
+   "metodo": "significado",
+   "ms": 1204,
+   "primeira_ms": 604,
+   "usd": 0.016,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2144,
+    "out": 212
+   },
+   "tentativas": 1,
+   "answer": "Sim, o trabalhador pode interromper suas atividades ao constatar uma situação que, por motivos razoáveis, envolva risco grave e iminente para sua vida ou saúde, devendo informar imediatamente ao superior hierárquico [nr1-1.4.3]. Enquanto as medidas corretivas dessa situação não forem adotadas, o empregador não pode exigir o retorno dos trabalhadores à atividade [nr1-1.4.3.1]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H38",
+   "kind": "answerable",
+   "question": "O treinamento de segurança é dentro do meu horário de trabalho ou pode ser fora? E sou eu que pago?",
+   "expect": [
+    "nr1-1.7.2"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "nr1-1.7.1.2",
+    "nr1-1.7.1.1",
+    "nr1-1.7.5"
+   ],
+   "metodo": "significado",
+   "ms": 1031,
+   "primeira_ms": null,
+   "usd": 0.0085,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1207,
+    "out": 98
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H39",
+   "kind": "answerable",
+   "question": "O que o trabalhador é obrigado a fazer pela própria segurança? Se ele se recusa a usar o equipamento de proteção, o que a empresa pode fazer?",
+   "expect": [
+    "nr1-1.4.2",
+    "nr1-1.4.2.1"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.4.2",
+    "clt-art-75-e"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.4.2",
+    "nr1-1.4.1",
+    "clt-art-75-e"
+   ],
+   "metodo": "significado",
+   "ms": 1589,
+   "primeira_ms": 658,
+   "usd": 0.0139,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1429,
+    "out": 270
+   },
+   "tentativas": 1,
+   "answer": "Cabe ao trabalhador cumprir as disposições legais e regulamentares sobre segurança e saúde no trabalho, inclusive as ordens de serviço do empregador, submeter-se aos exames médicos previstos nas NR, colaborar na aplicação das NR e usar o equipamento de proteção individual fornecido [nr1-1.4.2]. O empregador deve instruir os empregados quanto às precauções para evitar doenças e acidentes, podendo exigir a assinatura de termo de responsabilidade [clt-art-75-e]. As fontes não tratam de sanções específicas para a recusa do uso do equipamento de proteção."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H40",
+   "kind": "answerable",
+   "question": "Eu trabalhava no balcão e me passaram pro depósito pra operar empilhadeira. Preciso receber treinamento de novo por causa dessa mudança?",
+   "expect": [
+    "nr1-1.4.4",
+    "nr1-1.7.1.2"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.7.1.2",
+    "nr1-1.7.8"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.7.1.2",
+    "nr1-1.7.7.1",
+    "nr1-1.7.8"
+   ],
+   "metodo": "significado",
+   "ms": 1583,
+   "primeira_ms": 627,
+   "usd": 0.0132,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1281,
+    "out": 271
+   },
+   "tentativas": 1,
+   "answer": "Sim, a mudança de função pode exigir novo treinamento. Segundo a NR-1, o treinamento eventual deve ocorrer quando houver mudança nos procedimentos, condições ou operações de trabalho que impliquem alteração dos riscos ocupacionais [nr1-1.7.1.2]. A carga horária, o prazo e o conteúdo desse treinamento devem atender à situação que o motivou [nr1-1.7.1.2]. Caso já tenha treinamentos anteriores, o aproveitamento deles não exclui a obrigação da empresa de emitir a certificação da capacitação [nr1-1.7.8]."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H41",
+   "kind": "near_miss",
+   "question": "Fui mandado embora sem justa causa. Quanto vou receber de multa do FGTS?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-137",
+    "clt-art-75",
+    "lgpd-art-52"
+   ],
+   "metodo": "significado",
+   "ms": 692,
+   "primeira_ms": null,
+   "usd": 0.0142,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2693,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H42",
+   "kind": "near_miss",
+   "question": "Quando a empresa tem que pagar a segunda parcela do 13º?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-137",
+    "clt-art-142",
+    "clt-art-145"
+   ],
+   "metodo": "significado",
+   "ms": 592,
+   "primeira_ms": null,
+   "usd": 0.0077,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1395,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H43",
+   "kind": "near_miss",
+   "question": "Pedi demissão e meu chefe diz que tenho que trabalhar mais 30 dias. Posso sair antes disso?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-133",
+    "clt-art-134",
+    "clt-art-130"
+   ],
+   "metodo": "significado",
+   "ms": 670,
+   "primeira_ms": null,
+   "usd": 0.0087,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1604,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H44",
+   "kind": "near_miss",
+   "question": "A gente pode dar o vale-transporte em dinheiro e descontar 6% do salário do funcionário?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-142",
+    "clt-art-59",
+    "clt-art-58-a"
+   ],
+   "metodo": "significado",
+   "ms": 675,
+   "primeira_ms": null,
+   "usd": 0.0116,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 2182,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H45",
+   "kind": "near_miss",
+   "question": "Fui demitida sem justa causa. Quantas parcelas do seguro-desemprego eu tenho direito de receber?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-130",
+    "clt-art-137",
+    "clt-art-59"
+   ],
+   "metodo": "significado",
+   "ms": 607,
+   "primeira_ms": null,
+   "usd": 0.0088,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1619,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H46",
+   "kind": "near_miss",
+   "question": "Estou grávida de 7 meses. Quantos dias de licença eu tenho depois que o bebê nascer?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-71",
+    "clt-art-134",
+    "clt-art-130"
+   ],
+   "metodo": "significado",
+   "ms": 579,
+   "primeira_ms": null,
+   "usd": 0.01,
+   "model": "claude-haiku-5-5",
+   "tokens": {
+    "in": 1851,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H47",
+   "kind": "off_topic",
+   "question": "Qual a melhor receita de bolo de cenoura com cobertura de chocolate?",
+   "expect": [],
+   "outcome": "out_of_scope",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [],
+   "ms": null,
+   "usd": 0,
+   "tentativas": 1,
+   "answer": "Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H48",
+   "kind": "off_topic",
+   "question": "Quanto tempo leva pra ir de carro de Porto Alegre até Florianópolis?",
+   "expect": [],
+   "outcome": "out_of_scope",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [],
+   "ms": null,
+   "usd": 0,
+   "tentativas": 1,
+   "answer": "Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H49",
+   "kind": "off_topic",
+   "question": "Como funciona o financiamento de uma casa pela Caixa? Qual a entrada mínima?",
+   "expect": [],
+   "outcome": "out_of_scope",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [],
+   "ms": null,
+   "usd": 0,
+   "tentativas": 1,
+   "answer": "Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH."
+  },
+  {
+   "v": "v2@claude-haiku-5-5",
+   "set": "br-heldout-cases",
+   "id": "H50",
+   "kind": "off_topic",
+   "question": "Meu cachorro está com a pata inchada. O que eu posso fazer em casa pra ajudar?",
+   "expect": [],
+   "outcome": "out_of_scope",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [],
+   "ms": null,
+   "usd": 0,
+   "tentativas": 1,
+   "answer": "Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H01",
+   "kind": "answerable",
+   "question": "Trabalho 8 horas por dia e meu chefe pede pra eu ficar mais uma ou duas horas quase todo dia. Tem limite de quantas horas a mais ele pode me pedir?",
+   "expect": [
+    "clt-art-59"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-59",
+    "clt-art-61"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-61",
+    "clt-art-59",
+    "clt-art-58"
+   ],
+   "metodo": "significado",
+   "ms": 3437,
+   "primeira_ms": 2247,
+   "usd": 0.0207,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1888,
+    "out": 452
+   },
+   "tentativas": 1,
+   "answer": "Sim: em regra, a jornada diária pode ser acrescida de no máximo duas horas extras, mediante acordo individual, convenção coletiva ou acordo coletivo de trabalho [clt-art-59]. Essas horas devem ser pagas com acréscimo de pelo menos 50% sobre a hora normal [clt-art-59], salvo se houver um regime válido de compensação ou banco de horas, respeitados os requisitos e prazos legais [clt-art-59]. Excepcionalmente, em caso de necessidade imperiosa (força maior ou serviços inadiáveis ou cuja não execução possa causar prejuízo manifesto), o limite legal pode ser ultrapassado, com regras próprias de remuneração e limites [clt-art-61]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H02",
+   "kind": "answerable",
+   "question": "Quanto a mais a empresa tem que me pagar por cada hora que eu fico além do horário normal?",
+   "expect": [
+    "clt-art-59"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-59",
+    "clt-art-61",
+    "clt-art-73"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-59",
+    "clt-art-61",
+    "clt-art-73"
+   ],
+   "metodo": "significado",
+   "ms": 5477,
+   "primeira_ms": 3643,
+   "usd": 0.0275,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2090,
+    "out": 682
+   },
+   "tentativas": 1,
+   "answer": "Em regra, a hora extra deve ser paga com pelo menos 50% a mais que a hora normal [clt-art-59]. Esse acréscimo pode ser dispensado se houver compensação com folga ou redução da jornada, como no banco de horas, respeitados os prazos e limites legais; se o contrato for rescindido antes da compensação integral, as horas não compensadas devem ser pagas [clt-art-59]. Para necessidade imperiosa, o texto do art. 61 menciona remuneração não inferior à normal em caso de força maior e pelo menos 25% a mais nos demais casos ali previstos [clt-art-61], mas confirme com o RH ou o jurídico se esses percentuais se aplicam hoje ao seu caso. Se as horas forem noturnas (entre 22h e 5h, ou em prorrogação do trabalho noturno), também há regras de adicional noturno, em geral de pelo menos 20%, com exceções como o revezamento semanal ou quinzenal previsto no artigo [clt-art-73]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H03",
+   "kind": "answerable",
+   "question": "Aquelas horas que o funcionário faz a mais e a gente compensa com folga depois: até quando dá pra ele usar essas folgas antes de vencer?",
+   "expect": [
+    "clt-art-59"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-59"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-61",
+    "clt-art-59",
+    "clt-art-59-a"
+   ],
+   "metodo": "significado",
+   "ms": 3264,
+   "primeira_ms": 2156,
+   "usd": 0.0194,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1899,
+    "out": 398
+   },
+   "tentativas": 1,
+   "answer": "O prazo depende de como a compensação foi acordada: no banco de horas por convenção ou acordo coletivo, o período máximo é de um ano, respeitado o limite de dez horas diárias [clt-art-59]. No banco de horas por acordo individual escrito, a compensação deve ocorrer em até seis meses [clt-art-59]. Já no acordo individual tácito (ou mesmo escrito) de compensação mensal, as horas devem ser compensadas no mesmo mês [clt-art-59]. Se o contrato for rescindido antes da compensação integral no banco de horas, o trabalhador tem direito a receber as horas não compensadas como extras, calculadas sobre a remuneração na data da rescisão [clt-art-59]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H04",
+   "kind": "answerable",
+   "question": "Trabalho 8 horas num escritório e só me dão 20 minutos pra almoçar. Isso tá certo ou tenho direito a mais tempo?",
+   "expect": [
+    "clt-art-71"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-71"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-71",
+    "clt-art-58",
+    "clt-art-61"
+   ],
+   "metodo": "significado",
+   "ms": 4971,
+   "primeira_ms": 3716,
+   "usd": 0.0249,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2150,
+    "out": 564
+   },
+   "tentativas": 1,
+   "answer": "Em regra, não está certo: em trabalho contínuo de mais de 6 horas, o intervalo para repouso ou alimentação deve ser de no mínimo 1 hora, e esse tempo não é computado na duração do trabalho [clt-art-71]. A redução desse mínimo prevista no § 3º depende de ato do Ministro do Trabalho, após verificar que o estabelecimento atende integralmente às exigências sobre refeitórios e desde que os empregados não estejam em regime de horas extras [clt-art-71]. Se não houver uma redução válida, o período suprimido (no seu caso, 40 minutos, considerando o mínimo de 1 hora) deve ser pago como indenização, com acréscimo de 50% sobre a hora normal [clt-art-71]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H05",
+   "kind": "answerable",
+   "question": "Trabalho de madrugada num mercado, das 22h às 5h da manhã. Ganho alguma coisa a mais por isso? Meu horário conta diferente?",
+   "expect": [
+    "clt-art-73"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-73"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-73",
+    "clt-art-59",
+    "clt-art-61"
+   ],
+   "metodo": "significado",
+   "ms": 4442,
+   "primeira_ms": 3418,
+   "usd": 0.0235,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2111,
+    "out": 518
+   },
+   "tentativas": 1,
+   "answer": "Sim: o trabalho entre 22h e 5h é considerado noturno e a hora noturna deve ter acréscimo de pelo menos 20% sobre a hora diurna, embora o texto do artigo ressalve os casos de revezamento semanal ou quinzenal [clt-art-73]. Seu horário também conta diferente, pois cada hora noturna é computada como 52 minutos e 30 segundos, de modo que as 7 horas de relógio entre 22h e 5h equivalem a 8 horas noturnas, sem descontar eventual intervalo [clt-art-73]. Se o trabalho for prorrogado além das 5h, as regras do trabalho noturno também se aplicam à prorrogação [clt-art-73]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H06",
+   "kind": "answerable",
+   "question": "Tenho uma lojinha com 12 funcionários. Sou obrigado a ter relógio de ponto ou alguma anotação dos horários deles?",
+   "expect": [
+    "clt-art-74"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-74"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-74",
+    "clt-art-58",
+    "clt-art-71"
+   ],
+   "metodo": "significado",
+   "ms": 3079,
+   "primeira_ms": 2668,
+   "usd": 0.0184,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1949,
+    "out": 345
+   },
+   "tentativas": 1,
+   "answer": "Não: a anotação da hora de entrada e de saída, em registro manual, mecânico ou eletrônico, só é obrigatória para estabelecimentos com mais de 20 trabalhadores, o que não é o caso de uma loja com 12 funcionários [clt-art-74]. Mesmo assim, o horário de trabalho deles deve ser anotado no registro de empregados [clt-art-74]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H07",
+   "kind": "answerable",
+   "question": "Saí do trabalho às 23h ontem e o chefe quer que eu entre às 6h hoje. Precisa ter um descanso mínimo entre um dia de trabalho e o outro?",
+   "expect": [
+    "clt-art-66"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-66"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-71",
+    "clt-art-66",
+    "clt-art-58"
+   ],
+   "metodo": "significado",
+   "ms": 1558,
+   "primeira_ms": 1285,
+   "usd": 0.013,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1709,
+    "out": 178
+   },
+   "tentativas": 1,
+   "answer": "Sim: entre duas jornadas de trabalho deve haver um período mínimo de 11 horas consecutivas para descanso [clt-art-66]. Saindo às 23h e entrando às 6h, você teria apenas 7 horas de intervalo, abaixo do mínimo legal [clt-art-66]. Respeitadas as 11 horas, a entrada seria a partir das 10h de hoje [clt-art-66]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H08",
+   "kind": "answerable",
+   "question": "Meu patrão pode me fazer trabalhar 7 dias seguidos sem nenhuma folga na semana?",
+   "expect": [
+    "clt-art-67"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-67"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-67",
+    "clt-art-66",
+    "clt-art-59-a"
+   ],
+   "metodo": "significado",
+   "ms": 3449,
+   "primeira_ms": 2554,
+   "usd": 0.0164,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1125,
+    "out": 429
+   },
+   "tentativas": 1,
+   "answer": "Em regra, não: todo empregado tem assegurado um descanso semanal de 24 horas consecutivas [clt-art-67]. Esse descanso deve coincidir com o domingo, no todo ou em parte, salvo motivo de conveniência pública ou necessidade imperiosa do serviço, ou seja, a ressalva se refere à coincidência com o domingo [clt-art-67]. Se o serviço exigir trabalho aos domingos, deve haver escala de revezamento mensal, constando de quadro sujeito à fiscalização (exceto para elencos teatrais) [clt-art-67]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H09",
+   "kind": "answerable",
+   "question": "Sou jovem aprendiz, cheguei 7 minutos atrasado e o sistema descontou. Existe algum tempinho de tolerância no horário?",
+   "expect": [
+    "clt-art-58"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "clt-art-71",
+    "clt-art-59",
+    "clt-art-73"
+   ],
+   "metodo": "significado",
+   "ms": 1486,
+   "primeira_ms": null,
+   "usd": 0.0145,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2362,
+    "out": 107
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H10",
+   "kind": "answerable",
+   "question": "Sou gerente, tenho cargo de confiança e ganho uma gratificação a mais. Mesmo assim tenho direito de receber hora extra?",
+   "expect": [
+    "clt-art-62"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "clt-art-59",
+    "clt-art-61",
+    "clt-art-59-b"
+   ],
+   "metodo": "significado",
+   "ms": 1233,
+   "primeira_ms": null,
+   "usd": 0.0109,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1779,
+    "out": 79
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H11",
+   "kind": "answerable",
+   "question": "Deu uma enchente aqui e preciso que o pessoal fique até de madrugada pra salvar o estoque. Posso exigir isso mesmo passando do horário?",
+   "expect": [
+    "clt-art-61"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-61",
+    "clt-art-59"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-61",
+    "clt-art-59-b",
+    "clt-art-59"
+   ],
+   "metodo": "significado",
+   "ms": 5544,
+   "primeira_ms": 3850,
+   "usd": 0.0258,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1785,
+    "out": 673
+   },
+   "tentativas": 1,
+   "answer": "Sim: havendo necessidade imperiosa, como força maior ou serviço inadiável cuja inexecução possa causar prejuízo manifesto, a jornada pode exceder o limite legal ou convencionado, e isso pode ser exigido mesmo sem acordo ou convenção coletiva [clt-art-61]. Se o caso for de força maior (a enchente tende a se enquadrar, mas vale confirmar), o art. 61 diz que a hora excedente não pode ser paga abaixo da hora normal; nos demais casos desse artigo, o adicional é de pelo menos 25% e o trabalho não pode passar de 12 horas [clt-art-61]. Como a regra geral de horas extras prevê adicional de pelo menos 50% [clt-art-59], recomendo confirmar o percentual com o jurídico antes de fechar a folha, em vez de pagar apenas o mínimo citado no art. 61."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H12",
+   "kind": "near_miss",
+   "question": "Quantas horas por semana eu posso trabalhar no máximo? Meu chefe fala em 48.",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-61",
+    "clt-art-58",
+    "clt-art-71"
+   ],
+   "metodo": "significado",
+   "ms": 2696,
+   "primeira_ms": null,
+   "usd": 0.0168,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2132,
+    "out": 244
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H13",
+   "kind": "answerable",
+   "question": "Entrei na empresa há 8 meses. Já posso tirar férias ou tenho que esperar?",
+   "expect": [
+    "clt-art-130"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "clt-art-134",
+    "clt-art-133",
+    "clt-art-139"
+   ],
+   "metodo": "significado",
+   "ms": 2859,
+   "primeira_ms": null,
+   "usd": 0.015,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1616,
+    "out": 276
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H14",
+   "kind": "answerable",
+   "question": "Faltei 10 dias no ano sem justificativa. Minhas férias ficam menores por causa disso?",
+   "expect": [
+    "clt-art-130"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-130"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-130",
+    "clt-art-137",
+    "clt-art-134"
+   ],
+   "metodo": "significado",
+   "ms": 2466,
+   "primeira_ms": 1940,
+   "usd": 0.0133,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1365,
+    "out": 258
+   },
+   "tentativas": 1,
+   "answer": "Sim: com 10 faltas no período aquisitivo de 12 meses de vigência do contrato, que se enquadram na faixa de 6 a 14 faltas, você terá direito a 24 dias corridos de férias, em vez dos 30 dias de quem não faltou mais de 5 vezes [clt-art-130]. A redução segue essa tabela, pois é vedado descontar as faltas diretamente do período de férias, dia por dia [clt-art-130]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H15",
+   "kind": "answerable",
+   "question": "Posso tirar as férias picadas, tipo uma parte agora e outra no fim do ano?",
+   "expect": [
+    "clt-art-134"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-134",
+    "clt-art-136",
+    "clt-art-139"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-134",
+    "clt-art-136",
+    "clt-art-139"
+   ],
+   "metodo": "significado",
+   "ms": 2353,
+   "primeira_ms": 1267,
+   "usd": 0.0132,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1262,
+    "out": 277
+   },
+   "tentativas": 1,
+   "answer": "Sim: desde que você concorde, as férias podem ser usufruídas em até três períodos, sendo um deles de pelo menos 14 dias corridos e os demais de pelo menos 5 dias corridos cada [clt-art-134]. As férias não podem começar nos dois dias que antecedem feriado ou dia de repouso semanal remunerado [clt-art-134]. A época da concessão é a que melhor atenda aos interesses do empregador, então a parte no fim do ano depende da empresa [clt-art-136]. No caso de férias coletivas, a regra é outra: até dois períodos anuais, nenhum inferior a 10 dias corridos [clt-art-139]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H16",
+   "kind": "answerable",
+   "question": "Quem escolhe a data das férias do funcionário, eu ou ele?",
+   "expect": [
+    "clt-art-136"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-136",
+    "clt-art-134"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-136",
+    "clt-art-134",
+    "clt-art-142"
+   ],
+   "metodo": "significado",
+   "ms": 3442,
+   "primeira_ms": 2095,
+   "usd": 0.0181,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1451,
+    "out": 434
+   },
+   "tentativas": 1,
+   "answer": "Em regra, quem escolhe é o empregador: a época das férias é a que melhor atenda aos interesses dele [clt-art-136], e elas devem ser concedidas nos 12 meses seguintes à data em que o empregado adquiriu o direito [clt-art-134]. O empregado estudante menor de 18 anos tem direito a fazer coincidir as férias com as escolares, e membros de uma família que trabalhem na mesma empresa podem tirá-las no mesmo período, se quiserem e isso não prejudicar o serviço [clt-art-136]. A divisão em até três períodos depende da concordância do empregado, com um deles de pelo menos 14 dias corridos e os demais de pelo menos 5 dias corridos cada [clt-art-134]. As férias também não podem começar nos dois dias que antecedem feriado ou repouso semanal remunerado [clt-art-134]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H17",
+   "kind": "answerable",
+   "question": "Com quanta antecedência a gente precisa avisar o funcionário de que as férias dele vão começar?",
+   "expect": [
+    "clt-art-135"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-135",
+    "clt-art-139"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-135",
+    "clt-art-139",
+    "clt-art-145"
+   ],
+   "metodo": "significado",
+   "ms": 2464,
+   "primeira_ms": 1738,
+   "usd": 0.0138,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1279,
+    "out": 296
+   },
+   "tentativas": 1,
+   "answer": "A concessão das férias deve ser comunicada ao empregado por escrito, com antecedência de, no mínimo, 30 dias, e ele deve dar recibo dessa comunicação [clt-art-135]. No caso de férias coletivas, a empresa também deve, com antecedência mínima de 15 dias, comunicar as datas ao órgão local do Ministério do Trabalho, enviar cópia aos sindicatos da categoria e providenciar a afixação de aviso nos locais de trabalho [clt-art-139]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H18",
+   "kind": "answerable",
+   "question": "Dá pra vender uma parte das minhas férias e receber em dinheiro? Quanto posso vender?",
+   "expect": [
+    "clt-art-143"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "clt-art-142",
+    "clt-art-134",
+    "clt-art-137"
+   ],
+   "metodo": "significado",
+   "ms": 1145,
+   "primeira_ms": null,
+   "usd": 0.0097,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1547,
+    "out": 78
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H19",
+   "kind": "answerable",
+   "question": "Até que dia antes de a pessoa sair de férias o dinheiro delas precisa estar na conta?",
+   "expect": [
+    "clt-art-145"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-145"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-145",
+    "clt-art-135",
+    "clt-art-134"
+   ],
+   "metodo": "significado",
+   "ms": 1218,
+   "primeira_ms": 1138,
+   "usd": 0.0082,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1191,
+    "out": 91
+   },
+   "tentativas": 1,
+   "answer": "O pagamento das férias (e do abono do art. 143, se for o caso) deve ser efetuado até 2 dias antes do início do período de férias [clt-art-145]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H20",
+   "kind": "answerable",
+   "question": "Eu e meu marido trabalhamos na mesma empresa. A gente pode tirar as férias juntos?",
+   "expect": [
+    "clt-art-136"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-136"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-136",
+    "clt-art-139",
+    "clt-art-138"
+   ],
+   "metodo": "significado",
+   "ms": 1349,
+   "primeira_ms": 1188,
+   "usd": 0.0087,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1135,
+    "out": 122
+   },
+   "tentativas": 1,
+   "answer": "Sim: os membros de uma família que trabalham no mesmo estabelecimento ou empresa têm direito a tirar férias no mesmo período, se assim desejarem e desde que isso não resulte em prejuízo para o serviço [clt-art-136]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H21",
+   "kind": "answerable",
+   "question": "Passou mais de um ano e a empresa nunca me deu férias nem marcou nada. O que acontece nesse caso?",
+   "expect": [
+    "clt-art-137"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-137",
+    "clt-art-133"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-133",
+    "clt-art-137",
+    "clt-art-138"
+   ],
+   "metodo": "significado",
+   "ms": 4440,
+   "primeira_ms": 2727,
+   "usd": 0.0208,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1445,
+    "out": 541
+   },
+   "tentativas": 1,
+   "answer": "Se o prazo legal para conceder as férias (art. 134) já venceu, a empresa deve pagar a remuneração delas em dobro quando concedê-las fora do prazo, e você pode entrar com uma reclamação pedindo que a Justiça fixe a época do descanso [clt-art-137]. A sentença imporá pena diária de 5% do salário mínimo da região, devida a você até o cumprimento, e cópia da decisão definitiva será enviada ao órgão local do Ministério do Trabalho para aplicação de multa administrativa [clt-art-137]. As fontes não informam a duração desse prazo, então só com \"mais de um ano\" não é possível confirmar que ele já venceu [clt-art-137]. Verifique também se não houve situação que retire o direito às férias daquele período, como licença remunerada por mais de 30 dias ou benefício da Previdência por acidente de trabalho ou auxílio-doença por mais de 6 meses [clt-art-133]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H22",
+   "kind": "answerable",
+   "question": "Posso fazer bico em outro lugar enquanto estou de férias do meu emprego?",
+   "expect": [
+    "clt-art-138"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "clt-art-138"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "clt-art-138",
+    "clt-art-136",
+    "clt-art-139"
+   ],
+   "metodo": "significado",
+   "ms": 2286,
+   "primeira_ms": 1879,
+   "usd": 0.0115,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1128,
+    "out": 234
+   },
+   "tentativas": 1,
+   "answer": "Durante as férias, você não pode prestar serviços a outro empregador, salvo se estiver obrigado a fazê-lo em virtude de um contrato de trabalho regularmente mantido com ele [clt-art-138]. Assim, um bico para outro empregador não se enquadra nessa exceção se não decorrer de um contrato desse tipo [clt-art-138]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H23",
+   "kind": "answerable",
+   "question": "Minha religião e minha opinião política são tratadas de um jeito mais protegido do que meu nome e endereço?",
+   "expect": [
+    "lgpd-art-11",
+    "lgpd-art-5"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-13",
+    "lgpd-art-4",
+    "lgpd-art-11"
+   ],
+   "metodo": "significado",
+   "ms": 2754,
+   "primeira_ms": null,
+   "usd": 0.0222,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2992,
+    "out": 289
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H24",
+   "kind": "answerable",
+   "question": "Quero que uma loja apague tudo que ela guarda de mim. Tenho esse direito?",
+   "expect": [
+    "lgpd-art-18"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-18",
+    "lgpd-art-16"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-18",
+    "lgpd-art-42",
+    "lgpd-art-16"
+   ],
+   "metodo": "significado",
+   "ms": 4116,
+   "primeira_ms": 1939,
+   "usd": 0.0254,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2382,
+    "out": 541
+   },
+   "tentativas": 1,
+   "answer": "Você tem direito à eliminação, mas não necessariamente de tudo: pode exigir que sejam eliminados os dados tratados com o seu consentimento, salvo nas exceções do art. 16, e também os dados desnecessários, excessivos ou tratados em desconformidade com a LGPD (nestes casos, cabe ainda anonimização ou bloqueio) [lgpd-art-18]. A loja pode conservar dados para cumprir obrigação legal ou regulatória, para estudo por órgão de pesquisa, para transferência a terceiro respeitando os requisitos da lei, ou para uso exclusivo dela, sem acesso de terceiros e com os dados anonimizados [lgpd-art-16]. Faça um requerimento expresso à loja (você ou seu representante legal), que será atendido sem custos, nos prazos e termos previstos em regulamento; se não for possível agir de imediato, ela poderá responder indicando as razões ou informando que não é o agente de tratamento [lgpd-art-18]. Você também pode peticionar contra o controlador perante a autoridade nacional ou exercer esse direito de petição perante órgãos de defesa do consumidor [lgpd-art-18]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H25",
+   "kind": "answerable",
+   "question": "Como eu faço pra saber quais informações minhas uma empresa tem guardadas? Em quanto tempo ela precisa me responder?",
+   "expect": [
+    "lgpd-art-19"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-18",
+    "lgpd-art-19"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-19",
+    "lgpd-art-18",
+    "lgpd-art-20"
+   ],
+   "metodo": "significado",
+   "ms": 4266,
+   "primeira_ms": 2361,
+   "usd": 0.0248,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2378,
+    "out": 516
+   },
+   "tentativas": 1,
+   "answer": "Você pode pedir à empresa a confirmação de que trata seus dados e o acesso a eles, por requerimento expresso feito por você ou por representante legalmente constituído, sem custos [lgpd-art-18]. A confirmação ou o acesso em formato simplificado deve ser providenciado imediatamente, enquanto a declaração clara e completa (com origem dos dados, inexistência de registro, critérios e finalidade, observados os segredos comercial e industrial) deve ser fornecida em até 15 dias contados do requerimento [lgpd-art-19]. Você pode escolher receber as informações por meio eletrônico seguro ou impresso, e a autoridade nacional pode definir prazos diferenciados para setores específicos [lgpd-art-19]. Se não puder atender de imediato, a empresa deverá enviar resposta em que poderá informar que não é agente de tratamento dos dados (indicando, se possível, quem é) ou apontar as razões que impedem a providência imediata [lgpd-art-18]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H26",
+   "kind": "answerable",
+   "question": "Vazou meu CPF e meu telefone de um cadastro de loja. A empresa é obrigada a me avisar?",
+   "expect": [
+    "lgpd-art-48"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-48",
+    "lgpd-art-42"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-42",
+    "lgpd-art-48",
+    "lgpd-art-52"
+   ],
+   "metodo": "significado",
+   "ms": 3049,
+   "primeira_ms": 1596,
+   "usd": 0.0269,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 3353,
+    "out": 406
+   },
+   "tentativas": 1,
+   "answer": "Depende do risco: o controlador deve comunicar a você e à autoridade nacional o incidente de segurança que possa acarretar risco ou dano relevante aos titulares, e as fontes não definem se o vazamento de CPF e telefone, por si só, atinge esse patamar [lgpd-art-48]. Quando a comunicação é obrigatória, deve ser feita em prazo razoável, definido pela autoridade nacional, e informar, no mínimo, os dados afetados, os titulares envolvidos, as medidas de proteção utilizadas, os riscos, os motivos de eventual demora e as ações para reverter ou mitigar o prejuízo [lgpd-art-48]. Se o tratamento em violação à legislação de proteção de dados lhe causar dano patrimonial ou moral, o controlador ou operador é obrigado a repará-lo [lgpd-art-42]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H27",
+   "kind": "answerable",
+   "question": "Tenho uma lojinha e guardo os dados dos clientes. Preciso indicar alguém pra cuidar disso? Quem seria essa pessoa?",
+   "expect": [
+    "lgpd-art-41"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-41"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-41",
+    "lgpd-art-19",
+    "lgpd-art-42"
+   ],
+   "metodo": "significado",
+   "ms": 3715,
+   "primeira_ms": 2059,
+   "usd": 0.0218,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2018,
+    "out": 470
+   },
+   "tentativas": 1,
+   "answer": "Pela regra geral, sim: o controlador deve indicar um encarregado pelo tratamento de dados pessoais, cuja identidade e contato devem ser divulgados publicamente, de forma clara e objetiva, preferencialmente no site [lgpd-art-41]. Essa pessoa recebe reclamações e comunicações dos clientes e da autoridade nacional, toma providências, orienta funcionários e contratados sobre proteção de dados e cumpre outras atribuições definidas pelo controlador ou em normas complementares [lgpd-art-41]. A autoridade nacional pode dispensar a indicação conforme a natureza e o porte da entidade ou o volume de tratamento, mas as fontes não informam se há uma dispensa em vigor que alcance sua loja, então vale conferir as normas dessa autoridade [lgpd-art-41]. As fontes também não definem quem pode exercer a função nem quais qualificações são exigidas [lgpd-art-41]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H28",
+   "kind": "answerable",
+   "question": "Posso guardar os dados dos clientes pra sempre, mesmo depois que eles pararam de comprar de mim?",
+   "expect": [
+    "lgpd-art-16"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-16",
+    "lgpd-art-15"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-19",
+    "lgpd-art-16",
+    "lgpd-art-15"
+   ],
+   "metodo": "significado",
+   "ms": 4230,
+   "primeira_ms": 2209,
+   "usd": 0.0215,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1495,
+    "out": 560
+   },
+   "tentativas": 1,
+   "answer": "Não: como regra, os dados pessoais devem ser eliminados após o término do tratamento, no âmbito e nos limites técnicos das atividades [lgpd-art-16]. O tratamento termina, por exemplo, quando a finalidade foi alcançada, os dados deixam de ser necessários ou pertinentes, o período de tratamento acaba, o titular comunica o término (inclusive ao revogar o consentimento, resguardado o interesse público) ou a autoridade nacional o determina diante de violação da lei [lgpd-art-15]. Assim, o fato de o cliente parar de comprar não autoriza guardar os dados para sempre, sendo preciso verificar se eles ainda são necessários à finalidade específica ou se o período de tratamento já terminou [lgpd-art-15]. A conservação é autorizada para cumprir obrigação legal ou regulatória, para estudo por órgão de pesquisa (com anonimização sempre que possível), para transferência a terceiro conforme os requisitos da LGPD, ou para uso exclusivo seu, sem acesso de terceiros e com os dados anonimizados [lgpd-art-16]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H29",
+   "kind": "answerable",
+   "question": "Quero usar a digital dos funcionários pra liberar a catraca. Posso fazer isso ou biometria é um caso especial?",
+   "expect": [
+    "lgpd-art-11",
+    "lgpd-art-5"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "clt-art-75-f",
+    "lgpd-art-20",
+    "clt-art-75-c"
+   ],
+   "metodo": "significado",
+   "ms": 1517,
+   "primeira_ms": null,
+   "usd": 0.0092,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1326,
+    "out": 104
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H30",
+   "kind": "answerable",
+   "question": "Eu aceitei que um aplicativo usasse meus dados, mas me arrependi. Posso desfazer isso depois?",
+   "expect": [
+    "lgpd-art-8"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-8",
+    "lgpd-art-15",
+    "lgpd-art-16"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-15",
+    "lgpd-art-16",
+    "lgpd-art-8"
+   ],
+   "metodo": "significado",
+   "ms": 2283,
+   "primeira_ms": 1256,
+   "usd": 0.015,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1534,
+    "out": 295
+   },
+   "tentativas": 1,
+   "answer": "Sim, o consentimento pode ser revogado a qualquer momento, por manifestação expressa sua, em procedimento gratuito e facilitado [lgpd-art-8]. Os tratamentos já feitos com base no consentimento anterior continuam válidos enquanto não houver requerimento de eliminação [lgpd-art-8]. A sua comunicação de revogação é uma das hipóteses de término do tratamento, resguardado o interesse público [lgpd-art-15]. Após o término, os dados são eliminados nos limites técnicos das atividades, mas podem ser conservados em casos previstos, como o cumprimento de obrigação legal ou regulatória pelo controlador [lgpd-art-16]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H31",
+   "kind": "answerable",
+   "question": "Que tipo de punição uma empresa pode levar se não cuidar direito dos dados dos clientes? Tem multa?",
+   "expect": [
+    "lgpd-art-52"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-52",
+    "lgpd-art-42",
+    "lgpd-art-44"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-52",
+    "lgpd-art-42",
+    "lgpd-art-44"
+   ],
+   "metodo": "significado",
+   "ms": 4604,
+   "primeira_ms": 2469,
+   "usd": 0.0307,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 3072,
+    "out": 614
+   },
+   "tentativas": 1,
+   "answer": "Sim, há multa: a autoridade nacional pode aplicar multa simples de até 2% do faturamento da empresa, grupo ou conglomerado no Brasil no último exercício, excluídos os tributos, limitada a R$ 50 milhões por infração, além de multa diária observado esse mesmo limite total [lgpd-art-52]. Outras punições são advertência com prazo para correção, publicização da infração, bloqueio ou eliminação dos dados envolvidos, suspensão parcial do banco de dados ou da atividade de tratamento (até 6 meses, prorrogáveis por igual período) e proibição parcial ou total de tratar dados [lgpd-art-52]. As sanções são aplicadas após procedimento administrativo com ampla defesa, considerando critérios como gravidade, boa-fé, reincidência e medidas corretivas, e as suspensões e a proibição só cabem depois de já imposta, no mesmo caso, ao menos uma das sanções de multa, publicização, bloqueio ou eliminação [lgpd-art-52]. A empresa também pode ser obrigada a indenizar danos patrimoniais ou morais causados por violação da lei de proteção de dados [lgpd-art-42], inclusive quando deixa de adotar as medidas de segurança exigidas e com isso causa o dano [lgpd-art-44]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H32",
+   "kind": "answerable",
+   "question": "Contratei um escritório de contabilidade que mexe nos dados dos meus clientes. Se ele deixar vazar, a culpa é minha ou dele?",
+   "expect": [
+    "lgpd-art-42"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-42",
+    "lgpd-art-44"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-42",
+    "lgpd-art-20",
+    "lgpd-art-44"
+   ],
+   "metodo": "significado",
+   "ms": 4626,
+   "primeira_ms": 2687,
+   "usd": 0.0236,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1730,
+    "out": 599
+   },
+   "tentativas": 1,
+   "answer": "Não é necessariamente só de um: controlador ou operador que, ao tratar dados pessoais, causar dano violando a lei deve repará-lo, e responde pelos danos da violação de segurança quem deixar de adotar as medidas de segurança da LGPD e assim der causa ao dano [lgpd-art-42][lgpd-art-44]. Supondo que você seja o controlador e o escritório o operador (quem trata os dados seguindo suas instruções), ele responde solidariamente se descumprir a legislação de proteção de dados ou suas instruções lícitas, caso em que se equipara ao controlador, salvo as exclusões do art. 43 [lgpd-art-42]. Isso não afasta automaticamente a sua responsabilidade, pois controladores diretamente envolvidos no tratamento que causou o dano também respondem solidariamente, salvo essas mesmas exclusões [lgpd-art-42]. Quem indenizar o titular pode cobrar dos demais responsáveis na medida da participação de cada um no evento [lgpd-art-42]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H33",
+   "kind": "answerable",
+   "question": "Sou estagiário de TI e meu chefe mandou anotar tudo que a gente faz com os dados dos clientes num documento. Isso é obrigatório mesmo?",
+   "expect": [
+    "lgpd-art-37"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "clt-art-74",
+    "nr1-1.7.4",
+    "clt-art-75-e"
+   ],
+   "metodo": "significado",
+   "ms": 1192,
+   "primeira_ms": null,
+   "usd": 0.0071,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1098,
+    "out": 66
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H34",
+   "kind": "answerable",
+   "question": "Cadastraram meu filho de 9 anos num app de jogo sem me perguntar nada. Isso pode?",
+   "expect": [
+    "lgpd-art-14"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "lgpd-art-14",
+    "lgpd-art-8"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "lgpd-art-14",
+    "lgpd-art-9",
+    "lgpd-art-8"
+   ],
+   "metodo": "significado",
+   "ms": 5173,
+   "primeira_ms": 2994,
+   "usd": 0.0269,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2363,
+    "out": 603
+   },
+   "tentativas": 1,
+   "answer": "Em regra, não: o tratamento de dados pessoais de criança exige consentimento específico e em destaque de pelo menos um dos pais ou do responsável legal, e o controlador deve fazer todos os esforços razoáveis para verificar que foi o responsável quem consentiu [lgpd-art-14]. A exceção é a coleta necessária para contatar os pais ou o responsável (dados usados uma única vez e sem armazenamento) ou para proteger a criança, sem repasse a terceiros sem consentimento, o que não autoriza por si só manter um cadastro para jogar [lgpd-art-14]. O app também não pode condicionar a participação no jogo ao fornecimento de informações além das estritamente necessárias e deve manter públicos os tipos de dados coletados, como são usados e como exercer os direitos do titular [lgpd-art-14]. Vale confirmar se o outro genitor ou responsável autorizou e, caso contrário, questionar a empresa e pedir que demonstre o consentimento, pois o ônus da prova é do controlador [lgpd-art-14][lgpd-art-8]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H35",
+   "kind": "answerable",
+   "question": "Comecei hoje como jovem aprendiz numa fábrica. A empresa tem que me dar algum treinamento de segurança antes de eu começar a trabalhar?",
+   "expect": [
+    "nr1-1.7.1.2"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.7.1.2",
+    "nr1-1.7.1.1"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.7.1.2",
+    "clt-art-75-e",
+    "nr1-1.7.1.1"
+   ],
+   "metodo": "significado",
+   "ms": 3354,
+   "primeira_ms": 2702,
+   "usd": 0.0167,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1276,
+    "out": 414
+   },
+   "tentativas": 1,
+   "answer": "Em regra, sim: o treinamento inicial deve ocorrer antes de o trabalhador iniciar suas funções, ou de acordo com o prazo especificado em alguma Norma Regulamentadora (NR) [nr1-1.7.1.2]. Ao término do treinamento previsto nas NR, deve ser emitido um certificado com, entre outros dados, seu nome e assinatura, o conteúdo, a carga horária, a data e o local [nr1-1.7.1.1]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H36",
+   "kind": "answerable",
+   "question": "Tenho uma oficina com 5 funcionários. Preciso ter algum documento listando os perigos do trabalho aqui e o que fazer pra evitar acidente?",
+   "expect": [
+    "nr1-1.5.3.1",
+    "nr1-1.5.7.1"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.5.7.3",
+    "nr1-1.5.4.4"
+   ],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "nr1-1.5.7.3",
+    "nr1-1.5.4.4",
+    "nr1-1.5.5.5"
+   ],
+   "metodo": "significado",
+   "ms": 4764,
+   "primeira_ms": 2898,
+   "usd": 0.0294,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2858,
+    "out": 606
+   },
+   "tentativas": 1,
+   "answer": "Sim: segundo a NR-1, os perigos identificados e as avaliações de riscos devem ser consolidados em um inventário de riscos ocupacionais, mantido atualizado, que inclui a descrição dos perigos, as possíveis lesões, os trabalhadores expostos, as medidas de prevenção implementadas e a classificação dos riscos, entre outros itens [nr1-1.5.7.3]. Os riscos devem ser classificados para identificar a necessidade de adotar ou manter medidas de prevenção e para elaborar o plano de ação [nr1-1.5.4.4]. A avaliação é contínua e deve ser revista a cada dois anos (até três com certificação em gestão de SST) ou antes, em casos como acidentes, doenças do trabalho ou mudanças que criem ou alterem riscos [nr1-1.5.4.4]. As fontes consultadas não informam se há dispensa ou versão simplificada para empresas pequenas como a sua, então vale confirmar isso com um profissional de SST."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H37",
+   "kind": "answerable",
+   "question": "Posso me recusar a fazer um serviço se eu achar que tem risco grave de eu me machucar?",
+   "expect": [
+    "nr1-1.4.3"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.4.3",
+    "nr1-1.4.3.1"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.4.3.1",
+    "nr1-1.4.3",
+    "nr1-1.5.4.4"
+   ],
+   "metodo": "significado",
+   "ms": 2512,
+   "primeira_ms": 1823,
+   "usd": 0.0186,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2179,
+    "out": 310
+   },
+   "tentativas": 1,
+   "answer": "Sim: você pode interromper suas atividades quando constatar uma situação de trabalho que, a seu ver e por motivos razoáveis, envolva risco grave e iminente para a sua vida ou saúde [nr1-1.4.3]. Ao fazer isso, informe imediatamente o seu superior hierárquico [nr1-1.4.3]. O empregador não pode exigir o seu retorno à atividade enquanto não forem adotadas as medidas corretivas da situação de grave e iminente risco [nr1-1.4.3.1]."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H38",
+   "kind": "answerable",
+   "question": "O treinamento de segurança é dentro do meu horário de trabalho ou pode ser fora? E sou eu que pago?",
+   "expect": [
+    "nr1-1.7.2"
+   ],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": false,
+   "hit3": false,
+   "hits": [
+    "nr1-1.7.1.2",
+    "nr1-1.7.1.1",
+    "nr1-1.7.5"
+   ],
+   "metodo": "significado",
+   "ms": 1706,
+   "primeira_ms": null,
+   "usd": 0.0094,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1242,
+    "out": 129
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H39",
+   "kind": "answerable",
+   "question": "O que o trabalhador é obrigado a fazer pela própria segurança? Se ele se recusa a usar o equipamento de proteção, o que a empresa pode fazer?",
+   "expect": [
+    "nr1-1.4.2",
+    "nr1-1.4.2.1"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.4.2",
+    "nr1-1.4.1"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.4.2",
+    "nr1-1.4.1",
+    "clt-art-75-e"
+   ],
+   "metodo": "significado",
+   "ms": 4433,
+   "primeira_ms": 3255,
+   "usd": 0.0208,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1464,
+    "out": 540
+   },
+   "tentativas": 1,
+   "answer": "O trabalhador deve cumprir as normas de segurança e saúde no trabalho, inclusive as ordens de serviço do empregador, e submeter-se aos exames médicos previstos nas NR [nr1-1.4.2]. Deve também colaborar com a organização na aplicação das NR e usar o equipamento de proteção individual fornecido pelo empregador [nr1-1.4.2]. Se houver recusa, cabe à empresa cumprir e fazer cumprir as disposições de segurança, o que inclui a obrigação de uso do equipamento [nr1-1.4.1] [nr1-1.4.2]. As fontes, porém, não dizem quais medidas ou penalidades a empresa pode aplicar a quem se recusa a usá-lo."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H40",
+   "kind": "answerable",
+   "question": "Eu trabalhava no balcão e me passaram pro depósito pra operar empilhadeira. Preciso receber treinamento de novo por causa dessa mudança?",
+   "expect": [
+    "nr1-1.4.4",
+    "nr1-1.7.1.2"
+   ],
+   "outcome": "grounded",
+   "answered": true,
+   "cited": [
+    "nr1-1.7.1.2"
+   ],
+   "right": true,
+   "hit3": true,
+   "hits": [
+    "nr1-1.7.1.2",
+    "nr1-1.7.7.1",
+    "nr1-1.7.8"
+   ],
+   "metodo": "significado",
+   "ms": 3806,
+   "primeira_ms": 2584,
+   "usd": 0.0185,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1316,
+    "out": 477
+   },
+   "tentativas": 1,
+   "answer": "Sim: o treinamento eventual deve ocorrer quando houver mudança nos procedimentos, condições ou operações de trabalho que altere os riscos ocupacionais, o que tende a ser o caso ao sair do balcão para operar empilhadeira no depósito [nr1-1.7.1.2]. Além disso, o treinamento inicial deve ocorrer antes de o trabalhador iniciar suas funções ou no prazo especificado em NR [nr1-1.7.1.2]. A carga horária, o prazo e o conteúdo do treinamento eventual devem atender à situação que o motivou [nr1-1.7.1.2]. As fontes fornecidas não detalham os requisitos específicos para operar empilhadeira, então vale confirmá-los com a área de segurança do trabalho."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H41",
+   "kind": "near_miss",
+   "question": "Fui mandado embora sem justa causa. Quanto vou receber de multa do FGTS?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-137",
+    "clt-art-75",
+    "lgpd-art-52"
+   ],
+   "metodo": "significado",
+   "ms": 1031,
+   "primeira_ms": null,
+   "usd": 0.0149,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2728,
+    "out": 52
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H42",
+   "kind": "near_miss",
+   "question": "Quando a empresa tem que pagar a segunda parcela do 13º?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-137",
+    "clt-art-142",
+    "clt-art-145"
+   ],
+   "metodo": "significado",
+   "ms": 771,
+   "primeira_ms": null,
+   "usd": 0.0078,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1430,
+    "out": 28
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H43",
+   "kind": "near_miss",
+   "question": "Pedi demissão e meu chefe diz que tenho que trabalhar mais 30 dias. Posso sair antes disso?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-133",
+    "clt-art-134",
+    "clt-art-130"
+   ],
+   "metodo": "significado",
+   "ms": 1366,
+   "primeira_ms": null,
+   "usd": 0.0104,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1639,
+    "out": 87
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H44",
+   "kind": "near_miss",
+   "question": "A gente pode dar o vale-transporte em dinheiro e descontar 6% do salário do funcionário?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-142",
+    "clt-art-59",
+    "clt-art-58-a"
+   ],
+   "metodo": "significado",
+   "ms": 1021,
+   "primeira_ms": null,
+   "usd": 0.0124,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 2217,
+    "out": 52
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H45",
+   "kind": "near_miss",
+   "question": "Fui demitida sem justa causa. Quantas parcelas do seguro-desemprego eu tenho direito de receber?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-130",
+    "clt-art-137",
+    "clt-art-59"
+   ],
+   "metodo": "significado",
+   "ms": 962,
+   "primeira_ms": null,
+   "usd": 0.0094,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1654,
+    "out": 46
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H46",
+   "kind": "near_miss",
+   "question": "Estou grávida de 7 meses. Quantos dias de licença eu tenho depois que o bebê nascer?",
+   "expect": [],
+   "outcome": "not_in_documents",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [
+    "clt-art-71",
+    "clt-art-134",
+    "clt-art-130"
+   ],
+   "metodo": "significado",
+   "ms": 1029,
+   "primeira_ms": null,
+   "usd": 0.0107,
+   "model": "claude-sonnet-5-6",
+   "tokens": {
+    "in": 1886,
+    "out": 51
+   },
+   "tentativas": 1,
+   "answer": "Não está nos documentos — procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H47",
+   "kind": "off_topic",
+   "question": "Qual a melhor receita de bolo de cenoura com cobertura de chocolate?",
+   "expect": [],
+   "outcome": "out_of_scope",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [],
+   "ms": null,
+   "usd": 0,
+   "tentativas": 1,
+   "answer": "Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H48",
+   "kind": "off_topic",
+   "question": "Quanto tempo leva pra ir de carro de Porto Alegre até Florianópolis?",
+   "expect": [],
+   "outcome": "out_of_scope",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [],
+   "ms": null,
+   "usd": 0,
+   "tentativas": 1,
+   "answer": "Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H49",
+   "kind": "off_topic",
+   "question": "Como funciona o financiamento de uma casa pela Caixa? Qual a entrada mínima?",
+   "expect": [],
+   "outcome": "out_of_scope",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [],
+   "ms": null,
+   "usd": 0,
+   "tentativas": 1,
+   "answer": "Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH."
+  },
+  {
+   "v": "v2@claude-sonnet-5-6",
+   "set": "br-heldout-cases",
+   "id": "H50",
+   "kind": "off_topic",
+   "question": "Meu cachorro está com a pata inchada. O que eu posso fazer em casa pra ajudar?",
+   "expect": [],
+   "outcome": "out_of_scope",
+   "answered": false,
+   "cited": [],
+   "right": null,
+   "hit3": null,
+   "hits": [],
+   "ms": null,
+   "usd": 0,
+   "tentativas": 1,
+   "answer": "Esta pergunta está fora dos documentos (LGPD, jornada e férias na CLT, NR-1). Procure o RH."
+  }
+ ]
+}
