@@ -176,6 +176,7 @@ details.achados summary:hover { color: var(--azul); }
 .folha .rodape { font-size: 14px; margin: 16px 0 0; color: var(--grafite); }
 .folha .vazia { font: italic 400 18px/1.6 var(--serif); color: var(--grafite); margin: 40px 0 0; }
 .vale { font-size: 15px; line-height: 1.5; margin: 14px 0 0; padding-left: 12px; border-left: 3px solid var(--azul); }
+#saida .vale + .frase { margin-top: 14px; }
 .folha .vale { margin: 0 0 16px; padding-left: 12px; border-left: 3px solid var(--azul); }
 .folha .marcou { font-size: 14px; color: var(--grafite); margin: -6px 0 14px; }
 mark { color: #17191D; background: var(--marca); padding: 1px 3px; margin: 0 -3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: passa .5s ease both; }
@@ -314,6 +315,20 @@ footer .assina { font-size: 15px; color: var(--tinta); }
     </label>
   </div>
 
+  <div class="miolo">
+    <section class="parte" id="sobre">
+      <h2>Quem fez</h2>
+      <div>
+        <p>Sou Altair Garcia. Tenho cerca de oito anos de TI. Quase quatro foram como único profissional de TI presencial numa unidade fabril de uma multinacional suíça, com o TI global na Europa. Depois montei a Crux9, minha empresa de automação com IA.</p>
+        <p>O código deste projeto foi escrito pelo Claude Code sob a minha direção; não escrevi à mão. Eu especifiquei, aprovei e mandei publicar cada mudança. Outras sessões de IA atacaram o servidor e conferiram os números. Os 154 testes automáticos do repositório rodam a cada mudança.</p>
+        <div class="saidas">
+          <a href="https://github.com/AltairGarcia/ai-handbook-assistant/tree/v3">Ver o código no GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/altair-garcia">LinkedIn ↗</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <section class="historia" aria-labelledby="historia-t">
     <h2 id="historia-t">O que aconteceu até aqui</h2>
     <div class="tres">
@@ -380,18 +395,6 @@ footer .assina { font-size: 15px; color: var(--tinta); }
         <li><b>Pedido perigoso conhecido, o código barra antes da IA.</b> A resposta é fixa e o custo é zero. O filtro é uma lista de padrões: um pedido escrito de outro jeito pode passar.</li>
       </ul>
       <p><a href="https://github.com/AltairGarcia/ai-handbook-assistant/blob/v3/docs/decisoes.md">As outras decisões, com o motivo de cada uma ↗</a></p>
-      </div>
-    </section>
-
-    <section class="parte" id="sobre">
-      <h2>Quem fez</h2>
-      <div>
-        <p>Sou Altair Garcia. Tenho cerca de oito anos de TI. Quase quatro foram como único profissional de TI presencial numa unidade fabril de uma multinacional suíça, com o TI global na Europa. Depois montei a Crux9, minha empresa de automação com IA.</p>
-        <p>O código deste projeto foi escrito pelo Claude Code sob a minha direção; não escrevi à mão. Eu especifiquei, aprovei e mandei publicar cada mudança. Outras sessões de IA atacaram o servidor e conferiram os números. Os 154 testes automáticos do repositório rodam a cada mudança.</p>
-        <div class="saidas">
-          <a href="https://github.com/AltairGarcia/ai-handbook-assistant/tree/v3">Ver o código no GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/altair-garcia">LinkedIn ↗</a>
-        </div>
       </div>
     </section>
 
@@ -632,7 +635,7 @@ window.RESPOSTA = window.RESPOSTA || { corte: (t) => t.length, parcial: () => fa
     const citadas = a.vistos.size ? '' : citadosHTML(texto, conferidas);
     const b = resto ? textoHTML(resto, 'final', conferidas, a.vistos).html : '';
     const aviso = Object.keys(AVISO_DATA).filter((id) => conferidas.has(id) && MARCA.frases(texto).some((f) => f.ids.includes(id))).map((id) => '<p class="vale">' + AVISO_DATA[id] + '</p>').join('');
-    return '<p class="frase">' + a.html + '</p>' + aviso + citadas + (extra ? extra(a.vistos) : '') +
+    return aviso + '<p class="frase">' + a.html + '</p>' + citadas + (extra ? extra(a.vistos) : '') +
       (b ? '<details class="resto"><summary><span class="abrir">Ver mais</span><span class="fechar">Ver menos</span></summary><p>' + b + '</p></details>' : '');
   }
   function botaoCita(id, vistos, frase) {
